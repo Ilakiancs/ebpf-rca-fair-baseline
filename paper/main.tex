@@ -42,28 +42,24 @@
 \email{ilakian15@gmail.com}
 
 \begin{abstract}
-eBPF is increasingly used to collect kernel-level telemetry for diagnosing performance problems in
-microservices, and its benefit is usually demonstrated against application-level metrics such as
-those exported by cAdvisor. This comparison omits a stronger baseline: the kernel already exports
-pressure stall information (PSI), cgroup CPU statistics, per-network-namespace TCP counters and
-per-socket round-trip times, none of which requires eBPF. We present a controlled study that asks
-whether eBPF improves the localisation of a faulty service beyond this baseline. On a Kubernetes
-deployment of Online Boutique, we injected 15 fault conditions (CPU noisy neighbours, steady packet
-delay and loss, and sub-second delay bursts) in \the\numexpr\nCpu+\nNet+\nBurst+\nConfirm\relax{} valid runs,
-and ranked services with the same robust-z-score ranker under every telemetry source. For every
-steady fault, a non-eBPF interface matched or exceeded eBPF: PSI is nearly identical to eBPF
-run-queue latency (median Spearman $\rho=\cpuR$), the per-namespace retransmit counter localised 1\%
-packet loss in all runs, and polled socket RTT localised delay better than eBPF-sampled RTT. We further
-show that such comparisons are fragile. Under max-over-metrics ranking, adding metrics can reduce
-top-1 accuracy from 1.00 to 0.08 while a perfect signal remains present, an effect we term
-\emph{telemetry dilution}, and the choice of anomaly scorer can reverse which source appears better.
-The exception is transient faults: in a pre-registered confirmation experiment, eBPF localised delay
-bursts shorter than the polling interval significantly better than the best non-eBPF telemetry, even
-when sockets were polled every second ($p<10^{-3}$). For the faults we studied, eBPF's value for RCA lay in
-its temporal resolution rather than in access to otherwise unavailable kernel state. Measuring cost, we
-find that kernel counters are nearly free, while polling sockets every second used about five times the
-CPU of the eBPF probes. All results come from one application on a single-node cluster; we release all
-code, data and pre-registrations.
+eBPF is increasingly used to collect kernel telemetry for diagnosing performance problems in
+microservices, yet its benefit is usually measured against application-level metrics such as those
+exported by cAdvisor. The kernel, however, already exports pressure stall information (PSI), cgroup CPU
+statistics, per-namespace TCP counters and per-socket round-trip times without eBPF. We ask whether eBPF
+improves the localisation of a faulty service beyond this stronger baseline. On a Kubernetes deployment of
+Online Boutique, we injected 15 fault conditions in \the\numexpr\nCpu+\nNet+\nBurst+\nConfirm\relax{}
+valid runs and ranked services with one robust-z-score ranker applied to every telemetry source. For CPU
+contention and for steady packet loss and delay, a non-eBPF interface matched or exceeded eBPF: PSI tracked
+eBPF run-queue latency closely (median Spearman $\rho=\cpuR$), the per-namespace retransmit counter
+localised 1\% loss in every run, and polled socket RTT localised delay better than eBPF-sampled RTT. Such
+comparisons are also fragile: under max-over-metrics ranking, adding metrics reduced top-1 accuracy from
+1.00 to 0.08 while a perfect signal remained present, an effect we term \emph{telemetry dilution}, and the
+anomaly scorer alone could reverse which source appeared better. eBPF's advantage appeared for transients:
+in a pre-registered experiment, it localised sub-second delay bursts better than the best non-eBPF
+telemetry, including 1\,s socket polling (top-1 accuracy 0.62--0.75 versus 0.25--0.44; $p<10^{-3}$), while
+using about a fifth of that polling's CPU. In our setting, eBPF's value for root-cause analysis lay in
+temporal resolution, not in access to otherwise unavailable kernel state. All results come from one
+application on a single-node cluster; we release all code, data and pre-registrations.
 \end{abstract}
 
 \begin{CCSXML}
@@ -114,7 +110,7 @@ suggests. In the noisy-neighbour runs above, PSI alone placed the victim first i
 run-queue latency in 48 of 48.
 
 We therefore ask whether eBPF improves fault localisation \emph{beyond the strongest telemetry that
-does not need it}, and study the question through four research questions:
+does not need it}, and study the question through five research questions:
 
 \begin{description}
 \item[\RQ1] For CPU contention, does eBPF run-queue telemetry localise the victim better than PSI and
@@ -127,13 +123,17 @@ does not need it}, and study the question through four research questions:
 \item[\RQ5] What does each telemetry source cost to collect?
 \end{description}
 
-\noindent This paper makes the following contributions:
+\noindent Our results separate two roles of eBPF that are usually conflated. As a source of kernel
+\emph{state}, it added nothing for the faults we studied: every eBPF signal had a non-eBPF counterpart that
+localised the victim as well or better. As a source of temporal \emph{resolution}, it was decisive: for
+delay bursts shorter than the polling interval, it outperformed even 1\,s polling, at a fifth of that
+polling's CPU cost. This paper makes the following contributions:
 \begin{itemize}
 \item A \emph{fair-baseline methodology} that evaluates telemetry sources as subsets of a single
   collected dataset under one fixed ranker, with run-validity checks and pre-registered hypotheses
   (\S\ref{sec:design}).
 \item Evidence from \the\numexpr\nCpu+\nNet+\nBurst\relax{} runs that, for CPU contention and for
-  steady delay and loss, eBPF provides no localisation benefit over non-eBPF kernel interfaces, together
+  steady delay and loss, eBPF provides no measurable localisation benefit over non-eBPF kernel interfaces, together
   with a mechanistic explanation for each equivalence (\S\ref{sec:rq1}, \S\ref{sec:rq2}).
 \item The identification of \emph{telemetry dilution} and scorer sensitivity as confounders that can
   reverse conclusions about telemetry sources (\S\ref{sec:rq3}).
@@ -558,18 +558,16 @@ eBPF, CPI$^2$~\cite{zhang2013cpi2} identified antagonists from hardware performa
 \section{Conclusion}
 
 We compared eBPF with the strongest kernel telemetry that does not require it, using one dataset and one
-ranker for all sources. For CPU contention and for steady packet loss and delay, eBPF did not improve the
-localisation of the faulty service; its reported advantages derive largely from comparisons with
-application metrics. For delay bursts shorter than the polling interval, however, a pre-registered
-experiment confirmed a large benefit that persisted against 1\,s polling. For the faults we studied,
-eBPF's value for RCA therefore lay in its temporal resolution rather than in access to kernel state that
-is otherwise unavailable.
-Comparisons between telemetry sources are themselves fragile, because max-over-metrics rankers penalise
-sources that contribute more metrics and the anomaly scorer can reverse the outcome. Kernel counters cost almost nothing to collect, and when
-fine temporal resolution is needed, eBPF provided it more cheaply than fast polling. Future evaluations
-should concentrate on the settings in which eBPF's per-event view is necessary, namely transient faults,
-culprit attribution and off-CPU waits, and on multi-node deployments. We release the collector, probes, fault-injection scripts, run data, pre-registrations and
-the scripts that produce every figure and table in this paper.
+ranker for every source. For CPU contention and for steady packet loss and delay, eBPF did not improve the
+localisation of the faulty service; the advantages reported for it elsewhere are measured against
+application metrics, which for these faults are a weak baseline. For delay bursts shorter than the polling
+interval, a pre-registered experiment confirmed a large benefit that persisted against 1\,s polling, at a
+lower CPU cost than that polling. For the faults we studied, eBPF's value for RCA therefore lay in temporal
+resolution rather than in access to otherwise unavailable kernel state. Comparisons between telemetry
+sources are themselves fragile: max-over-metrics rankers penalise sources that contribute more metrics, and
+the anomaly scorer can reverse the outcome. Future evaluations should report single-metric results under
+several scorers, and should concentrate on the settings in which a per-event view is necessary: transient
+faults, culprit attribution, off-CPU waits and multi-node deployments.
 
 \begin{acks}
 The author used Anthropic's Claude, a large language model, as an assistant to write experiment and
