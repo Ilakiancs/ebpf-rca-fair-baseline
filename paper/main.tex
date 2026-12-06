@@ -106,8 +106,9 @@ pod's network namespace maintains its own TCP counters; and \texttt{ss} reads th
 RTT for every socket. These interfaces require no eBPF, are cheap to read (\S\ref{sec:rq5}), and in several cases expose
 the same kernel state that eBPF programs observe (Table~\ref{tab:sources}). If they carry the same
 diagnostic information, the case for deploying eBPF specifically for RCA is weaker than the literature
-suggests. In the noisy-neighbour runs above, PSI alone placed the victim first in 47 of 48 runs, exactly
-as often as eBPF run-queue latency alone.
+suggests. In the noisy-neighbour runs above, PSI \texttt{cpu.some} alone placed the victim first in 47 of
+48 runs, as did eBPF's total run-queue wait; the best single eBPF metric, the rate of slow wake-ups, did so
+in all 48.
 
 We therefore ask whether eBPF improves fault localisation \emph{beyond the strongest telemetry that
 does not need it}, and study the question through five research questions:
@@ -301,11 +302,24 @@ We report top-1 accuracy (\ACone), the fraction of runs in which the victim is r
 Wilson intervals, and the mean reciprocal rank (MRR) of the victim. To separate the information in a
 signal from the effect of the ranker, we also rank services by each metric individually.
 
+\paragraph{Other rankers.} To test whether conclusions depend on our ranker, we re-ranked every run and
+arm with six methods from RCAEval~1.12.3~\cite{pham2025rcaeval}: BARO's robust scaling~\cite{pham2024baro},
+N-Sigma, $\epsilon$-Diagnosis~\cite{shan2019ediagnosis}, RCD~\cite{ikram2022rcd}, CIRCA~\cite{li2022circa}
+and PC-PageRank. Each received the arm's columns, cropped to the end of the fault, with a seeded column
+order. The graph-based methods (CIRCA, PC-PageRank) need a non-singular correlation matrix, so constant
+and collinear columns were removed for them. $\epsilon$-Diagnosis and RCD can return a partial ranking;
+a service they did not rank was assigned the expected rank of a random ordering of the unranked services.
+The causal methods assume 1\,s samples, whereas our windows are 5\,s, which leaves them about 36
+samples per run.
+
 \subsection{Statistical Analysis and Validity Controls}
 Paired comparisons between arms or metrics use the per-run reciprocal rank and the Wilcoxon signed-rank
 test, with the matched-pairs rank-biserial correlation $r$ as effect size. For the burst and confirmation
 experiments, hypotheses, primary metrics, tests and decision rules were written down before the first
-run; the CPU and steady-network analyses are exploratory. A run was marked invalid and repeated if fault
+run; the CPU and steady-network analyses are exploratory. Runs on the same victim share its call graph
+and noise, so for every headline contrast we also fitted a mixed model with a random intercept per
+victim, repeated the test leaving each victim out, and report how many of the four victims favour each
+side. A run was marked invalid and repeated if fault
 injection failed or any container restarted. This occurred three times: one CPU run was lost to an
 out-of-memory kill under binary translation, and two burst runs restarted because 100\,ms delay bursts
 caused liveness-probe timeouts.
@@ -367,6 +381,11 @@ high-traffic callers. Ranked by eBPF srtt mean, another service outranked the vi
 runs, the frontend in 12 of them; ranked by \texttt{ss} mean RTT, which weights every socket equally, this
 occurred in 8 of 24 runs.
 
+At the arm level, the counter arm beat the eBPF arm on loss by 0.20 MRR ($p=0.0045$), and all four
+victims favoured it. A mixed model with a random intercept per victim gave $+0.17$ [0.04, 0.29]. With any
+one victim left out, however, $p$ rose to 0.06, so this arm-level difference is suggestive rather than
+established. For delay, no difference was detectable by any of these analyses.
+
 \finding{2}{For steady packet loss and delay, non-eBPF interfaces match or exceed eBPF: the per-namespace
 retransmit counter is a perfect loss signal, and polled socket RTT localises delay better than
 per-segment eBPF RTT.}
@@ -410,9 +429,52 @@ wake-up per interval, and near-constant memory baselines dominate a maximum over
 50\,ms delay, the noise floor alone changes the eBPF arm's \ACone from 0.08 to 0.50. A study that reports
 a single scorer could thus reach opposite conclusions about the value of eBPF.
 
+\paragraph{Does normalisation remove dilution?} We tested two aggregators, both fixed before they were
+run. The first standardises each metric's score across services (median and MAD) before taking the
+maximum, so that a metric that is high on every service stops dominating. The second takes the maximum
+within each source family (application, PSI, TCP counters, each polling rate, eBPF CPU, eBPF network),
+standardises it across services and then takes the maximum over families, so that adding a source adds
+one competitor rather than one per metric. Both recovered part of the counter arm's loss:
+\begin{itemize}
+\item at 1\% loss, from 0.08 to 0.42;
+\item at 5\% loss, from 0.58 to 0.83.
+\end{itemize}
+Neither rescued the eBPF arm, which stayed at 0.00--0.17 under 1\% loss, or the arm with every source,
+which stayed at or below 0.17. For the other faults, \ACone changed by at most one run per condition. The eBPF arm's competing
+signals are not only noise. The frontend's RTT maximum genuinely rises when it calls a lossy victim, and
+unrelated services show run-queue spikes. Standardising across services cannot demote a signal that is
+genuinely largest on another service. Dilution is therefore partly a property of max-based ranking, and
+partly of what the additional metrics measure.
+
+\begin{table}[t]
+\caption{The headline contrasts under seven rankers (paired reciprocal rank of the victim, per run).
+\ACone of arm $a$ and $b$, wins/ties/losses for $a$, mean difference and two-sided Wilcoxon $p$
+(exploratory, uncorrected). K: kernel counters; E: eBPF; S: 5\,s socket polling.}
+\label{tab:generality}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/generality.tex}}
+\end{table}
+
+\paragraph{Do other rankers agree?} Table~\ref{tab:generality} repeats the headline contrasts under
+the six RCAEval methods. For the steady faults, no ranker found the eBPF arm significantly better:
+\begin{itemize}
+\item \emph{CPU contention:} the counter arm was better under BARO and CIRCA ($p\approx0.02$).
+\item \emph{Loss:} the counter arm was better under our ranker, BARO and CIRCA ($p\leq0.015$).
+\item \emph{Delay:} polling was better under $\epsilon$-Diagnosis ($p<0.001$).
+\item Every other steady-fault difference was not significant.
+\end{itemize}
+The burst advantage of eBPF over the best arm without it, including 1\,s polling, held under our ranker,
+BARO and N-Sigma ($p\leq3\times10^{-4}$), and in wins under $\epsilon$-Diagnosis (22 to 5). It did not
+appear under the causal methods RCD, CIRCA and PC-PageRank. Their \ACone on bursts was low for both arms
+($\leq0.31$, against a chance level of 0.09), so with about 36 samples per run they did not use either
+source's signal well. The claim that eBPF adds nothing for steady faults is thus robust to the choice of
+ranker. The burst advantage holds for rankers that score per-service deviations, but our data cannot
+show it for causal discovery.
+
 \finding{3}{Arm-level comparisons of telemetry sources are confounded by the ranker. Max-over-metrics
-ranking penalises sources that contribute more metrics (telemetry dilution), and the choice of scorer can
-reverse which source appears better.}
+ranking penalises sources that contribute more metrics (telemetry dilution); per-source normalisation
+repairs this only in part; and the choice of scorer can reverse which source appears better. Across seven
+rankers, none found eBPF better for a steady fault.}
 
 \subsection{RQ4: Sub-Second Transients}
 \label{sec:rq4}
@@ -454,6 +516,9 @@ secondary hypotheses were that eBPF srtt max outperforms 1\,s polling max (H2) a
 outperforms the best arm without eBPF that includes 1\,s polling (H3).
 \input{tables/confirm_result.tex}
 
+The confirmation does not rest on one victim. For each of H1--H3, all four victims favoured eBPF, the
+largest $p$ with any one victim left out was 0.0012, and a mixed model with a random intercept per victim
+gave estimates of $+0.47$ [0.36, 0.58], $+0.36$ [0.17, 0.55] and $+0.32$ [0.19, 0.45] MRR.
 Table~\ref{tab:prereg} lists every prediction we registered before running an experiment, together with
 its outcome, including the one that failed.
 
@@ -500,8 +565,9 @@ concerned with sustained faults can rely on counters that cost almost nothing.
 Claims that a telemetry source improves RCA should be evaluated against the strongest baseline that does
 not use that source, not against application metrics alone. Such claims should hold across anomaly
 scorers and should not depend on how many metrics each source contributes. Reporting single-metric
-results alongside arm-level results, as in Table~\ref{tab:net}, makes dilution visible; aggregation
-schemes that do not reward metric count, such as per-source normalisation, would reduce it.
+results alongside arm-level results, as in Table~\ref{tab:net}, makes dilution visible. Aggregation that
+does not reward metric count, such as per-source normalisation, reduced dilution only in part
+(\S\ref{sec:rq3}), because some of the competing signals are real effects on other services.
 
 \section{Threats to Validity}
 
@@ -510,8 +576,10 @@ We studied one application on a single-node cluster in a virtual machine, with x
 binary translation. Absolute latencies and noise levels will differ on bare-metal and multi-node
 deployments. The equivalences we report, however, are mechanistic (PSI and run-queue probes measure the
 same waiting time; the \texttt{snmp} counter and the tracepoint count the same retransmissions) and should
-not depend on the platform. We considered only metric-based rankers of the BARO family; learned or causal
-RCA methods may exploit additional metrics without suffering dilution.
+not depend on the platform. Besides our ranker, we tested six RCAEval methods, three of them causal
+(\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data, so the comparison does not
+settle how causal discovery would use eBPF's resolution. We did not test learned, multi-modal RCA
+methods.
 
 \paragraph{Internal validity.}
 The primary scorer was chosen after the CPU experiment, so the CPU analysis is exploratory; we report all
