@@ -242,7 +242,7 @@ if have_confirm:
                        ("H3", "E eBPF", "A0+K+S+S1 (no eBPF, fast polling)")]:
         md, w, t, l, p = paired(bc, a, b, "greater")
         out.append(f"{name}: {a} > {b}: n={len(bc)} mean diff {md:+.3f} wins/ties/losses {w}/{t}/{l} "
-                   f"one-sided p={p:.4f} rank-biserial r={rank_biserial(bc, a, b):+.2f}")
+                   f"one-sided p={p:.2e} rank-biserial r={rank_biserial(bc, a, b):+.2f}")
     with open(os.path.join(PILOT, "results-confirm", "prereg_tests.txt"), "w") as f:
         f.write("\n".join(out) + "\n")
     print("\n".join(out))

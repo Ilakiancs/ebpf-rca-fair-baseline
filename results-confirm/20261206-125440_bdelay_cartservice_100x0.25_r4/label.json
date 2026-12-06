@@ -1,0 +1,3 @@
+{"fault": "bdelay", "service": "cartservice", "level": "100x0.25", "repeat": 4,
+ "inject_time": 1796541971.324644169, "end_time": 1796542061.738588982, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

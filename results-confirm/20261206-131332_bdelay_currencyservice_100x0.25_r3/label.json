@@ -1,0 +1,3 @@
+{"fault": "bdelay", "service": "currencyservice", "level": "100x0.25", "repeat": 3,
+ "inject_time": 1796543103.761465237, "end_time": 1796543194.579919429, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

@@ -1,0 +1,3 @@
+H1: ebpf_srtt_max_us > ss_rtt_mean_ms: n=32 mean diff +0.470 wins/ties/losses 26/5/1 one-sided p=3.39e-06 rank-biserial r=+0.99
+H2: ebpf_srtt_max_us > ss1_rtt_max_ms: n=32 mean diff +0.360 wins/ties/losses 24/7/1 one-sided p=7.12e-06 rank-biserial r=+0.98
+H3: E eBPF > A0+K+S+S1 (no eBPF, fast polling): n=32 mean diff +0.317 wins/ties/losses 20/10/2 one-sided p=1.27e-04 rank-biserial r=+0.89

@@ -39,8 +39,8 @@ those exported by cAdvisor. This comparison omits a stronger baseline: the kerne
 pressure stall information (PSI), cgroup CPU statistics, per-network-namespace TCP counters and
 per-socket round-trip times, none of which requires eBPF. We present a controlled study that asks
 whether eBPF improves the localisation of a faulty service beyond this baseline. On a Kubernetes
-deployment of Online Boutique, we injected 13 fault conditions (CPU noisy neighbours, steady packet
-delay and loss, and sub-second delay bursts) in \the\numexpr\nCpu+\nNet+\nBurst\relax{} valid runs,
+deployment of Online Boutique, we injected 15 fault conditions (CPU noisy neighbours, steady packet
+delay and loss, and sub-second delay bursts) in \the\numexpr\nCpu+\nNet+\nBurst+\nConfirm\relax{} valid runs,
 and ranked services with the same robust-z-score ranker under every telemetry source. For every
 steady fault, a non-eBPF interface matched or exceeded eBPF: PSI is nearly identical to eBPF
 run-queue latency (median Spearman $\rho=\cpuR$), the per-namespace retransmit counter localised 1\%
@@ -48,8 +48,10 @@ packet loss in all runs, and polled socket RTT localised delay better than eBPF-
 show that such comparisons are fragile. Under max-over-metrics ranking, adding metrics can reduce
 top-1 accuracy from 1.00 to 0.08 while a perfect signal remains present, an effect we term
 \emph{telemetry dilution}, and the choice of anomaly scorer can reverse which source appears better.
-The only setting in which eBPF's per-event view helped was delay bursts shorter than the polling
-interval, which we evaluate in a pre-registered confirmation experiment.
+The exception is transient faults: in a pre-registered confirmation experiment, eBPF localised delay
+bursts shorter than the polling interval significantly better than the best non-eBPF telemetry, even
+when sockets were polled every second ($p<10^{-3}$). For the faults we studied, eBPF's value for RCA lay in
+its temporal resolution rather than in access to otherwise unavailable kernel state.
 \end{abstract}
 
 \begin{CCSXML}
@@ -120,8 +122,8 @@ does not need it}, and study the question through four research questions:
   with a mechanistic explanation for each equivalence (\S\ref{sec:rq1}, \S\ref{sec:rq2}).
 \item The identification of \emph{telemetry dilution} and scorer sensitivity as confounders that can
   reverse conclusions about telemetry sources (\S\ref{sec:rq3}).
-\item A pre-registered test of the one case in which eBPF's resolution should matter, sub-second
-  transients (\S\ref{sec:rq4}), and a release of all code and data.
+\item A pre-registered confirmation that eBPF's per-event resolution does matter for sub-second
+  transients, even against 1\,s polling (\S\ref{sec:rq4}), and a release of all code and data.
 \end{itemize}
 
 % ======================================================================
@@ -204,7 +206,7 @@ load generator issued requests from 30 concurrent simulated users throughout eve
 served as fault victims: the cart, currency, product-catalogue and recommendation services.
 
 \subsection{Fault Injection}
-Table~\ref{tab:faults} lists the 13 fault conditions. For a \emph{noisy neighbour}, we pinned the
+Table~\ref{tab:faults} lists the 15 fault conditions. For a \emph{noisy neighbour}, we pinned the
 victim's threads to one CPU and started \texttt{stress-ng} workers outside the pod on the same CPU,
 so that the victim waits for the CPU without its own usage rising. In-container CPU stress served as a
 positive control that application metrics should detect. Network faults used NetEm~\cite{hemminger2005netem}
@@ -442,7 +444,10 @@ every recent Linux kernel and require no programs to be loaded into it. eBPF rem
 for questions that these interfaces cannot answer: identifying the culprit of contention rather than its
 victim~\cite{li2026schedblame,netflix2024noisy}, attributing latency to individual peers or requests,
 measuring off-CPU waits that PSI does not account for, and capturing events shorter than any affordable
-polling interval.
+polling interval. Our confirmation experiment demonstrates the last of these directly: for sub-second
+delay bursts, eBPF outperformed even 1\,s polling. Operators who need to diagnose transient faults,
+such as brief congestion or periodic stalls, therefore have a concrete reason to deploy eBPF probes;
+operators concerned with sustained faults may not.
 
 \paragraph{Implications for research on telemetry.}
 Claims that a telemetry source improves RCA should be evaluated against the strongest baseline that does
@@ -502,11 +507,14 @@ eBPF, CPI$^2$~\cite{zhang2013cpi2} identified antagonists from hardware performa
 We compared eBPF with the strongest kernel telemetry that does not require it, using one dataset and one
 ranker for all sources. For CPU contention and for steady packet loss and delay, eBPF did not improve the
 localisation of the faulty service; its reported advantages derive largely from comparisons with
-application metrics. Comparisons between telemetry sources are themselves fragile, because
-max-over-metrics rankers penalise sources that contribute more metrics and the anomaly scorer can reverse
-the outcome. The settings in which eBPF's per-event view remains necessary, namely culprit attribution,
-off-CPU waits and transients shorter than the polling interval, are where future evaluations should
-concentrate. We release the collector, probes, fault-injection scripts, run data, pre-registrations and
+application metrics. For delay bursts shorter than the polling interval, however, a pre-registered
+experiment confirmed a large benefit that persisted against 1\,s polling. For the faults we studied,
+eBPF's value for RCA therefore lay in its temporal resolution rather than in access to kernel state that
+is otherwise unavailable.
+Comparisons between telemetry sources are themselves fragile, because max-over-metrics rankers penalise
+sources that contribute more metrics and the anomaly scorer can reverse the outcome. Future evaluations
+should concentrate on the settings in which eBPF's per-event view is necessary, namely transient faults,
+culprit attribution and off-CPU waits, and should measure the cost of that view. We release the collector, probes, fault-injection scripts, run data, pre-registrations and
 the scripts that produce every figure and table in this paper.
 
 \begin{acks}
