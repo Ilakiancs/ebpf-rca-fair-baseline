@@ -11,6 +11,7 @@
 #   BLOCK=N  the same faults under non-stationary load (load generator replicas change at random
 #            times), 4 services x 2 repeats
 #   BLOCK=F  new faults (memory pressure, I/O saturation, noisy neighbour pod), 4 services x 4 repeats
+#   BLOCK=X  second application (Sock Shop, deploy-sockshop.sh first): 4 faults, 4 services x 3 repeats
 # Smoke test: BLOCK=R SERVICES=currencyservice REPEATS=1 LEVELS="neighbor:3x100" OUT=/pilot/results-smoke
 #
 # Resumable as run_pilot.sh: a run is skipped if a valid run of the same fault, service, level and
@@ -25,6 +26,9 @@ case "$BLOCK" in
      REPEATS="${REPEATS:-2}"; OUT="${OUT:-/pilot/results-aws-ns}"; SHAPE="${SHAPE:-1}" ;;
   F) LEVELS="${LEVELS:-mem:16 io:5 culprit:2}"
      REPEATS="${REPEATS:-4}"; OUT="${OUT:-/pilot/results-aws-new}"; SHAPE="${SHAPE:-0}" ;;
+  X) LEVELS="${LEVELS:-neighbor:3x100 delay:50 loss:5 bdelay:100x0.5}"
+     SERVICES="${SERVICES:-catalogue carts user payment}"
+     REPEATS="${REPEATS:-3}"; OUT="${OUT:-/pilot/results-aws-x}"; SHAPE="${SHAPE:-0}" ;;
   *) echo "unknown BLOCK $BLOCK" >&2; exit 1 ;;
 esac
 SERVICES="${SERVICES:-currencyservice productcatalogservice cartservice recommendationservice}"

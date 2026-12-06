@@ -6,8 +6,11 @@
 set -euo pipefail
 K="k3s kubectl"
 VICTIMS="${VICTIMS:-currencyservice productcatalogservice cartservice recommendationservice}"
+LOADGEN="${LOADGEN:-loadgenerator}"
 mapfile -t nodes < <($K get nodes -o jsonpath='{range .items[*]}{.metadata.creationTimestamp} {.metadata.name}{"\n"}{end}' | sort | awk '{print $2}')
-others=$($K get deploy -n default -o jsonpath='{.items[*].metadata.name}' | tr ' ' '\n' | grep -vxF -f <(echo "$VICTIMS" | tr ' ' '\n'; echo loadgenerator) | sort)
+# Deployments scaled to zero (the other application) are left alone.
+others=$($K get deploy -n default -o jsonpath='{range .items[?(@.spec.replicas>0)]}{.metadata.name}{"\n"}{end}' \
+  | grep -vxF -f <(echo "$VICTIMS" | tr ' ' '\n'; echo "$LOADGEN") | sort)
 i=0
 for d in $VICTIMS $others; do
   node=${nodes[$((i % ${#nodes[@]}))]}
@@ -15,7 +18,7 @@ for d in $VICTIMS $others; do
     -p "{\"spec\":{\"template\":{\"spec\":{\"nodeSelector\":{\"kubernetes.io/hostname\":\"$node\"}}}}}" >/dev/null
   i=$((i + 1))
 done
-$K patch deploy loadgenerator -n default --type merge \
+$K patch deploy "$LOADGEN" -n default --type merge \
   -p "{\"spec\":{\"template\":{\"spec\":{\"nodeSelector\":{\"kubernetes.io/hostname\":\"${nodes[0]}\"}}}}}" >/dev/null
 for d in $($K get deploy -n default -o name); do $K rollout status "$d" -n default --timeout=600s >/dev/null; done
 $K wait --for=condition=Available deploy --all -n default --timeout=600s >/dev/null

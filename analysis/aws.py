@@ -7,8 +7,8 @@ to the injection time (5 s by default, as in the paper's collector; --window 1 f
   polling arm, has one sample per 5 s window). Scorer v3 then ranks services exactly as analyze.py.
 
 Reports:
-  - the primary family R1-R5 on Block R (Holm-corrected), the same contrasts on Block N (N1-N5) and
-    F1-F3 on Block F, each with a mixed model (1 | victim) and leave-one-victim-out robustness;
+  - the primary family R1-R5 on Block R (Holm-corrected), the same contrasts on Block N (N1-N5),
+    F1-F3 on Block F and X1-X5 on Block X (Sock Shop), each with a mixed model (1 | victim) and leave-one-victim-out robustness;
   - AC@1 / AC@3 / MRR per fault and arm (aws_arms.csv);
   - for culprit runs, whether the culprit pod's CPU use shows in its own A0 metrics.
 
@@ -49,7 +49,8 @@ TESTS = ([("R" + i, "results-aws", f, a, b, k) for i, f, a, b, k in CORE]
          + [("N" + i, "results-aws-ns", f, a, b, k) for i, f, a, b, k in CORE]
          + [("F1", "results-aws-new", "mem", "K+ kernel counters (ext.)", "E+ eBPF (ext.)", "noninf"),
             ("F2", "results-aws-new", "io", "K+ kernel counters (ext.)", "E+ eBPF (ext.)", "noninf"),
-            ("F3", "results-aws-new", "culprit", "K kernel counters", "E eBPF", "noninf")])
+            ("F3", "results-aws-new", "culprit", "K kernel counters", "E eBPF", "noninf")]
+         + [("X" + i, "results-aws-x", f, a, b, k) for i, f, a, b, k in CORE])
 
 
 def windowed(run_dir, window):

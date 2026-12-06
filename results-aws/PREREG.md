@@ -116,3 +116,18 @@ zsplit method.
 - **N.** If N differs from R, load changes interact with the source. That is reported as is.
 - **F1–F3.** If they hold, the conclusion extends to memory, I/O and pod neighbours. If one fails, it
   names a fault class where eBPF adds information over counters.
+
+## Amendment 1 (2026-12-07 01:07 +0530, after Block R started, before any Block X run)
+
+Adds a second application. No earlier hypothesis, test or block changes.
+
+- **Block X.** Sock Shop (`microservices-demo/microservices-demo`, commit `9dff06f`, the last on master)
+  replaces Online Boutique on the same cluster (`scripts/aws/deploy-sockshop.sh`). It runs after
+  Blocks R, F and N.
+  - **Load.** Its own Locust load test with 10 users runs as the load generator.
+  - **Victims.** catalogue (Go), carts (Java), user (Go) and payment (Go), spread across nodes as before.
+  - **Faults.** neighbor 3x100, delay 50 ms, loss 5% and bdelay 100x0.5, with 3 repeats: 48 runs.
+- **Tests.** X1–X5 are R1–R5 on Block X, except that X1, X4 and X5 cover a single level each
+  (n = 12 per test). They are reported as secondary and uncorrected, with the same interpretation as
+  R1–R5: a test that holds on R and fails on X marks a claim that does not carry over to a second
+  application.
