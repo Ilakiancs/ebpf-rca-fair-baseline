@@ -1,5 +1,7 @@
 # Do You Need eBPF for Microservice Root-Cause Analysis?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889682.svg)](https://doi.org/10.5281/zenodo.24889682)
+
 Code, data and pre-registrations for the paper *Do You Need eBPF for Microservice Root-Cause Analysis?
 A Fair-Baseline Study of Kernel Telemetry Sources* (Ilakian Puvanendra, 2026). The paper is in
 [`paper/main.pdf`](paper/main.pdf).
@@ -90,7 +92,9 @@ limactl shell ebpf-pilot -- sudo /pilot/scripts/run_overhead.sh
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" button.
+The code and data are archived on Zenodo at
+[doi:10.5281/zenodo.24889682](https://doi.org/10.5281/zenodo.24889682); this DOI always resolves to
+the latest version. See [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" button.
 
 ## License
 
