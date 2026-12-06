@@ -1,0 +1,1297 @@
+run,fault,level,arm,aggregator,rank,ac1,rr
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0 app,max,8,0.0,0.125
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0 app,xsvc,11,0.0,0.09090909090909091
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0 app,fam,8,0.0,0.125
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,K kernel counters,max,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,K kernel counters,fam,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,S socket polling,max,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,S socket polling,xsvc,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,S socket polling,fam,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K,max,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K,xsvc,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K,fam,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-082404_bdelay_cartservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0 app,xsvc,8,0.0,0.125
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,E eBPF,max,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,E eBPF,xsvc,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,E eBPF,fam,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K,max,4,0.0,0.25
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K,xsvc,5,0.0,0.2
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K,fam,4,0.0,0.25
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+E,max,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+E,xsvc,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+E,fam,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-082751_bdelay_productcatalogservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0 app,max,9,0.0,0.1111111111111111
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0 app,xsvc,8,0.0,0.125
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0 app,fam,9,0.0,0.1111111111111111
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,S socket polling,max,5,0.0,0.2
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,S socket polling,xsvc,5,0.0,0.2
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,S socket polling,fam,5,0.0,0.2
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,E eBPF,max,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,E eBPF,xsvc,8,0.0,0.125
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,E eBPF,fam,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K,max,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K,xsvc,5,0.0,0.2
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K,fam,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),max,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),xsvc,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),fam,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,7,0.0,0.14285714285714285
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+E,max,8,0.0,0.125
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+E,xsvc,9,0.0,0.1111111111111111
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+E,fam,8,0.0,0.125
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S+E (all),max,8,0.0,0.125
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S+E (all),xsvc,9,0.0,0.1111111111111111
+20261206-083138_bloss_cartservice_10x1_r2,bloss,10x1,A0+K+S+E (all),fam,8,0.0,0.125
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0 app,max,4,0.0,0.25
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0 app,xsvc,4,0.0,0.25
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0 app,fam,4,0.0,0.25
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,K kernel counters,max,7,0.0,0.14285714285714285
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,K kernel counters,fam,4,0.0,0.25
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,S socket polling,max,2,0.0,0.5
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,S socket polling,fam,2,0.0,0.5
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,E eBPF,max,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,E eBPF,xsvc,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,E eBPF,fam,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K,max,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K,xsvc,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K,fam,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),max,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),xsvc,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),fam,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,5,0.0,0.2
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+E,max,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+E,xsvc,7,0.0,0.14285714285714285
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+E,fam,7,0.0,0.14285714285714285
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S+E (all),max,6,0.0,0.16666666666666666
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S+E (all),xsvc,7,0.0,0.14285714285714285
+20261206-083525_bloss_recommendationservice_10x1_r1,bloss,10x1,A0+K+S+E (all),fam,8,0.0,0.125
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0 app,max,2,0.0,0.5
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0 app,xsvc,2,0.0,0.5
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0 app,fam,2,0.0,0.5
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,K kernel counters,max,8,0.0,0.125
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,S socket polling,max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,S socket polling,xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,S socket polling,fam,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K,max,4,0.0,0.25
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K,xsvc,4,0.0,0.25
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K,fam,4,0.0,0.25
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-083912_bdelay_recommendationservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0 app,max,8,0.0,0.125
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0 app,xsvc,8,0.0,0.125
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0 app,fam,8,0.0,0.125
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,K kernel counters,max,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,K kernel counters,fam,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,S socket polling,max,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,S socket polling,xsvc,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,S socket polling,fam,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,E eBPF,max,3,0.0,0.3333333333333333
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,E eBPF,xsvc,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,E eBPF,fam,5,0.0,0.2
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K,max,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K,xsvc,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K,fam,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+E,max,5,0.0,0.2
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+E,xsvc,3,0.0,0.3333333333333333
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+E,fam,7,0.0,0.14285714285714285
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-084259_bloss_cartservice_10x1_r3,bloss,10x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0 app,max,11,0.0,0.09090909090909091
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0 app,xsvc,8,0.0,0.125
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0 app,fam,11,0.0,0.09090909090909091
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,K kernel counters,max,5,0.0,0.2
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,K kernel counters,xsvc,5,0.0,0.2
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,K kernel counters,fam,5,0.0,0.2
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,S socket polling,max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,S socket polling,xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,S socket polling,fam,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K,max,6,0.0,0.16666666666666666
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K,fam,6,0.0,0.16666666666666666
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-084646_bdelay_productcatalogservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,K kernel counters,max,1,1.0,1.0
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,K kernel counters,fam,1,1.0,1.0
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,S socket polling,max,6,0.0,0.16666666666666666
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,S socket polling,xsvc,6,0.0,0.16666666666666666
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,S socket polling,fam,6,0.0,0.16666666666666666
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K,max,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-085034_bdelay_recommendationservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0 app,max,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0 app,fam,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,K kernel counters,max,10,0.0,0.1
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,K kernel counters,fam,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,S socket polling,max,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,S socket polling,fam,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,E eBPF,max,7,0.0,0.14285714285714285
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,E eBPF,xsvc,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,E eBPF,fam,8,0.0,0.125
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K,max,4,0.0,0.25
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K,xsvc,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K,fam,2,0.0,0.5
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+E,max,5,0.0,0.2
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+E,xsvc,3,0.0,0.3333333333333333
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+E,fam,6,0.0,0.16666666666666666
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S+E (all),max,5,0.0,0.2
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S+E (all),xsvc,5,0.0,0.2
+20261206-085421_bloss_currencyservice_10x1_r3,bloss,10x1,A0+K+S+E (all),fam,4,0.0,0.25
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0 app,max,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0 app,xsvc,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0 app,fam,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,K kernel counters,max,6,0.0,0.16666666666666666
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,K kernel counters,xsvc,7,0.0,0.14285714285714285
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K,max,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K,xsvc,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K,fam,1,1.0,1.0
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-085808_bdelay_recommendationservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0 app,max,4,0.0,0.25
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0 app,xsvc,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0 app,fam,4,0.0,0.25
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,K kernel counters,max,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,K kernel counters,fam,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K,max,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K,xsvc,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K,fam,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-090155_bdelay_cartservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0 app,max,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0 app,fam,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,K kernel counters,max,11,0.0,0.09090909090909091
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,S socket polling,max,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,S socket polling,fam,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,E eBPF,max,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,E eBPF,xsvc,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,E eBPF,fam,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K,max,11,0.0,0.09090909090909091
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K,xsvc,4,0.0,0.25
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+E,max,11,0.0,0.09090909090909091
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+E,xsvc,10,0.0,0.1
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+E,fam,11,0.0,0.09090909090909091
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S+E (all),max,4,0.0,0.25
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S+E (all),xsvc,4,0.0,0.25
+20261206-090542_bloss_recommendationservice_10x1_r3,bloss,10x1,A0+K+S+E (all),fam,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0 app,max,10,0.0,0.1
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0 app,xsvc,11,0.0,0.09090909090909091
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0 app,fam,10,0.0,0.1
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,max,4,0.0,0.25
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,xsvc,5,0.0,0.2
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,fam,4,0.0,0.25
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,S socket polling,max,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,S socket polling,xsvc,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K,max,7,0.0,0.14285714285714285
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K,xsvc,8,0.0,0.125
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K,fam,7,0.0,0.14285714285714285
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-090929_bdelay_recommendationservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0 app,max,8,0.0,0.125
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0 app,xsvc,8,0.0,0.125
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0 app,fam,8,0.0,0.125
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,K kernel counters,max,4,0.0,0.25
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,K kernel counters,fam,4,0.0,0.25
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K,max,6,0.0,0.16666666666666666
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K,fam,5,0.0,0.2
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-091316_bdelay_cartservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0 app,max,1,1.0,1.0
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0 app,xsvc,1,1.0,1.0
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0 app,fam,1,1.0,1.0
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,K kernel counters,max,8,0.0,0.125
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,K kernel counters,fam,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,S socket polling,max,6,0.0,0.16666666666666666
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,S socket polling,xsvc,8,0.0,0.125
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,S socket polling,fam,6,0.0,0.16666666666666666
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,E eBPF,max,5,0.0,0.2
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,E eBPF,xsvc,3,0.0,0.3333333333333333
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,E eBPF,fam,4,0.0,0.25
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K,max,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K,xsvc,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K,fam,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+E,max,4,0.0,0.25
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+E,xsvc,3,0.0,0.3333333333333333
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+E,fam,4,0.0,0.25
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S+E (all),max,4,0.0,0.25
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S+E (all),xsvc,4,0.0,0.25
+20261206-091703_bloss_currencyservice_10x1_r2,bloss,10x1,A0+K+S+E (all),fam,4,0.0,0.25
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0 app,max,7,0.0,0.14285714285714285
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0 app,fam,7,0.0,0.14285714285714285
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,max,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,xsvc,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,fam,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,S socket polling,max,4,0.0,0.25
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,S socket polling,xsvc,4,0.0,0.25
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,S socket polling,fam,4,0.0,0.25
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K,max,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K,xsvc,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K,fam,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-092050_bdelay_currencyservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0 app,max,6,0.0,0.16666666666666666
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0 app,fam,6,0.0,0.16666666666666666
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,max,10,0.0,0.1
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,xsvc,2,0.0,0.5
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,fam,2,0.0,0.5
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,S socket polling,max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,S socket polling,xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,S socket polling,fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K,max,8,0.0,0.125
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K,fam,3,0.0,0.3333333333333333
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-092437_bdelay_productcatalogservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0 app,max,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0 app,xsvc,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0 app,fam,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,K kernel counters,max,9,0.0,0.1111111111111111
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,S socket polling,max,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,S socket polling,xsvc,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,S socket polling,fam,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K,max,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K,xsvc,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K,fam,11,0.0,0.09090909090909091
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-092825_bdelay_recommendationservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0 app,xsvc,5,0.0,0.2
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,K kernel counters,max,7,0.0,0.14285714285714285
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,K kernel counters,fam,2,0.0,0.5
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,S socket polling,max,3,0.0,0.3333333333333333
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,E eBPF,max,10,0.0,0.1
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,E eBPF,xsvc,5,0.0,0.2
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,E eBPF,fam,10,0.0,0.1
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K,max,8,0.0,0.125
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K,fam,2,0.0,0.5
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),max,4,0.0,0.25
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),xsvc,4,0.0,0.25
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,4,0.0,0.25
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,4,0.0,0.25
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+E,max,10,0.0,0.1
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+E,xsvc,5,0.0,0.2
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+E,fam,11,0.0,0.09090909090909091
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S+E (all),max,6,0.0,0.16666666666666666
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S+E (all),xsvc,5,0.0,0.2
+20261206-093212_bloss_productcatalogservice_10x1_r2,bloss,10x1,A0+K+S+E (all),fam,3,0.0,0.3333333333333333
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0 app,max,9,0.0,0.1111111111111111
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0 app,xsvc,10,0.0,0.1
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0 app,fam,9,0.0,0.1111111111111111
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,max,9,0.0,0.1111111111111111
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,S socket polling,max,5,0.0,0.2
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,S socket polling,xsvc,5,0.0,0.2
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,S socket polling,fam,5,0.0,0.2
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K,max,11,0.0,0.09090909090909091
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K,xsvc,11,0.0,0.09090909090909091
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K,fam,11,0.0,0.09090909090909091
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),max,10,0.0,0.1
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,10,0.0,0.1
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),fam,8,0.0,0.125
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,10,0.0,0.1
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,10,0.0,0.1
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,8,0.0,0.125
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-093559_bdelay_recommendationservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0 app,max,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0 app,xsvc,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0 app,fam,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,S socket polling,max,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,S socket polling,xsvc,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,S socket polling,fam,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K,max,6,0.0,0.16666666666666666
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K,fam,6,0.0,0.16666666666666666
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),max,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),xsvc,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),fam,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,4,0.0,0.25
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-093946_bdelay_cartservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0 app,max,11,0.0,0.09090909090909091
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0 app,xsvc,8,0.0,0.125
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0 app,fam,11,0.0,0.09090909090909091
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,K kernel counters,max,6,0.0,0.16666666666666666
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,K kernel counters,xsvc,6,0.0,0.16666666666666666
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,K kernel counters,fam,6,0.0,0.16666666666666666
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,S socket polling,max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,S socket polling,xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,S socket polling,fam,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K,max,11,0.0,0.09090909090909091
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K,xsvc,9,0.0,0.1111111111111111
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K,fam,8,0.0,0.125
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-094333_bdelay_currencyservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0 app,max,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0 app,xsvc,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0 app,fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,K kernel counters,max,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,K kernel counters,fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,S socket polling,max,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,S socket polling,fam,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,E eBPF,max,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,E eBPF,xsvc,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,E eBPF,fam,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K,max,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K,xsvc,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K,fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+E,max,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+E,xsvc,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+E,fam,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-094720_bloss_recommendationservice_10x1_r2,bloss,10x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0 app,max,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0 app,fam,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,K kernel counters,max,8,0.0,0.125
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,S socket polling,max,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,S socket polling,xsvc,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,S socket polling,fam,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,E eBPF,max,9,0.0,0.1111111111111111
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,E eBPF,xsvc,9,0.0,0.1111111111111111
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,E eBPF,fam,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K,max,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K,xsvc,7,0.0,0.14285714285714285
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K,fam,6,0.0,0.16666666666666666
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),max,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),xsvc,9,0.0,0.1111111111111111
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),fam,8,0.0,0.125
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,9,0.0,0.1111111111111111
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,8,0.0,0.125
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+E,max,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+E,xsvc,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+E,fam,11,0.0,0.09090909090909091
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S+E (all),max,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S+E (all),xsvc,10,0.0,0.1
+20261206-095107_bloss_cartservice_10x1_r1,bloss,10x1,A0+K+S+E (all),fam,8,0.0,0.125
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0 app,max,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0 app,fam,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,S socket polling,max,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,S socket polling,xsvc,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,E eBPF,max,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,E eBPF,xsvc,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,E eBPF,fam,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K,max,5,0.0,0.2
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K,xsvc,4,0.0,0.25
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K,fam,4,0.0,0.25
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),max,5,0.0,0.2
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,6,0.0,0.16666666666666666
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),fam,6,0.0,0.16666666666666666
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,5,0.0,0.2
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,6,0.0,0.16666666666666666
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,6,0.0,0.16666666666666666
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+E,max,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+E,xsvc,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+E,fam,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),max,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-095454_bdelay_cartservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0 app,max,8,0.0,0.125
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0 app,xsvc,6,0.0,0.16666666666666666
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0 app,fam,8,0.0,0.125
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,K kernel counters,max,8,0.0,0.125
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,K kernel counters,xsvc,8,0.0,0.125
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,E eBPF,max,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,E eBPF,xsvc,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,E eBPF,fam,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K,max,8,0.0,0.125
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K,xsvc,10,0.0,0.1
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K,fam,11,0.0,0.09090909090909091
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+E,max,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+E,xsvc,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+E,fam,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-095841_bdelay_currencyservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0 app,xsvc,8,0.0,0.125
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,K kernel counters,max,2,0.0,0.5
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,K kernel counters,fam,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,S socket polling,max,8,0.0,0.125
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,S socket polling,xsvc,9,0.0,0.1111111111111111
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,S socket polling,fam,8,0.0,0.125
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,E eBPF,max,4,0.0,0.25
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,E eBPF,xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,E eBPF,fam,3,0.0,0.3333333333333333
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K,max,3,0.0,0.3333333333333333
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K,xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K,fam,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),max,6,0.0,0.16666666666666666
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,6,0.0,0.16666666666666666
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+E,max,5,0.0,0.2
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+E,xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+E,fam,4,0.0,0.25
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S+E (all),max,9,0.0,0.1111111111111111
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-100228_bloss_productcatalogservice_10x1_r1,bloss,10x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0 app,xsvc,4,0.0,0.25
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,K kernel counters,max,8,0.0,0.125
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,E eBPF,max,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,E eBPF,xsvc,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,E eBPF,fam,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K,max,7,0.0,0.14285714285714285
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K,xsvc,8,0.0,0.125
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K,fam,7,0.0,0.14285714285714285
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+E,max,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+E,xsvc,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+E,fam,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),max,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),xsvc,3,0.0,0.3333333333333333
+20261206-100616_bdelay_recommendationservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),fam,3,0.0,0.3333333333333333
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0 app,max,7,0.0,0.14285714285714285
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0 app,xsvc,8,0.0,0.125
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0 app,fam,7,0.0,0.14285714285714285
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,max,9,0.0,0.1111111111111111
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,xsvc,7,0.0,0.14285714285714285
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,fam,6,0.0,0.16666666666666666
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,S socket polling,max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,S socket polling,xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,S socket polling,fam,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K,max,9,0.0,0.1111111111111111
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K,xsvc,8,0.0,0.125
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K,fam,7,0.0,0.14285714285714285
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-101003_bdelay_productcatalogservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0 app,max,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0 app,xsvc,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0 app,fam,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,max,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,xsvc,7,0.0,0.14285714285714285
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,fam,5,0.0,0.2
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,S socket polling,max,3,0.0,0.3333333333333333
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,S socket polling,xsvc,3,0.0,0.3333333333333333
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,E eBPF,max,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,E eBPF,xsvc,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,E eBPF,fam,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K,max,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K,xsvc,8,0.0,0.125
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K,fam,6,0.0,0.16666666666666666
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),max,8,0.0,0.125
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,8,0.0,0.125
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),fam,5,0.0,0.2
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,8,0.0,0.125
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,8,0.0,0.125
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,5,0.0,0.2
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+E,max,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+E,xsvc,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+E,fam,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),max,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-101350_bdelay_currencyservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0 app,max,4,0.0,0.25
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0 app,fam,4,0.0,0.25
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,K kernel counters,max,9,0.0,0.1111111111111111
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,E eBPF,max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,E eBPF,xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,E eBPF,fam,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K,max,5,0.0,0.2
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K,xsvc,4,0.0,0.25
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K,fam,5,0.0,0.2
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+E,max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+E,xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+E,fam,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-101737_bdelay_productcatalogservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0 app,xsvc,2,0.0,0.5
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,K kernel counters,max,7,0.0,0.14285714285714285
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,K kernel counters,fam,2,0.0,0.5
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,S socket polling,max,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,S socket polling,xsvc,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,S socket polling,fam,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,E eBPF,max,6,0.0,0.16666666666666666
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,E eBPF,xsvc,4,0.0,0.25
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,E eBPF,fam,6,0.0,0.16666666666666666
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K,max,4,0.0,0.25
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),max,6,0.0,0.16666666666666666
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),xsvc,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,6,0.0,0.16666666666666666
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+E,max,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+E,xsvc,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+E,fam,5,0.0,0.2
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S+E (all),max,7,0.0,0.14285714285714285
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S+E (all),xsvc,6,0.0,0.16666666666666666
+20261206-102124_bloss_currencyservice_10x1_r1,bloss,10x1,A0+K+S+E (all),fam,4,0.0,0.25
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0 app,xsvc,4,0.0,0.25
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,K kernel counters,max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,K kernel counters,fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K,max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K,xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K,fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-102511_bdelay_productcatalogservice_20x1_r3,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0 app,max,5,0.0,0.2
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0 app,xsvc,5,0.0,0.2
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0 app,fam,5,0.0,0.2
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,K kernel counters,max,5,0.0,0.2
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,K kernel counters,xsvc,6,0.0,0.16666666666666666
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,K kernel counters,fam,6,0.0,0.16666666666666666
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,S socket polling,max,3,0.0,0.3333333333333333
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,S socket polling,xsvc,3,0.0,0.3333333333333333
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K,max,7,0.0,0.14285714285714285
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K,xsvc,8,0.0,0.125
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K,fam,8,0.0,0.125
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),max,7,0.0,0.14285714285714285
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),xsvc,7,0.0,0.14285714285714285
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),fam,6,0.0,0.16666666666666666
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,7,0.0,0.14285714285714285
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,7,0.0,0.14285714285714285
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,6,0.0,0.16666666666666666
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-102858_bdelay_productcatalogservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0 app,max,10,0.0,0.1
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0 app,xsvc,8,0.0,0.125
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0 app,fam,10,0.0,0.1
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,K kernel counters,max,5,0.0,0.2
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,K kernel counters,fam,5,0.0,0.2
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,S socket polling,max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,S socket polling,xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,S socket polling,fam,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,E eBPF,max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,E eBPF,xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,E eBPF,fam,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K,max,5,0.0,0.2
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K,fam,8,0.0,0.125
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+E,max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+E,xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+E,fam,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-103245_bdelay_currencyservice_100x1_r2,bdelay,100x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0 app,max,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0 app,xsvc,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0 app,fam,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,max,2,0.0,0.5
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,xsvc,2,0.0,0.5
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,fam,2,0.0,0.5
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,S socket polling,max,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,S socket polling,xsvc,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,S socket polling,fam,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K,max,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K,xsvc,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K,fam,2,0.0,0.5
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-103632_bdelay_recommendationservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0 app,max,5,0.0,0.2
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0 app,fam,5,0.0,0.2
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,max,11,0.0,0.09090909090909091
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,S socket polling,max,5,0.0,0.2
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,S socket polling,xsvc,5,0.0,0.2
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,S socket polling,fam,5,0.0,0.2
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K,max,6,0.0,0.16666666666666666
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K,xsvc,9,0.0,0.1111111111111111
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K,fam,7,0.0,0.14285714285714285
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),max,9,0.0,0.1111111111111111
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,9,0.0,0.1111111111111111
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S (no eBPF),fam,8,0.0,0.125
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,9,0.0,0.1111111111111111
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,9,0.0,0.1111111111111111
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,8,0.0,0.125
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-104020_bdelay_cartservice_100x0.5_r1,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0 app,xsvc,4,0.0,0.25
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,K kernel counters,max,5,0.0,0.2
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,K kernel counters,xsvc,6,0.0,0.16666666666666666
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,K kernel counters,fam,6,0.0,0.16666666666666666
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,E eBPF,max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,E eBPF,xsvc,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,E eBPF,fam,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K,max,7,0.0,0.14285714285714285
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K,xsvc,8,0.0,0.125
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K,fam,7,0.0,0.14285714285714285
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+E,max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+E,xsvc,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+E,fam,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-104407_bdelay_currencyservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0 app,max,8,0.0,0.125
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0 app,xsvc,10,0.0,0.1
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0 app,fam,8,0.0,0.125
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,K kernel counters,xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,S socket polling,max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,S socket polling,xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,S socket polling,fam,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K,max,4,0.0,0.25
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K,xsvc,4,0.0,0.25
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K,fam,4,0.0,0.25
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-104754_bdelay_cartservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0 app,max,6,0.0,0.16666666666666666
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0 app,xsvc,5,0.0,0.2
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0 app,fam,6,0.0,0.16666666666666666
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,max,8,0.0,0.125
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,xsvc,4,0.0,0.25
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,S socket polling,max,1,1.0,1.0
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,S socket polling,xsvc,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,S socket polling,fam,1,1.0,1.0
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,E eBPF,max,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,E eBPF,xsvc,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,E eBPF,fam,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K,max,9,0.0,0.1111111111111111
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K,fam,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+E,max,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+E,xsvc,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+E,fam,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),max,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),xsvc,3,0.0,0.3333333333333333
+20261206-105141_bdelay_productcatalogservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),fam,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0 app,xsvc,4,0.0,0.25
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,K kernel counters,fam,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,S socket polling,max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,S socket polling,xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,S socket polling,fam,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K,max,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K,xsvc,4,0.0,0.25
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-105528_bdelay_currencyservice_100x1_r3,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0 app,max,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0 app,xsvc,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0 app,fam,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,K kernel counters,max,10,0.0,0.1
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,K kernel counters,fam,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,S socket polling,max,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,S socket polling,xsvc,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,S socket polling,fam,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,E eBPF,max,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,E eBPF,xsvc,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,E eBPF,fam,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K,max,8,0.0,0.125
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K,xsvc,6,0.0,0.16666666666666666
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K,fam,4,0.0,0.25
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+E,max,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+E,xsvc,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+E,fam,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-110202_bdelay_productcatalogservice_100x1_r1,bdelay,100x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0 app,max,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0 app,fam,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,K kernel counters,max,1,1.0,1.0
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,K kernel counters,fam,1,1.0,1.0
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,S socket polling,max,2,0.0,0.5
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,S socket polling,xsvc,2,0.0,0.5
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,S socket polling,fam,2,0.0,0.5
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,E eBPF,max,4,0.0,0.25
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,E eBPF,xsvc,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,E eBPF,fam,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K,max,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+E,max,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+E,xsvc,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+E,fam,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S+E (all),max,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S+E (all),xsvc,5,0.0,0.2
+20261206-110549_bloss_productcatalogservice_10x1_r3,bloss,10x1,A0+K+S+E (all),fam,5,0.0,0.2
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0 app,xsvc,6,0.0,0.16666666666666666
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,K kernel counters,max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,K kernel counters,xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,K kernel counters,fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,E eBPF,max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,E eBPF,xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,E eBPF,fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K,max,3,0.0,0.3333333333333333
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K,fam,3,0.0,0.3333333333333333
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+E,max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+E,xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+E,fam,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),max,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-110937_bdelay_currencyservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0 app,max,7,0.0,0.14285714285714285
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0 app,xsvc,9,0.0,0.1111111111111111
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0 app,fam,7,0.0,0.14285714285714285
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,K kernel counters,max,6,0.0,0.16666666666666666
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,S socket polling,max,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,S socket polling,xsvc,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,S socket polling,fam,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K,max,8,0.0,0.125
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K,xsvc,11,0.0,0.09090909090909091
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K,fam,11,0.0,0.09090909090909091
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-111324_bdelay_cartservice_20x1_r2,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0 app,max,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0 app,xsvc,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0 app,fam,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,K kernel counters,max,3,0.0,0.3333333333333333
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,K kernel counters,xsvc,4,0.0,0.25
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,K kernel counters,fam,4,0.0,0.25
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,S socket polling,max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,S socket polling,xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,S socket polling,fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,E eBPF,max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,E eBPF,xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,E eBPF,fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K,max,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K,xsvc,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K,fam,1,1.0,1.0
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S (no eBPF),fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+E,max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+E,xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+E,fam,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),max,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),xsvc,2,0.0,0.5
+20261206-111711_bdelay_recommendationservice_20x1_r1,bdelay,20x1,A0+K+S+E (all),fam,2,0.0,0.5
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0 app,max,1,1.0,1.0
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0 app,xsvc,1,1.0,1.0
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0 app,fam,1,1.0,1.0
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,max,6,0.0,0.16666666666666666
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,xsvc,6,0.0,0.16666666666666666
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,K kernel counters,fam,11,0.0,0.09090909090909091
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,S socket polling,max,2,0.0,0.5
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,S socket polling,xsvc,2,0.0,0.5
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,S socket polling,fam,2,0.0,0.5
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,E eBPF,max,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,E eBPF,xsvc,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,E eBPF,fam,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K,max,6,0.0,0.16666666666666666
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K,xsvc,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K,fam,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+E,max,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+E,xsvc,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+E,fam,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),max,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),xsvc,5,0.0,0.2
+20261206-112444_bdelay_cartservice_100x0.5_r2,bdelay,100x0.5,A0+K+S+E (all),fam,5,0.0,0.2
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0 app,max,8,0.0,0.125
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0 app,xsvc,5,0.0,0.2
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0 app,fam,8,0.0,0.125
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,max,4,0.0,0.25
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,xsvc,3,0.0,0.3333333333333333
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,K kernel counters,fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,S socket polling,max,5,0.0,0.2
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,S socket polling,xsvc,5,0.0,0.2
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,S socket polling,fam,5,0.0,0.2
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,E eBPF,max,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,E eBPF,xsvc,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,E eBPF,fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K,max,6,0.0,0.16666666666666666
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K,xsvc,3,0.0,0.3333333333333333
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K,fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),max,8,0.0,0.125
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),xsvc,3,0.0,0.3333333333333333
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",max,8,0.0,0.125
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,3,0.0,0.3333333333333333
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+E,max,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+E,xsvc,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+E,fam,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),max,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-112834_bdelay_currencyservice_100x0.5_r3,bdelay,100x0.5,A0+K+S+E (all),fam,1,1.0,1.0

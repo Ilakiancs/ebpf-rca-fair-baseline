@@ -1,0 +1,1249 @@
+run,fault,level,arm,aggregator,rank,ac1,rr
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-002950_neighbor_productcatalogservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0 app,max,3,0.0,0.3333333333333333
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0 app,fam,3,0.0,0.3333333333333333
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-003337_neighbor_recommendationservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-003723_neighbor_cartservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0 app,max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0 app,xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0 app,fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,K kernel counters,max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,K kernel counters,xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,K kernel counters,fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,E eBPF,max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,E eBPF,xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,E eBPF,fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K,max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K,xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K,fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+E,max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+E,xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+E,fam,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S+E (all),max,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-004110_cpu_currencyservice_40_r1,cpu,40,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-004457_neighbor_currencyservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-004844_neighbor_recommendationservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0 app,max,4,0.0,0.25
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0 app,xsvc,5,0.0,0.2
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0 app,fam,4,0.0,0.25
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-005231_neighbor_cartservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0 app,max,2,0.0,0.5
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0 app,xsvc,2,0.0,0.5
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0 app,fam,2,0.0,0.5
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-005618_neighbor_currencyservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0 app,max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0 app,xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0 app,fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,K kernel counters,max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,K kernel counters,xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,K kernel counters,fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,E eBPF,max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,E eBPF,xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,E eBPF,fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K,max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K,xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K,fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+E,max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+E,xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+E,fam,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S+E (all),max,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-010005_cpu_productcatalogservice_40_r1,cpu,40,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0 app,xsvc,4,0.0,0.25
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,K kernel counters,max,9,0.0,0.1111111111111111
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,K kernel counters,xsvc,11,0.0,0.09090909090909091
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,K kernel counters,fam,9,0.0,0.1111111111111111
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K,max,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K,xsvc,4,0.0,0.25
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K,fam,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),max,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),xsvc,4,0.0,0.25
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),fam,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,4,0.0,0.25
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,3,0.0,0.3333333333333333
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-010352_neighbor_currencyservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0 app,max,2,0.0,0.5
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0 app,xsvc,2,0.0,0.5
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0 app,fam,2,0.0,0.5
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-010739_neighbor_productcatalogservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-011126_neighbor_recommendationservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0 app,max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0 app,xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0 app,fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-011900_neighbor_productcatalogservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0 app,max,2,0.0,0.5
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0 app,xsvc,2,0.0,0.5
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0 app,fam,2,0.0,0.5
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-012326_neighbor_cartservice_3x100_r1,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-012713_neighbor_cartservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0 app,max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0 app,xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0 app,fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-013100_neighbor_recommendationservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0 app,max,2,0.0,0.5
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0 app,xsvc,5,0.0,0.2
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0 app,fam,2,0.0,0.5
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-013447_neighbor_recommendationservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-013834_neighbor_recommendationservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0 app,max,5,0.0,0.2
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0 app,xsvc,8,0.0,0.125
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0 app,fam,5,0.0,0.2
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-014221_neighbor_cartservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0 app,max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0 app,xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0 app,fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,K kernel counters,max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,K kernel counters,xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,K kernel counters,fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,E eBPF,max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,E eBPF,xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,E eBPF,fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K,max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K,xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K,fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+E,max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+E,xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+E,fam,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S+E (all),max,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-014608_cpu_recommendationservice_40_r1,cpu,40,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0 app,max,2,0.0,0.5
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0 app,xsvc,2,0.0,0.5
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0 app,fam,2,0.0,0.5
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-014954_neighbor_recommendationservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-015341_neighbor_cartservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0 app,max,4,0.0,0.25
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0 app,xsvc,5,0.0,0.2
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0 app,fam,4,0.0,0.25
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-015728_neighbor_currencyservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0 app,max,2,0.0,0.5
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0 app,xsvc,2,0.0,0.5
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0 app,fam,2,0.0,0.5
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-020114_neighbor_recommendationservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0 app,max,4,0.0,0.25
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0 app,xsvc,5,0.0,0.2
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0 app,fam,4,0.0,0.25
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-020501_neighbor_productcatalogservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-020848_neighbor_productcatalogservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-021235_neighbor_productcatalogservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0 app,xsvc,2,0.0,0.5
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-021621_neighbor_productcatalogservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0 app,max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0 app,xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0 app,fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-022008_neighbor_recommendationservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-022355_neighbor_cartservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0 app,max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0 app,xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0 app,fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,K kernel counters,max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,K kernel counters,xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,K kernel counters,fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,E eBPF,max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,E eBPF,xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,E eBPF,fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K,max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K,xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K,fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+E,max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+E,xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+E,fam,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S+E (all),max,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-022742_cpu_cartservice_40_r1,cpu,40,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0 app,max,4,0.0,0.25
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0 app,fam,4,0.0,0.25
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-023129_neighbor_currencyservice_1x100_r2,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-023516_neighbor_cartservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0 app,max,3,0.0,0.3333333333333333
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0 app,xsvc,4,0.0,0.25
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0 app,fam,3,0.0,0.3333333333333333
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-023903_neighbor_productcatalogservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0 app,xsvc,2,0.0,0.5
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-024250_neighbor_currencyservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0 app,xsvc,4,0.0,0.25
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-024637_neighbor_productcatalogservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0 app,max,3,0.0,0.3333333333333333
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0 app,xsvc,4,0.0,0.25
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0 app,fam,3,0.0,0.3333333333333333
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-025024_neighbor_recommendationservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0 app,max,2,0.0,0.5
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0 app,xsvc,2,0.0,0.5
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0 app,fam,2,0.0,0.5
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-025411_neighbor_cartservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-025758_neighbor_cartservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0 app,max,2,0.0,0.5
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0 app,xsvc,2,0.0,0.5
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0 app,fam,2,0.0,0.5
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-030144_neighbor_recommendationservice_3x100_r2,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0 app,max,3,0.0,0.3333333333333333
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0 app,xsvc,4,0.0,0.25
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0 app,fam,3,0.0,0.3333333333333333
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-030531_neighbor_currencyservice_1x25_r3,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0 app,max,2,0.0,0.5
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0 app,xsvc,2,0.0,0.5
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0 app,fam,2,0.0,0.5
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-030918_neighbor_recommendationservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0 app,max,7,0.0,0.14285714285714285
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0 app,fam,7,0.0,0.14285714285714285
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-031305_neighbor_cartservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0 app,max,4,0.0,0.25
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0 app,xsvc,4,0.0,0.25
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0 app,fam,4,0.0,0.25
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-031652_neighbor_currencyservice_1x50_r1,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0 app,xsvc,2,0.0,0.5
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-032039_neighbor_cartservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0 app,max,3,0.0,0.3333333333333333
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0 app,fam,3,0.0,0.3333333333333333
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-032426_neighbor_currencyservice_1x100_r1,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0 app,max,3,0.0,0.3333333333333333
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0 app,fam,3,0.0,0.3333333333333333
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-032813_neighbor_productcatalogservice_1x50_r3,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-033159_neighbor_productcatalogservice_1x25_r1,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0 app,max,2,0.0,0.5
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0 app,xsvc,3,0.0,0.3333333333333333
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0 app,fam,2,0.0,0.5
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,K kernel counters,max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,K kernel counters,xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,K kernel counters,fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,E eBPF,max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,E eBPF,xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,E eBPF,fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K,max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K,xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K,fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+E,max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+E,xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+E,fam,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),max,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-033546_neighbor_currencyservice_1x25_r2,neighbor,1x25,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0 app,max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0 app,xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0 app,fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,K kernel counters,max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,K kernel counters,fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,E eBPF,max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,E eBPF,xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,E eBPF,fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K,max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K,xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K,fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+E,max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+E,xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+E,fam,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-033933_neighbor_productcatalogservice_1x100_r3,neighbor,1x100,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0 app,max,6,0.0,0.16666666666666666
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0 app,xsvc,9,0.0,0.1111111111111111
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0 app,fam,6,0.0,0.16666666666666666
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,K kernel counters,max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,K kernel counters,xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,K kernel counters,fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,E eBPF,max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,E eBPF,xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,E eBPF,fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K,max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K,xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K,fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+E,max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+E,xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+E,fam,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),max,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-034320_neighbor_currencyservice_1x50_r2,neighbor,1x50,A0+K+S+E (all),fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0 app,max,6,0.0,0.16666666666666666
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0 app,xsvc,7,0.0,0.14285714285714285
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0 app,fam,6,0.0,0.16666666666666666
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,K kernel counters,max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,K kernel counters,xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,K kernel counters,fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,E eBPF,max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,E eBPF,xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,E eBPF,fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K,max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K,xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K,fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S (no eBPF),fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+E,max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+E,xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+E,fam,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),max,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),xsvc,1,1.0,1.0
+20261206-034707_neighbor_currencyservice_3x100_r3,neighbor,3x100,A0+K+S+E (all),fam,1,1.0,1.0
