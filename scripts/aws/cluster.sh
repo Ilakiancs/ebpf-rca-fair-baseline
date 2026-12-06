@@ -26,7 +26,7 @@ priv() { nodes | sed -n "${1}p" | awk '{print $2}'; }
 count() { nodes | wc -l | tr -d ' '; }
 sync_code() {
   rsync -a --delete -e "$SSH" --rsync-path="sudo rsync" --exclude 'results*' --exclude 'paper' --exclude '.git' \
-    --exclude 'collector/core/build' --exclude '__pycache__' --exclude 'lima' "$PILOT/" "ubuntu@$1:/pilot/"
+    --exclude 'collector/core/build' --exclude '__pycache__' --exclude 'lima' --exclude '/*.log' "$PILOT/" "ubuntu@$1:/pilot/"
 }
 
 case "${1:-}" in
