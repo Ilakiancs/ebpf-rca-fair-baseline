@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Do You Need eBPF for Microservice Root-Cause Analysis? A Fair-Baseline Study of Kernel Telemetry Sources: code and data"
+type: software
+authors:
+  - family-names: Puvanendra
+    given-names: Ilakian
+    email: ilakian15@gmail.com
+repository-code: "https://github.com/Ilakiancs/ebpf-rca-fair-baseline"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - eBPF
+  - root-cause analysis
+  - microservices
+  - observability
+  - pressure stall information
+  - Kubernetes

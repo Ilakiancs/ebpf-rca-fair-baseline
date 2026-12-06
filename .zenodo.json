@@ -1,0 +1,9 @@
+{
+  "title": "Do You Need eBPF for Microservice Root-Cause Analysis? A Fair-Baseline Study of Kernel Telemetry Sources: code and data",
+  "upload_type": "software",
+  "description": "Code, raw run data and pre-registrations for a controlled study of whether eBPF kernel telemetry improves microservice root-cause localisation beyond PSI, cgroup statistics, per-namespace TCP counters and socket polling. Includes the collector, bpftrace probes, fault-injection and experiment scripts, 210 runs of data, the analysis code and the LaTeX source of the paper.",
+  "creators": [{"name": "Puvanendra, Ilakian", "affiliation": "Independent Researcher"}],
+  "license": "MIT",
+  "keywords": ["eBPF", "root-cause analysis", "microservices", "observability", "pressure stall information", "Kubernetes"],
+  "access_right": "open"
+}
