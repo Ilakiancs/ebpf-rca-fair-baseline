@@ -267,8 +267,28 @@ AC@1 of arm E: 0.62 (0.25 s bursts) and 0.75 (0.5 s bursts), against 0.25 and 0.
 **Verdict, using the interpretation fixed in advance (H1 holds, H2 holds):** eBPF earns its keep on sub-second
 transients, even against 1 s polling. Faster polling narrows the gap but does not close it.
 
+# Overhead experiment (pre-registered in `results-overhead/PREREG.md`)
+
+- 30 runs: six randomised blocks of five configurations, 120 s each, 30 load users, no fault.
+- Script: `scripts/run_overhead.sh` → `collector/overhead_load.py`; analysis: `analysis/overhead.py results-overhead --tex ...`.
+
+| Source | CPU, user space (% of a core) | CPU, BPF programs (% of a core) | Node busy (% of 6 cores) |
+| --- | --- | --- | --- |
+| None (baseline) | 0.00 ± 0.00 | – | 8.1 ± 3.2 |
+| Counters (PSI, cpu.stat, snmp), 5 s | 0.08 ± 0.06 | – | 8.0 ± 3.1 |
+| `ss` polling, 5 s | 1.68 ± 1.19 | – | 8.7 ± 3.8 |
+| `ss` polling, 1 s | 8.04 ± 5.53 | – | 11.1 ± 5.7 |
+| eBPF probes (bpftrace) | 0.19 ± 0.11 | 1.42 ± 0.59 | 7.2 ± 3.3 |
+
+- eBPF: about 17k program invocations/s, about 881 ns each (BPF run time only, so a lower bound).
+- Host load roughly doubled in blocks 5–6, which widens the intervals; within every block 1 s polling cost at
+  least 3.3× eBPF, and counters stayed below 0.2%.
+- Node busy and frontend latency: no detectable difference from baseline (all p > 0.25), but the variation is
+  large, so only large effects are ruled out.
+
 # Final conclusion
 
 On steady faults, free kernel interfaces (PSI, per-netns snmp, `ss`) localise as well as eBPF. On sub-second
 transients, eBPF is clearly better, confirmed by a pre-registered test. For these faults, eBPF's value lies in
-temporal resolution, not in access to otherwise unavailable state. The paper is in `paper/` (build: `tectonic -X compile main.tex`).
+temporal resolution, not in access to otherwise unavailable state. Counters are nearly free; for
+fine resolution, eBPF was cheaper than 1 s polling. The paper is in `paper/` (build: `tectonic -X compile main.tex`).

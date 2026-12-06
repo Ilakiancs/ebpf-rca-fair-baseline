@@ -1,0 +1,12 @@
+{
+  "mode": "none",
+  "repeat": 3,
+  "node_busy_frac": 0.06420684835779175,
+  "cost": {
+    "mode": "none",
+    "seconds": 120.0,
+    "user_s": 0.0004399999999999994,
+    "sys_s": 0.0,
+    "window_s": 120.0
+  }
+}

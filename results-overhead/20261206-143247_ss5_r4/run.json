@@ -1,0 +1,13 @@
+{
+  "mode": "ss5",
+  "repeat": 4,
+  "node_busy_frac": 0.0637784186171283,
+  "cost": {
+    "mode": "ss5",
+    "seconds": 120.0,
+    "ss_calls": 300,
+    "user_s": 0.13769200000000004,
+    "sys_s": 1.04979,
+    "window_s": 120.0
+  }
+}

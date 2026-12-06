@@ -1,0 +1,35 @@
+% Written by hand from results-overhead/summary.csv (analysis/overhead.py); keep the two in step.
+To measure what each source costs, we ran each one alone, polling every pod as our collector does, for
+120\,s under the same workload and without faults, in six randomised blocks of the five configurations
+(pre-registered; 30 runs). We recorded the CPU time of the source and of the processes it spawns, the
+in-kernel run time of the BPF programs (via \texttt{kernel.bpf\_stats\_enabled}), node CPU utilisation, and
+frontend latency from a separate probe. Table~\ref{tab:overhead} reports the results.
+
+\begin{table}[t]
+\caption{Cost of each telemetry source (mean $\pm$ 95\% CI over 6 runs of 120\,s). User-space CPU
+includes spawned processes; BPF CPU is the run time of the BPF programs.}
+\label{tab:overhead}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/overhead.tex}}
+\end{table}
+
+The kernel counters are almost free (below 0.1\% of a core). The eBPF probes handled about
+\bpfEventsK{}k program invocations per second at about 1.4\% of a core inside the kernel plus
+0.2\% in user space. Polling sockets every 5\,s cost about as much as eBPF, and polling every 1\,s was
+the most expensive source, at about five times as much (8.0\% of a core), because each poll spawns
+\texttt{nsenter} and \texttt{ss} in every pod's namespace. Host load rose during the last two blocks,
+doubling node utilisation and inflating every source's CPU time, which widens the intervals; within every
+block, however, 1\,s polling cost at least 3.3 times as much as eBPF and the counters stayed below 0.2\%. Node
+utilisation and frontend latency showed no statistically detectable difference from the baseline for any
+source (all $p>0.25$), but run-to-run variation under the live workload was large, so this experiment can
+rule out only large effects on the application.
+
+These numbers favour neither side unconditionally. Our poller is a straightforward implementation; one that
+queried \texttt{sock\_diag} over netlink without spawning processes would be cheaper. Conversely, BPF run time
+excludes the cost of dispatching to the programs, so the eBPF figures are lower bounds. What the
+measurement does show is that the extra resolution needed for transients is not free for polling: closing
+the gap of \S\ref{sec:rq4} by polling faster costs more CPU than the eBPF probes that already outperform it.
+
+\finding{5}{Kernel counters cost almost nothing. Fine-grained socket polling is not cheaper than eBPF:
+in our setting, 1\,s polling used about five times the CPU of the eBPF probes and still localised
+transients less well.}

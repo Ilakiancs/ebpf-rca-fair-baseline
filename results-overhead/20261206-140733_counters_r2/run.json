@@ -1,0 +1,12 @@
+{
+  "mode": "counters",
+  "repeat": 2,
+  "node_busy_frac": 0.05997095702197772,
+  "cost": {
+    "mode": "counters",
+    "seconds": 120.0,
+    "user_s": 0.022724000000000008,
+    "sys_s": 0.026669000000000005,
+    "window_s": 120.0
+  }
+}

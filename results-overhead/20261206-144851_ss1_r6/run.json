@@ -1,0 +1,13 @@
+{
+  "mode": "ss1",
+  "repeat": 6,
+  "node_busy_frac": 0.17809794180269695,
+  "cost": {
+    "mode": "ss1",
+    "seconds": 120.0,
+    "ss_calls": 1440,
+    "user_s": 2.748961,
+    "sys_s": 15.080255,
+    "window_s": 120.0
+  }
+}

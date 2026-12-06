@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Source & CPU, user space & CPU, BPF programs & Node busy \\
+ & (\% of a core) & (\% of a core) & (\% of 6 cores) \\
+\midrule
+None (baseline) & 0.00 $\pm$ 0.00 & -- & 8.1 $\pm$ 3.2 \\
+Counters (PSI, \texttt{cpu.stat}, \texttt{snmp}), 5\,s & 0.08 $\pm$ 0.06 & -- & 8.0 $\pm$ 3.1 \\
+\texttt{ss} polling, 5\,s & 1.68 $\pm$ 1.19 & -- & 8.7 $\pm$ 3.8 \\
+\texttt{ss} polling, 1\,s & 8.04 $\pm$ 5.53 & -- & 11.1 $\pm$ 5.7 \\
+eBPF probes (bpftrace) & 0.19 $\pm$ 0.11 & 1.42 $\pm$ 0.59 & 7.2 $\pm$ 3.3 \\
+\bottomrule
+\end{tabular}
