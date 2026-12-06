@@ -12,3 +12,7 @@ lima/ebpf-pilot.yaml
 paper/comment.cut
 # private planning notes
 NOVELTY.md
+collector/core/build/
+.kube/
+# smoke tests of the AWS runner (not results, see results-aws/PREREG.md)
+results-smoke/

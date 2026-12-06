@@ -18,6 +18,23 @@
 #   inject.sh bdelay   <service> <ms>x<on s>   <seconds>      e.g. 100x0.5
 #   inject.sh bloss    <service> <pct>x<on s>  <seconds>
 #       Bursty versions: netem on for <on s> at the start of every 10 s (PERIOD), off otherwise.
+#
+# Added for the multi-node (AWS) experiments; run on the node that hosts the service's pod:
+#   inject.sh mem      <service> <MiB room> <seconds>
+#       Memory pressure inside the service's container cgroup: memory.high is set to current usage
+#       plus <MiB room>, and a reader inside the cgroup streams a 512 MiB file over and over, so
+#       its page cache keeps filling the cgroup up to memory.high and the kernel reclaims
+#       continuously (a log- or cache-heavy pod at its memory limit). Page cache is reclaimable,
+#       so usage stays near the limit instead of far over it. Undone on exit.
+#   inject.sh throttle <service> <pct>     <seconds>
+#       CPU quota: cpu.max of the container is cut to <pct>% of its current quota.
+#   inject.sh io       <service> <MB/s>    <seconds>
+#       I/O saturation in the service's cgroup: io.max limits it to <MB/s> of writes on the root
+#       disk and a direct-I/O writer runs inside it (a sidecar or log writer hitting the pod's limit).
+#   inject.sh culprit  <service> <workers> <seconds>
+#       Noisy neighbour as a pod: a pod labelled app=noisy with <workers> busy loops starts on the
+#       same node, and its processes and the service's are pinned to the same CPU. The culprit is
+#       a pod, so the analysis can ask which sources point at it rather than at the victim.
 set -euo pipefail
 FAULT="$1"; SVC="$2"; LEVEL="$3"; SECS="$4"
 K="k3s kubectl"
@@ -103,6 +120,58 @@ case "$FAULT" in
       [ "$(echo "$rest > 0" | bc)" = 1 ] && sleep "$rest"
     done
     echo "$bursts bursts of '$spec' for ${on}s every ${period}s (toggle: $toggle)"
+    ;;
+  mem)
+    f=/var/tmp/memfault.dat
+    [ -f "$f" ] || dd if=/dev/zero of="$f" bs=1M count=512 status=none
+    dd if="$f" iflag=nocache count=0 status=none   # evict it, so the reader's cache is charged to the victim
+    cur=$(cat "$app_cg/memory.current"); old_high=$(cat "$app_cg/memory.high")
+    high=$((cur + LEVEL * 1048576))
+    trap 'echo "$old_high" > "$app_cg/memory.high" 2>/dev/null || true; kill $rpid 2>/dev/null || true' EXIT
+    echo "$high" > "$app_cg/memory.high"
+    echo "memory.current $cur, memory.high $high (${LEVEL} MiB room; was $old_high)"
+    bash -c "echo \$\$ > '$app_cg/cgroup.procs' && end=\$((\$(date +%s) + $SECS)); while [ \$(date +%s) -lt \$end ]; do cat '$f' > /dev/null; done" &
+    rpid=$!
+    wait "$rpid" || true
+    ;;
+  throttle)
+    read -r quota period < "$app_cg/cpu.max"
+    [ "$quota" = max ] && quota=$period
+    new=$((quota * LEVEL / 100)); [ "$new" -lt 1000 ] && new=1000
+    trap "echo '$(cat "$app_cg/cpu.max")' > '$app_cg/cpu.max'" EXIT
+    echo "$new $period" > "$app_cg/cpu.max"
+    echo "cpu.max $(cat "$app_cg/cpu.max") (quota cut to ${LEVEL}%)"
+    sleep "$SECS"
+    ;;
+  io)
+    dev=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" 2>/dev/null | head -1)
+    majmin=$(cat "/sys/block/${dev}/dev")
+    bps=$((LEVEL * 1000000))
+    trap "echo '$majmin wbps=max' > '$app_cg/io.max'; rm -rf /var/tmp/iofault" EXIT
+    echo "$majmin wbps=$bps" > "$app_cg/io.max"
+    mkdir -p /var/tmp/iofault
+    echo "io.max: $(cat "$app_cg/io.max")"
+    bash -c "echo \$\$ > '$app_cg/cgroup.procs' && cd /var/tmp/iofault && exec stress-ng --hdd 2 --hdd-opts direct --hdd-bytes 64M --timeout ${SECS}s --quiet" || true
+    ;;
+  culprit)
+    node=$($K get pod -n default -l app="$SVC" -o jsonpath='{.items[0].spec.nodeName}')
+    ncpu=$(nproc); cpu=$((ncpu - 1))
+    pids=$(cat "$app_cg/cgroup.procs")
+    cleanup() {
+      for p in $pids; do taskset -a -p -c "0-$((ncpu - 1))" "$p" >/dev/null 2>&1 || true; done
+      $K delete pod noisy -n default --grace-period=0 --force >/dev/null 2>&1 || true
+    }
+    trap cleanup EXIT
+    $K run noisy -n default --image=docker.io/library/busybox:1.36 --image-pull-policy=IfNotPresent \
+      --labels=app=noisy --restart=Never --overrides="{\"spec\":{\"nodeName\":\"$node\",\"terminationGracePeriodSeconds\":0}}" \
+      -- sh -c "i=0; while [ \$i -lt $LEVEL ]; do (while :; do :; done) & i=\$((i+1)); done; wait" >/dev/null
+    $K wait --for=condition=Ready pod/noisy -n default --timeout=60s >/dev/null
+    nuid=$($K get pod noisy -n default -o jsonpath='{.metadata.uid}')
+    ncg=$(find /sys/fs/cgroup/kubepods* -type d \( -name "*pod${nuid//-/_}*" -o -name "pod${nuid}" \) | head -1)
+    for p in $pids; do taskset -a -p -c "$cpu" "$p" >/dev/null; done
+    for p in $(cat $(find "$ncg" -name cgroup.procs)); do taskset -a -p -c "$cpu" "$p" >/dev/null 2>&1 || true; done
+    echo "noisy pod on $node with $LEVEL loops, pinned with the service to CPU $cpu"
+    sleep "$SECS"
     ;;
   *)
     echo "unknown fault: $FAULT" >&2; exit 1 ;;
