@@ -106,8 +106,8 @@ pod's network namespace maintains its own TCP counters; and \texttt{ss} reads th
 RTT for every socket. These interfaces require no eBPF, are cheap to read (\S\ref{sec:rq5}), and in several cases expose
 the same kernel state that eBPF programs observe (Table~\ref{tab:sources}). If they carry the same
 diagnostic information, the case for deploying eBPF specifically for RCA is weaker than the literature
-suggests. In the noisy-neighbour runs above, PSI alone placed the victim first in 47 of 48 runs and eBPF
-run-queue latency in 48 of 48.
+suggests. In the noisy-neighbour runs above, PSI alone placed the victim first in 47 of 48 runs, exactly
+as often as eBPF run-queue latency alone.
 
 We therefore ask whether eBPF improves fault localisation \emph{beyond the strongest telemetry that
 does not need it}, and study the question through five research questions:

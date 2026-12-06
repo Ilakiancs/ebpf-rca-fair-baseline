@@ -1,11 +1,13 @@
 % Every arXiv entry below was checked against its arXiv abstract page on 2026-12-06.
-% Entries marked "secondary" were taken from reference lists of citing papers: check them before submission.
+% Entries with a DOI were checked against their Crossref records on 2026-12-06.
 
 @inproceedings{pham2025rcaeval,
   author    = {Luan Pham and Hongyu Zhang and Huong Ha and Flora Salim and Xiuzhen Zhang},
   title     = {{RCAEval}: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data},
   booktitle = {Companion Proceedings of the ACM Web Conference 2025 (WWW '25)},
+  pages     = {777--780},
   year      = {2025},
+  doi       = {10.1145/3701716.3715290},
   note      = {arXiv:2412.17015}
 }
 
@@ -13,6 +15,7 @@
   author    = {Luan Pham and Huong Ha and Hongyu Zhang},
   title     = {{BARO}: Robust Root Cause Analysis for Microservices via Multivariate {Bayesian} Online Change Point Detection},
   booktitle = {Proceedings of the ACM on Software Engineering (FSE '24)},
+  pages     = {2214--2237},
   year      = {2024},
   doi       = {10.1145/3660805},
   note      = {arXiv:2405.09330}
@@ -22,7 +25,9 @@
   author    = {Luan Pham and Huong Ha and Hongyu Zhang},
   title     = {Root Cause Analysis for Microservice System based on Causal Inference: How Far Are We\qend},
   booktitle = {Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering (ASE '24)},
+  pages     = {706--715},
   year      = {2024},
+  doi       = {10.1145/3691620.3695065},
   note      = {arXiv:2408.13729}
 }
 
@@ -62,21 +67,23 @@
   author    = {Cheryl Lee and Tianyi Yang and Zhuangbin Chen and Yuxin Su and Michael R. Lyu},
   title     = {Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data},
   booktitle = {Proceedings of the 45th IEEE/ACM International Conference on Software Engineering (ICSE '23)},
+  pages     = {1750--1762},
   year      = {2023},
+  doi       = {10.1109/ICSE48619.2023.00150},
   note      = {arXiv:2302.05092}
 }
 
-% secondary: check venue details
 @inproceedings{yu2023nezha,
   author    = {Guangba Yu and Pengfei Chen and Yufeng Li and Hongyang Chen and Xiaoyun Li and Zibin Zheng},
   title     = {Nezha: Interpretable Fine-Grained Root Causes Analysis for Microservices on Multi-modal Observability Data},
   booktitle = {Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE '23)},
-  year      = {2023}
+  pages     = {553--565},
+  year      = {2023},
+  doi       = {10.1145/3611643.3616249}
 }
 
-% secondary: taken from the SchedBlame reference list
 @inproceedings{volpert2025noisy,
-  author    = {Simon Volpert and {Winkelhofer} and J{\"o}rg Domaschka and Stefan Wesner},
+  author    = {Simon Volpert and Sascha Winkelhofer and J{\"o}rg Domaschka and Stefan Wesner},
   title     = {Detecting Noisy Neighbors in {CPU}-Isolated Cgroups Environments},
   booktitle = {Proceedings of the 16th ACM/SPEC International Conference on Performance Engineering (ICPE '25)},
   pages     = {224--231},
@@ -84,7 +91,6 @@
   doi       = {10.1145/3676151.3719376}
 }
 
-% secondary: taken from reference lists of citing papers
 @inproceedings{levin2020viperprobe,
   author    = {Joshua Levin and Theophilus A. Benson},
   title     = {{ViperProbe}: Rethinking Microservice Observability with {eBPF}},
@@ -104,7 +110,7 @@
 }
 
 @misc{netflix2024noisy,
-  author       = {Jose Fernandez and others},
+  author       = {Jose Fernandez and Sebastien Dabdoub and Jason Koch and Artem Tkachuk},
   title        = {Noisy Neighbor Detection with {eBPF}},
   howpublished = {Netflix Technology Blog},
   year         = {2024},

@@ -5,6 +5,7 @@ bdelay,100x0.5,S socket polling,0.17,0.17,0.17,0.25
 bdelay,100x0.5,E eBPF,0.17,0.17,0.67,0.67
 bdelay,100x0.5,A0+K,0.0,0.17,0.0,0.08
 bdelay,100x0.5,A0+K+S (no eBPF),0.0,0.17,0.08,0.17
+bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",0.0,0.17,0.08,0.17
 bdelay,100x0.5,A0+E,0.0,0.17,0.33,0.67
 bdelay,100x0.5,A0+K+S+E (all),0.0,0.17,0.33,0.67
 bdelay,100x1,A0 app,0.0,0.0,0.08,0.0
@@ -13,6 +14,7 @@ bdelay,100x1,S socket polling,0.25,0.25,0.42,0.42
 bdelay,100x1,E eBPF,0.25,0.25,0.5,0.5
 bdelay,100x1,A0+K,0.0,0.25,0.08,0.0
 bdelay,100x1,A0+K+S (no eBPF),0.0,0.25,0.08,0.42
+bdelay,100x1,"A0+K+S+S1 (no eBPF, fast polling)",0.0,0.25,0.08,0.42
 bdelay,100x1,A0+E,0.0,0.25,0.08,0.5
 bdelay,100x1,A0+K+S+E (all),0.0,0.25,0.08,0.5
 bdelay,20x1,A0 app,0.0,0.0,0.08,0.17
@@ -21,6 +23,7 @@ bdelay,20x1,S socket polling,0.17,0.25,0.42,0.5
 bdelay,20x1,E eBPF,0.17,0.17,0.42,0.42
 bdelay,20x1,A0+K,0.0,0.17,0.08,0.17
 bdelay,20x1,A0+K+S (no eBPF),0.0,0.17,0.08,0.42
+bdelay,20x1,"A0+K+S+S1 (no eBPF, fast polling)",0.0,0.17,0.08,0.42
 bdelay,20x1,A0+E,0.0,0.17,0.0,0.42
 bdelay,20x1,A0+K+S+E (all),0.0,0.17,0.0,0.42
 bloss,10x1,A0 app,0.08,0.17,0.08,0.17
@@ -29,5 +32,6 @@ bloss,10x1,S socket polling,0.0,0.0,0.08,0.08
 bloss,10x1,E eBPF,0.17,0.17,0.0,0.0
 bloss,10x1,A0+K,0.08,0.17,0.08,0.08
 bloss,10x1,A0+K+S (no eBPF),0.08,0.17,0.08,0.17
+bloss,10x1,"A0+K+S+S1 (no eBPF, fast polling)",0.08,0.17,0.08,0.17
 bloss,10x1,A0+E,0.08,0.17,0.08,0.0
 bloss,10x1,A0+K+S+E (all),0.08,0.17,0.08,0.0

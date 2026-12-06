@@ -19,7 +19,7 @@ The kernel counters are almost free (below 0.1\% of a core). The eBPF probes han
 the most expensive source, at about five times as much (8.0\% of a core), because each poll spawns
 \texttt{nsenter} and \texttt{ss} in every pod's namespace. Host load rose during the last two blocks,
 doubling node utilisation and inflating every source's CPU time, which widens the intervals; within every
-block, however, 1\,s polling cost at least 3.3 times as much as eBPF and the counters stayed below 0.2\%. Node
+block, however, 1\,s polling cost at least 3.2 times as much as eBPF and the counters stayed below 0.2\%. Node
 utilisation and frontend latency showed no statistically detectable difference from the baseline for any
 source (all $p>0.25$), but run-to-run variation under the live workload was large, so this experiment can
 rule out only large effects on the application.

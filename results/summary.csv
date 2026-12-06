@@ -4,6 +4,7 @@ cpu,40,K kernel counters,4,1.0,1.0,1.0
 cpu,40,E eBPF,4,1.0,1.0,1.0
 cpu,40,A0+K,4,1.0,1.0,1.0
 cpu,40,A0+K+S (no eBPF),4,1.0,1.0,1.0
+cpu,40,"A0+K+S+S1 (no eBPF, fast polling)",4,1.0,1.0,1.0
 cpu,40,A0+E,4,1.0,1.0,1.0
 cpu,40,A0+K+S+E (all),4,1.0,1.0,1.0
 neighbor,1x100,A0 app,12,0.08,0.75,0.42
@@ -11,6 +12,7 @@ neighbor,1x100,K kernel counters,12,1.0,1.0,1.0
 neighbor,1x100,E eBPF,12,1.0,1.0,1.0
 neighbor,1x100,A0+K,12,1.0,1.0,1.0
 neighbor,1x100,A0+K+S (no eBPF),12,1.0,1.0,1.0
+neighbor,1x100,"A0+K+S+S1 (no eBPF, fast polling)",12,1.0,1.0,1.0
 neighbor,1x100,A0+E,12,1.0,1.0,1.0
 neighbor,1x100,A0+K+S+E (all),12,1.0,1.0,1.0
 neighbor,1x25,A0 app,12,0.25,0.92,0.57
@@ -18,6 +20,7 @@ neighbor,1x25,K kernel counters,12,1.0,1.0,1.0
 neighbor,1x25,E eBPF,12,1.0,1.0,1.0
 neighbor,1x25,A0+K,12,1.0,1.0,1.0
 neighbor,1x25,A0+K+S (no eBPF),12,1.0,1.0,1.0
+neighbor,1x25,"A0+K+S+S1 (no eBPF, fast polling)",12,1.0,1.0,1.0
 neighbor,1x25,A0+E,12,1.0,1.0,1.0
 neighbor,1x25,A0+K+S+E (all),12,1.0,1.0,1.0
 neighbor,1x50,A0 app,12,0.0,0.75,0.38
@@ -25,6 +28,7 @@ neighbor,1x50,K kernel counters,12,1.0,1.0,1.0
 neighbor,1x50,E eBPF,12,1.0,1.0,1.0
 neighbor,1x50,A0+K,12,1.0,1.0,1.0
 neighbor,1x50,A0+K+S (no eBPF),12,1.0,1.0,1.0
+neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",12,1.0,1.0,1.0
 neighbor,1x50,A0+E,12,1.0,1.0,1.0
 neighbor,1x50,A0+K+S+E (all),12,1.0,1.0,1.0
 neighbor,3x100,A0 app,12,0.0,0.83,0.37
@@ -32,5 +36,6 @@ neighbor,3x100,K kernel counters,12,0.92,0.92,0.93
 neighbor,3x100,E eBPF,12,1.0,1.0,1.0
 neighbor,3x100,A0+K,12,0.92,1.0,0.94
 neighbor,3x100,A0+K+S (no eBPF),12,0.92,1.0,0.94
+neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",12,0.92,1.0,0.94
 neighbor,3x100,A0+E,12,1.0,1.0,1.0
 neighbor,3x100,A0+K+S+E (all),12,1.0,1.0,1.0

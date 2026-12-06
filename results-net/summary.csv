@@ -5,6 +5,7 @@ delay,5,S socket polling,12,0.75,1.0,0.86
 delay,5,E eBPF,12,0.33,1.0,0.62
 delay,5,A0+K,12,0.08,0.17,0.24
 delay,5,A0+K+S (no eBPF),12,0.75,1.0,0.86
+delay,5,"A0+K+S+S1 (no eBPF, fast polling)",12,0.75,1.0,0.86
 delay,5,A0+E,12,0.33,1.0,0.62
 delay,5,A0+K+S+E (all),12,0.33,1.0,0.62
 delay,50,A0 app,12,0.08,0.33,0.29
@@ -13,6 +14,7 @@ delay,50,S socket polling,12,0.33,1.0,0.6
 delay,50,E eBPF,12,0.5,1.0,0.74
 delay,50,A0+K,12,0.08,0.33,0.3
 delay,50,A0+K+S (no eBPF),12,0.33,1.0,0.6
+delay,50,"A0+K+S+S1 (no eBPF, fast polling)",12,0.33,1.0,0.6
 delay,50,A0+E,12,0.5,1.0,0.74
 delay,50,A0+K+S+E (all),12,0.5,1.0,0.72
 loss,1,A0 app,12,0.08,0.25,0.28
@@ -21,6 +23,7 @@ loss,1,S socket polling,12,0.08,0.08,0.21
 loss,1,E eBPF,12,0.0,0.58,0.29
 loss,1,A0+K,12,0.08,0.33,0.32
 loss,1,A0+K+S (no eBPF),12,0.08,0.17,0.26
+loss,1,"A0+K+S+S1 (no eBPF, fast polling)",12,0.08,0.17,0.26
 loss,1,A0+E,12,0.0,0.58,0.31
 loss,1,A0+K+S+E (all),12,0.08,0.17,0.27
 loss,5,A0 app,12,0.17,0.33,0.33
@@ -29,5 +32,6 @@ loss,5,S socket polling,12,0.0,0.25,0.22
 loss,5,E eBPF,12,0.08,0.42,0.37
 loss,5,A0+K,12,0.67,0.75,0.75
 loss,5,A0+K+S (no eBPF),12,0.58,0.75,0.7
+loss,5,"A0+K+S+S1 (no eBPF, fast polling)",12,0.58,0.75,0.7
 loss,5,A0+E,12,0.08,0.5,0.39
 loss,5,A0+K+S+E (all),12,0.08,0.5,0.39
