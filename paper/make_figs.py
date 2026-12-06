@@ -56,6 +56,25 @@ def per_run_rr(sub, metrics=(), arms=()):
     return pd.DataFrame(rows)
 
 
+def wilson(k, n, z=1.96):
+    """95% Wilson score interval for k successes in n runs: (lower, upper)."""
+    if n == 0:
+        return (np.nan, np.nan)
+    ph = k / n
+    c = (ph + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return c - h, c + h
+
+
+def ac1_ci(series):
+    """AC@1 of a column of reciprocal ranks, with its Wilson interval as error-bar half-widths."""
+    hits = series.dropna() == 1
+    k, n = int(hits.sum()), int(hits.size)
+    lo, hi = wilson(k, n)
+    v = k / n
+    return v, v - lo, hi - v
+
+
 def style(ax):
     ax.grid(axis="y", color=GRID, linewidth=0.5)
     ax.set_axisbelow(True)
@@ -82,14 +101,16 @@ nb = cpu[cpu.cond.str.startswith("neighbor")].copy()
 levels = ["neighbor 1x25", "neighbor 1x50", "neighbor 1x100", "neighbor 3x100"]
 ticks = ["1 × 25%", "1 × 50%", "1 × 100%", "3 × 100%"]
 fig, ax = plt.subplots(figsize=(COL_W, 1.65))
-for arm, (lab, col, mk) in cpu_arms.items():
-    acc = [(nb[nb.cond == l][arm] == 1).mean() for l in levels]
-    ax.plot(range(4), acc, color=col, marker=mk, markersize=4.5, linewidth=1.4, label=lab)
+for j, (arm, (lab, col, mk)) in enumerate(cpu_arms.items()):
+    st = [ac1_ci(nb[nb.cond == l][arm]) for l in levels]
+    x = np.arange(4) + (j - 1) * 0.07  # small offset so overlapping intervals stay readable
+    ax.errorbar(x, [a for a, _, _ in st], yerr=[[l for _, l, _ in st], [h for _, _, h in st]], color=col,
+                marker=mk, markersize=4.5, linewidth=1.4, elinewidth=0.8, capsize=2, label=lab)
 ax.set_xticks(range(4), ticks)
 ax.set_xlabel("Noisy neighbour on the victim's CPU (workers × load)")
 ax.set_ylabel("AC@1 (12 runs / point)")
-ax.set_ylim(-0.05, 1.08)
-ax.legend(loc="center right", frameon=False, handlelength=1.6)
+ax.set_ylim(-0.03, 1.05)
+ax.legend(loc="center", bbox_to_anchor=(0.5, 0.56), frameon=False, handlelength=1.6)
 style(ax)
 save(fig, "cpu_ac1.pdf")
 
@@ -137,17 +158,17 @@ dil_df = {sub: per_run_rr(sub, metrics=["tcp_retrans_per_s"], arms=["K kernel co
 fig, ax = plt.subplots(figsize=(COL_W, 1.55))
 width = 0.26
 for i, (key, lab, col, hatch) in enumerate(series):
-    vals = []
-    for sub, cond, _ in dil_conds:
-        df = dil_df[sub]
-        vals.append((df[df.cond == cond][key] == 1).mean())
+    st = [ac1_ci(dil_df[sub][dil_df[sub].cond == cond][key]) for sub, cond, _ in dil_conds]
+    vals = [a for a, _, _ in st]
     x = np.arange(len(dil_conds)) + (i - 1) * (width + 0.02)
     ax.bar(x, vals, width, color=col, edgecolor="white", linewidth=0.6, hatch=hatch, label=lab)
-    for xi, v in zip(x, vals):
-        ax.text(xi, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=5.8, color=TEXT)
+    ax.errorbar(x, vals, yerr=[[l for _, l, _ in st], [h for _, _, h in st]], fmt="none", ecolor="#555555",
+                elinewidth=0.7, capsize=1.8)
+    for xi, (v, _, h) in zip(x, st):
+        ax.text(xi, v + h + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=5.6, color=TEXT)
 ax.set_xticks(range(len(dil_conds)), [l.replace("\\%", "%") for _, _, l in dil_conds])
 ax.set_ylabel("AC@1 (12 runs / bar)")
-ax.set_ylim(0, 1.18)
+ax.set_ylim(0, 1.22)
 ax.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.2), handlelength=1.4)
 style(ax)
 save(fig, "dilution.pdf")
@@ -180,6 +201,16 @@ def paired(df, a, b, alternative="two-sided"):
     return d.mean(), int((d > 0).sum()), int((d == 0).sum()), int((d < 0).sum()), p
 
 
+def rank_biserial(df, a, b):
+    """Matched-pairs rank-biserial correlation (Kerby 2014), ties dropped: effect size for Wilcoxon."""
+    d = (df[a] - df[b]).dropna()
+    d = d[d != 0]
+    if d.empty:
+        return float("nan")
+    r = d.abs().rank()
+    return (r[d > 0].sum() - r[d < 0].sum()) / r.sum()
+
+
 burst_metrics = ["ebpf_srtt_max_us", "ebpf_srtt_mean_us", "ss_rtt_mean_ms", "ss_rtt_max_ms", "ss1_rtt_mean_ms", "ss1_rtt_max_ms"]
 burst_arms = ["E eBPF", "A0+K+S (no eBPF)", "A0+K+S+S1 (no eBPF, fast polling)"]
 b3 = per_run_rr("results-burst", metrics=burst_metrics, arms=burst_arms)
@@ -189,7 +220,7 @@ have_confirm = len(bc) >= 32  # only once the run is complete (the runner repeat
 rows = []  # (experiment, condition label, df subset)
 for cond, lab in [("bdelay 20x1", "20\\,ms $\\times$ 1\\,s"), ("bdelay 100x1", "100\\,ms $\\times$ 1\\,s"),
                   ("bdelay 100x0.5", "100\\,ms $\\times$ 0.5\\,s")]:
-    rows.append(("Pilot 3", lab, b3[b3.cond == cond]))
+    rows.append(("Pilot", lab, b3[b3.cond == cond]))
 if have_confirm:
     for cond, lab in [("bdelay 100x0.5", "100\\,ms $\\times$ 0.5\\,s"), ("bdelay 100x0.25", "100\\,ms $\\times$ 0.25\\,s")]:
         rows.append(("Confirm.", lab, bc[bc.cond == cond]))
@@ -200,7 +231,7 @@ for exp, lab, df in rows:
     base_arm = "A0+K+S+S1 (no eBPF, fast polling)" if exp == "Confirm." else "A0+K+S (no eBPF)"
     md, w, t, l, p = paired(df, "E eBPF", base_arm)
     lines.append(f"{exp} & {lab} & {len(df)} & {df['ebpf_srtt_max_us'].mean():.2f} & {df['ss_rtt_mean_ms'].mean():.2f} & {ss1} & "
-                 f"{md:+.2f} ({w}/{t}/{l}, $p={p:.3f}$) \\\\")
+                 f"${md:+.2f}$ ({w}/{t}/{l}, $p={p:.3f}$) \\\\")
 lines += [r"\bottomrule", r"\end{tabular}"]
 write("burst.tex", "\n".join(lines) + "\n")
 
@@ -210,7 +241,8 @@ if have_confirm:
     for name, a, b in [("H1", "ebpf_srtt_max_us", "ss_rtt_mean_ms"), ("H2", "ebpf_srtt_max_us", "ss1_rtt_max_ms"),
                        ("H3", "E eBPF", "A0+K+S+S1 (no eBPF, fast polling)")]:
         md, w, t, l, p = paired(bc, a, b, "greater")
-        out.append(f"{name}: {a} > {b}: n={len(bc)} mean diff {md:+.3f} wins/ties/losses {w}/{t}/{l} one-sided p={p:.4f}")
+        out.append(f"{name}: {a} > {b}: n={len(bc)} mean diff {md:+.3f} wins/ties/losses {w}/{t}/{l} "
+                   f"one-sided p={p:.4f} rank-biserial r={rank_biserial(bc, a, b):+.2f}")
     with open(os.path.join(PILOT, "results-confirm", "prereg_tests.txt"), "w") as f:
         f.write("\n".join(out) + "\n")
     print("\n".join(out))
