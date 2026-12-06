@@ -1,0 +1,16 @@
+{
+  "mode": "sockdiag5",
+  "repeat": 1,
+  "idle_pods": 80,
+  "pods": 92,
+  "node_busy_frac": 0.07594512592371983,
+  "cost": {
+    "mode": "sockdiag5",
+    "seconds": 90.0,
+    "user_s": 0.0020100000000000118,
+    "sys_s": 1.9106459999999998,
+    "window_s": 90.12412118911743,
+    "polls": 19,
+    "pods": 92
+  }
+}

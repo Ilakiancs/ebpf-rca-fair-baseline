@@ -1,0 +1,1 @@
+{"mode": "ebpf_core", "seconds": 90.0, "user_s": 0.10796499999999998, "sys_s": 0.043918, "window_s": 94.9928252696991, "ticks": 19, "bpf_progs": 5, "bpf_run_ns": 1223616554, "bpf_run_cnt": 2619145}

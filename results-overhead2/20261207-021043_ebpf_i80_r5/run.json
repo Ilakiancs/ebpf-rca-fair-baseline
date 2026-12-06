@@ -1,0 +1,17 @@
+{
+  "mode": "ebpf",
+  "repeat": 5,
+  "idle_pods": 80,
+  "pods": 92,
+  "node_busy_frac": 0.07439296539319855,
+  "cost": {
+    "mode": "ebpf",
+    "seconds": 90.0,
+    "window_s": 94.99587774276733,
+    "bpf_progs": 6,
+    "bpf_run_ns": 1501548734,
+    "bpf_run_cnt": 2577747,
+    "user_s": 0.10511499999999996,
+    "sys_s": 0.12049000000000001
+  }
+}

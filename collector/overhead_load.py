@@ -7,6 +7,10 @@ Modes (all poll every Online Boutique pod, the same way collector.py does):
   ss5       every 5 s: `nsenter ... ss -tinH` in each pod's network namespace
   ss1       every 1 s: the same, as the 1 s polling arm does
   ebpf      bpftrace kernel_probes.bt, with the collector's map parsing and thread-to-pod mapping
+  sockdiag5 every 5 s: core/build/sockdiag, one long-running netlink sock_diag poller for all pods
+  sockdiag1 every 1 s: the same
+  ebpf_core core/build/core_collector (CO-RE, stable tracepoints, per-cgroup aggregation in the
+            kernel), with the per-tick mapping of cgroup ids and netns inodes to pods
 
 Prints one JSON line: CPU time used by this process and its children (user, sys), and for ebpf the
 in-kernel run time and run count of the BPF programs (needs kernel.bpf_stats_enabled=1).
@@ -71,6 +75,46 @@ def proc_cpu(pid):
     return int(fields[11]) / hz, int(fields[12]) / hz
 
 
+CORE_BUILD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "core", "build")
+
+
+def cgroup_map():
+    """cgroup id (inode) of every pod cgroup and container cgroup below it -> pod uid."""
+    pods = col.list_pods()
+    out = {}
+    for uid, cg_dir in col.find_pod_cgroups().items():
+        if uid in pods:
+            for root, _, _ in os.walk(cg_dir):
+                out[os.stat(root).st_ino] = uid
+    return out
+
+
+def run_child(cmd, secs, on_line, on_start=None, on_end=None):
+    """Run a long-lived collector, measure the window after it prints {"ready":true}.
+
+    Returns (child user s, child sys s, this process user s, sys s, window s). The child's CPU is
+    read from /proc while it runs, so its start-up (BPF load and attach) is excluded."""
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    try:
+        for line in p.stdout:
+            if line.startswith('{"ready"'):
+                break
+        if on_start:
+            on_start()
+        c0, u0, t0 = proc_cpu(p.pid), usage(), time.time()
+        for line in p.stdout:
+            on_line(line)
+            if time.time() - t0 >= secs:
+                break
+        c1, u1, t1 = proc_cpu(p.pid), usage(), time.time()
+        if on_end:
+            on_end()
+    finally:
+        p.terminate()
+        p.wait(timeout=10)
+    return c1[0] - c0[0], c1[1] - c0[1], u1[0] - u0[0], u1[1] - u0[1], t1 - t0
+
+
 def main():
     mode, secs = sys.argv[1], float(sys.argv[2])
     res = {"mode": mode, "seconds": secs}
@@ -102,6 +146,61 @@ def main():
                     polls += 1
             time.sleep(max(0.0, interval - (time.time() - t0)))
         res["ss_calls"] = polls
+    elif mode in ("sockdiag5", "sockdiag1"):
+        pids = {u: p for u, p in pods_and_pids().items() if p}
+        pid2uid = {str(p): u for u, p in pids.items()}
+        polls = [0]
+
+        def on_line(line):
+            if line.startswith('{"t"'):
+                msg = json.loads(line)
+                # The collector's per-poll work: attach each pod's numbers to its uid.
+                _ = {pid2uid.get(k): v for k, v in msg["pods"].items()}
+                polls[0] += 1
+
+        cmd = [os.path.join(CORE_BUILD, "sockdiag"), "5" if mode == "sockdiag5" else "1", "0"] + list(pid2uid)
+        cu, cs, uu, us, win = run_child(cmd, secs, on_line)
+        res.update(user_s=cu + uu, sys_s=cs + us, window_s=win, polls=polls[0], pods=len(pid2uid))
+        print(json.dumps(res))
+        return
+    elif mode == "ebpf_core":
+        before = bpf_prog_ids()
+        st = {"cg": cgroup_map(), "ticks": 0,
+              "ns": {col.netns_inode(p): u for u, p in pods_and_pids().items() if p}}
+
+        def on_start():
+            st["ids"] = bpf_prog_ids() - before
+            st["s0"] = bpf_prog_stats(st["ids"])
+
+        def on_end():
+            st["s1"] = bpf_prog_stats(st["ids"])
+
+        def on_line(line):
+            if not line.startswith('{"t"'):
+                return
+            msg = json.loads(line)
+            st["ticks"] += 1
+            if st["ticks"] % 12 == 0:  # pick up new pods once a minute, as the collector would
+                st["cg"] = cgroup_map()
+            agg = {}
+            for cg, (s, c, mx, slow) in msg["runq"].items():
+                uid = st["cg"].get(int(cg))
+                if uid:
+                    a = agg.setdefault(uid, [0, 0, 0, 0])
+                    a[0] += s
+                    a[1] += c
+                    a[2] = max(a[2], mx)
+                    a[3] += slow
+            _ = {u: (a[0] / a[1] if a[1] else 0.0, a[2], a[3] / 5.0, a[0] / 1e6 / 5.0) for u, a in agg.items()}
+            _ = {st["ns"].get(int(ns)): (s / c if c else 0.0, mx, rtx / 5.0)
+                 for ns, (s, c, mx, rtx) in msg["tcp"].items()}
+
+        cu, cs, uu, us, win = run_child([os.path.join(CORE_BUILD, "core_collector"), "5"], secs, on_line,
+                                        on_start, on_end)
+        res.update(user_s=cu + uu, sys_s=cs + us, window_s=win, ticks=st["ticks"], bpf_progs=len(st["ids"]),
+                   bpf_run_ns=st["s1"][0] - st["s0"][0], bpf_run_cnt=st["s1"][1] - st["s0"][1])
+        print(json.dumps(res))
+        return
     elif mode == "ebpf":
         before = bpf_prog_ids()
         env = dict(os.environ, BPFTRACE_MAX_MAP_KEYS="65536")
