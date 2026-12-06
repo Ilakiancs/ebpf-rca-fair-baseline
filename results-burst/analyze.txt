@@ -1,0 +1,102 @@
+skip 20261206-105915_bdelay_cartservice_100x0.5_r2: inject failed; container restarted during run
+skip 20261206-112058_bdelay_currencyservice_100x0.5_r3: inject failed; container restarted during run
+
+## Localization accuracy by arm (scorer v3)
+
+ fault   level               arm  runs  AC1  AC3  MRR
+bdelay 100x0.5            A0 app    12 0.17 0.25 0.30
+bdelay 100x0.5 K kernel counters    12 0.00 0.25 0.23
+bdelay 100x0.5  S socket polling    12 0.25 0.67 0.47
+bdelay 100x0.5            E eBPF    12 0.67 0.92 0.79
+bdelay 100x0.5              A0+K    12 0.08 0.17 0.25
+bdelay 100x0.5  A0+K+S (no eBPF)    12 0.17 0.58 0.39
+bdelay 100x0.5              A0+E    12 0.67 0.92 0.79
+bdelay 100x0.5    A0+K+S+E (all)    12 0.67 0.92 0.79
+bdelay   100x1            A0 app    12 0.00 0.17 0.19
+bdelay   100x1 K kernel counters    12 0.08 0.42 0.30
+bdelay   100x1  S socket polling    12 0.42 0.83 0.65
+bdelay   100x1            E eBPF    12 0.50 1.00 0.75
+bdelay   100x1              A0+K    12 0.00 0.25 0.22
+bdelay   100x1  A0+K+S (no eBPF)    12 0.42 0.83 0.64
+bdelay   100x1              A0+E    12 0.50 1.00 0.75
+bdelay   100x1    A0+K+S+E (all)    12 0.50 1.00 0.75
+bdelay    20x1            A0 app    12 0.17 0.42 0.35
+bdelay    20x1 K kernel counters    12 0.17 0.42 0.36
+bdelay    20x1  S socket polling    12 0.50 1.00 0.75
+bdelay    20x1            E eBPF    12 0.42 1.00 0.69
+bdelay    20x1              A0+K    12 0.17 0.42 0.37
+bdelay    20x1  A0+K+S (no eBPF)    12 0.42 1.00 0.71
+bdelay    20x1              A0+E    12 0.42 1.00 0.69
+bdelay    20x1    A0+K+S+E (all)    12 0.42 1.00 0.69
+ bloss    10x1            A0 app    12 0.17 0.42 0.34
+ bloss    10x1 K kernel counters    12 0.25 0.42 0.39
+ bloss    10x1  S socket polling    12 0.08 0.58 0.39
+ bloss    10x1            E eBPF    12 0.00 0.17 0.21
+ bloss    10x1              A0+K    12 0.08 0.42 0.32
+ bloss    10x1  A0+K+S (no eBPF)    12 0.17 0.50 0.39
+ bloss    10x1              A0+E    12 0.00 0.08 0.19
+ bloss    10x1    A0+K+S+E (all)    12 0.00 0.17 0.23
+
+## Sensitivity: AC@1 under each scorer
+
+ fault   level               arm   v0   v1   v2   v3
+bdelay 100x0.5            A0 app 0.00 0.08 0.17 0.17
+bdelay 100x0.5 K kernel counters 0.17 0.17 0.00 0.00
+bdelay 100x0.5  S socket polling 0.17 0.17 0.17 0.25
+bdelay 100x0.5            E eBPF 0.17 0.17 0.67 0.67
+bdelay 100x0.5              A0+K 0.00 0.17 0.00 0.08
+bdelay 100x0.5  A0+K+S (no eBPF) 0.00 0.17 0.08 0.17
+bdelay 100x0.5              A0+E 0.00 0.17 0.33 0.67
+bdelay 100x0.5    A0+K+S+E (all) 0.00 0.17 0.33 0.67
+bdelay   100x1            A0 app 0.00 0.00 0.08 0.00
+bdelay   100x1 K kernel counters 0.25 0.25 0.08 0.08
+bdelay   100x1  S socket polling 0.25 0.25 0.42 0.42
+bdelay   100x1            E eBPF 0.25 0.25 0.50 0.50
+bdelay   100x1              A0+K 0.00 0.25 0.08 0.00
+bdelay   100x1  A0+K+S (no eBPF) 0.00 0.25 0.08 0.42
+bdelay   100x1              A0+E 0.00 0.25 0.08 0.50
+bdelay   100x1    A0+K+S+E (all) 0.00 0.25 0.08 0.50
+bdelay    20x1            A0 app 0.00 0.00 0.08 0.17
+bdelay    20x1 K kernel counters 0.17 0.17 0.17 0.17
+bdelay    20x1  S socket polling 0.17 0.25 0.42 0.50
+bdelay    20x1            E eBPF 0.17 0.17 0.42 0.42
+bdelay    20x1              A0+K 0.00 0.17 0.08 0.17
+bdelay    20x1  A0+K+S (no eBPF) 0.00 0.17 0.08 0.42
+bdelay    20x1              A0+E 0.00 0.17 0.00 0.42
+bdelay    20x1    A0+K+S+E (all) 0.00 0.17 0.00 0.42
+ bloss    10x1            A0 app 0.08 0.17 0.08 0.17
+ bloss    10x1 K kernel counters 0.17 0.17 0.25 0.25
+ bloss    10x1  S socket polling 0.00 0.00 0.08 0.08
+ bloss    10x1            E eBPF 0.17 0.17 0.00 0.00
+ bloss    10x1              A0+K 0.08 0.17 0.08 0.08
+ bloss    10x1  A0+K+S (no eBPF) 0.08 0.17 0.08 0.17
+ bloss    10x1              A0+E 0.08 0.17 0.08 0.00
+ bloss    10x1    A0+K+S+E (all) 0.08 0.17 0.08 0.00
+
+## Median robust z on the faulty service (scorer v3; bigger = moved more)
+
+fault              bdelay             bloss
+level             100x0.5 100x1  20x1  10x1
+metric                                     
+cpu_usage             0.7   0.4   0.6   0.7
+mem_bytes             0.0   0.0   0.0   0.0
+net_rx_bps            0.6   0.5   0.6   0.5
+net_tx_bps            0.7   0.6   0.6   0.5
+psi_cpu_some          0.7   0.7   0.5   0.4
+psi_cpu_full          0.7   0.7   0.6   0.4
+psi_mem_some          0.0   0.0   0.0   0.0
+psi_io_some           0.0   0.0   0.0   0.0
+throttled_frac        0.0   0.0   0.0   0.0
+tcp_retrans_per_s     0.1   0.1   0.0   0.3
+tcp_retrans_ratio     0.0   0.0   0.0   0.0
+ss_rtt_mean_ms        1.2   5.2   2.4   0.7
+ss_rtt_max_ms         1.0   3.1   2.0   0.7
+runq_mean_us          0.7   0.6   0.5   0.6
+runq_max_us           0.7   0.6   0.6   0.5
+runq_slow_per_s       0.0   0.0   0.0   0.0
+runq_wait_per_s       0.8   0.7   0.5   0.6
+ebpf_srtt_mean_us     2.5   5.3   2.4   0.5
+ebpf_srtt_max_us     18.7  39.7  10.9   0.5
+ebpf_rtx_per_s        0.1   0.1   0.0   0.3
+
+Pilot question: does E beat K and S, and does A0+K+S+E beat A0+K+S (the best without eBPF)?

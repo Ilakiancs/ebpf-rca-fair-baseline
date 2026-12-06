@@ -1,0 +1,86 @@
+// Kernel probes for the pilot, aggregated in kernel maps and flushed every 5 s.
+//
+// 1. Run-queue latency per thread: time from becoming runnable to getting a CPU.
+//    collector.py maps thread IDs to pods.
+// 2. TCP smoothed RTT (on every received segment) and retransmits, per network namespace.
+//    Retransmits fire in softirq/timer context with no useful pid, so these are keyed by the
+//    socket's netns inode; collector.py maps each pod's netns to the pod.
+//
+// A task switched out while still runnable must be re-queued. The tracepoint reports such a
+// preempted task as prev_state 0 (TASK_RUNNING) or TASK_REPORT_MAX (0x100 on 6.x kernels),
+// so the test below accepts both and rejects sleeping states, including TASK_IDLE (0x80).
+
+tracepoint:sched:sched_wakeup,
+tracepoint:sched:sched_wakeup_new
+{
+  @qtime[args->pid] = nsecs;
+}
+
+tracepoint:sched:sched_switch
+{
+  if (args->prev_pid != 0 && (args->prev_state & 0x7f) == 0 && args->prev_state != 0x80) {
+    @qtime[args->prev_pid] = nsecs;
+  }
+  $ts = @qtime[args->next_pid];
+  if ($ts > 0 && args->next_pid != 0) {
+    $us = (nsecs - $ts) / 1000;
+    @sum[args->next_pid] = sum($us);
+    @cnt[args->next_pid] = count();
+    @mx[args->next_pid] = max($us);
+    if ($us > 1000) {
+      @slow[args->next_pid] = count();
+    }
+  }
+  delete(@qtime[args->next_pid]);
+}
+
+kprobe:tcp_rcv_established
+{
+  $sk = (struct sock *)arg0;
+  $tp = (struct tcp_sock *)arg0;
+  $ns = $sk->__sk_common.skc_net.net->ns.inum;
+  $srtt = $tp->srtt_us >> 3;
+  @rtt_sum[$ns] = sum($srtt);
+  @rtt_cnt[$ns] = count();
+  @rtt_mx[$ns] = max($srtt);
+}
+
+tracepoint:tcp:tcp_retransmit_skb
+{
+  $sk = (struct sock *)args->skaddr;
+  @rtx[$sk->__sk_common.skc_net.net->ns.inum] = count();
+}
+
+interval:s:5
+{
+  print(@rtt_sum);
+  print(@rtt_cnt);
+  print(@rtt_mx);
+  print(@rtx);
+  clear(@rtt_sum);
+  clear(@rtt_cnt);
+  clear(@rtt_mx);
+  clear(@rtx);
+  print(@sum);
+  print(@cnt);
+  print(@mx);
+  print(@slow);
+  clear(@sum);
+  clear(@cnt);
+  clear(@mx);
+  clear(@slow);
+  printf("TICK\n");
+}
+
+END
+{
+  clear(@rtt_sum);
+  clear(@rtt_cnt);
+  clear(@rtt_mx);
+  clear(@rtx);
+  clear(@qtime);
+  clear(@sum);
+  clear(@cnt);
+  clear(@mx);
+  clear(@slow);
+}

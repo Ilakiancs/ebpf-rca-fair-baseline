@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Signal (source) & \multicolumn{2}{c}{Delay} & \multicolumn{2}{c}{Loss} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & 5\,ms & 50\,ms & 1\,\% & 5\,\% \\
+\midrule
+TCP retransmits/s (\texttt{/proc/net/snmp}) & 0.25 & 0.25 & \textbf{1.00} & \textbf{1.00} \\
+TCP retransmits/s (eBPF tracepoint) & 0.25 & 0.25 & \textbf{1.00} & \textbf{1.00} \\
+Mean socket RTT (\texttt{ss} poll, 5\,s) & \textbf{0.81} & \textbf{0.82} & 0.16 & 0.26 \\
+Mean srtt per segment (eBPF) & 0.62 & 0.75 & 0.39 & 0.30 \\
+Max srtt per window (eBPF) & 0.78 & 0.61 & 0.39 & 0.28 \\
+PSI \texttt{cpu.some} & 0.34 & 0.45 & 0.20 & 0.33 \\
+CPU usage (cAdvisor-style) & 0.23 & 0.29 & 0.22 & 0.32 \\
+\bottomrule
+\end{tabular}

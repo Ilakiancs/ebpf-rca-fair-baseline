@@ -1,0 +1,2 @@
+{"fault": "neighbor", "service": "productcatalogservice", "level": 3, "repeat": 1,
+ "inject_time": 1796493109.708554579, "end_time": 1796493229.838774914, "baseline_s": 120}

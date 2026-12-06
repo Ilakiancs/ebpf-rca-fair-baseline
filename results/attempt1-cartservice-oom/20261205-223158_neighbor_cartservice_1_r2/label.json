@@ -1,0 +1,2 @@
+{"fault": "neighbor", "service": "cartservice", "level": 1, "repeat": 2,
+ "inject_time": 1796490238.810379698, "end_time": 1796490238.900434439, "baseline_s": 120}

@@ -1,0 +1,3 @@
+{"fault": "delay", "service": "productcatalogservice", "level": "50", "repeat": 1,
+ "inject_time": 1796521112.990817431, "end_time": 1796521203.081107836, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

@@ -1,0 +1,19 @@
+[1/32] 20261205-223158_neighbor_cartservice_1_r2
+  inject failed, see /pilot/results/20261205-223158_neighbor_cartservice_1_r2/inject.log
+[2/32] 20261205-223518_neighbor_currencyservice_1_r1
+[3/32] 20261205-224301_cpu_currencyservice_40_r2
+[4/32] 20261205-224939_cpu_productcatalogservice_40_r1
+[5/32] 20261205-225703_cpu_recommendationservice_40_r2
+[6/32] 20261205-230415_neighbor_productcatalogservice_1_r2
+[7/32] 20261205-231132_neighbor_productcatalogservice_3_r2
+[8/32] 20261205-231845_neighbor_productcatalogservice_3_r1
+[9/32] 20261205-232510_neighbor_currencyservice_1_r2
+[10/32] 20261205-233335_neighbor_cartservice_3_r1
+  inject failed, see /pilot/results/20261205-233335_neighbor_cartservice_3_r1/inject.log
+[11/32] 20261205-233916_cpu_recommendationservice_100_r2
+[12/32] 20261205-234904_neighbor_productcatalogservice_1_r1
+[13/32] 20261205-235606_cpu_recommendationservice_40_r1
+[14/32] 20261206-000401_neighbor_currencyservice_3_r1
+[15/32] 20261206-001102_cpu_cartservice_40_r2
+  inject failed, see /pilot/results/20261206-001102_cpu_cartservice_40_r2/inject.log
+[16/32] 20261206-001615_cpu_cartservice_100_r1

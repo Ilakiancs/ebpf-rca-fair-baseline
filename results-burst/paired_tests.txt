@@ -1,0 +1,15 @@
+
+ebpf_srtt_mean_us  vs  ss_rtt_mean_ms  (paired per-run reciprocal rank, Wilcoxon signed-rank, two-sided)
+  bdelay 100x0.5   n=12  mean diff +0.08  wins/ties/losses 7/1/4  p=0.585
+  bdelay 100x1     n=12  mean diff -0.05  wins/ties/losses 4/3/5  p=0.531
+  bdelay 20x1      n=12  mean diff -0.10  wins/ties/losses 3/5/4  p=0.406
+
+ebpf_srtt_max_us  vs  ss_rtt_mean_ms  (paired per-run reciprocal rank, Wilcoxon signed-rank, two-sided)
+  bdelay 100x0.5   n=12  mean diff +0.30  wins/ties/losses 7/4/1  p=0.062
+  bdelay 100x1     n=12  mean diff +0.03  wins/ties/losses 4/6/2  p=1.000
+  bdelay 20x1      n=12  mean diff +0.06  wins/ties/losses 5/4/3  p=0.727
+
+E eBPF  vs  A0+K+S (no eBPF)  (paired per-run reciprocal rank, Wilcoxon signed-rank, two-sided)
+  bdelay 100x0.5   n=12  mean diff +0.41  wins/ties/losses 8/2/2  p=0.010
+  bdelay 100x1     n=12  mean diff +0.11  wins/ties/losses 5/6/1  p=0.312
+  bdelay 20x1      n=12  mean diff -0.01  wins/ties/losses 2/7/3  p=1.000

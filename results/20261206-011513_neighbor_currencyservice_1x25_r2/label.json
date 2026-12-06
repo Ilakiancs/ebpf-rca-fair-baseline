@@ -1,0 +1,3 @@
+{"fault": "neighbor", "service": "currencyservice", "level": "1x25", "repeat": 2,
+ "inject_time": 1796500004.953252894, "end_time": 1796500095.059506628, "baseline_s": 90,
+ "valid": false, "invalid_reason": "container restarted during run"}

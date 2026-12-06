@@ -1,0 +1,3 @@
+{"fault": "loss", "service": "currencyservice", "level": "1", "repeat": 2,
+ "inject_time": 1796514083.293296049, "end_time": 1796514173.380739108, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

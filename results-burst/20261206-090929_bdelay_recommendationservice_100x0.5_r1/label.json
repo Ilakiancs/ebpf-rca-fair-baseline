@@ -1,0 +1,3 @@
+{"fault": "bdelay", "service": "recommendationservice", "level": "100x0.5", "repeat": 1,
+ "inject_time": 1796528461.031763408, "end_time": 1796528551.176435034, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

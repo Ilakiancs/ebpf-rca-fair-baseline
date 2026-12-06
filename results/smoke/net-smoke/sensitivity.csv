@@ -1,0 +1,17 @@
+fault,level,arm,v0,v1,v2,v3
+delay,50,A0 app,0.0,1.0,0.0,1.0
+delay,50,K kernel counters,1.0,1.0,0.0,0.0
+delay,50,S socket polling,0.0,0.0,0.0,0.0
+delay,50,E eBPF,1.0,1.0,0.0,1.0
+delay,50,A0+K,0.0,1.0,0.0,1.0
+delay,50,A0+K+S (no eBPF),0.0,1.0,0.0,0.0
+delay,50,A0+E,0.0,1.0,0.0,1.0
+delay,50,A0+K+S+E (all),0.0,1.0,0.0,0.0
+loss,5,A0 app,0.0,1.0,0.0,1.0
+loss,5,K kernel counters,1.0,1.0,1.0,1.0
+loss,5,S socket polling,0.0,0.0,0.0,0.0
+loss,5,E eBPF,1.0,1.0,1.0,1.0
+loss,5,A0+K,0.0,1.0,0.0,1.0
+loss,5,A0+K+S (no eBPF),0.0,1.0,0.0,1.0
+loss,5,A0+E,0.0,1.0,0.0,1.0
+loss,5,A0+K+S+E (all),0.0,1.0,0.0,1.0

@@ -1,0 +1,2 @@
+{"fault": "cpu", "service": "recommendationservice", "level": 40, "repeat": 1,
+ "inject_time": 1796495441.150095499, "end_time": 1796495561.299072669, "baseline_s": 120}

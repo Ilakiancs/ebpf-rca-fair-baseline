@@ -1,0 +1,3 @@
+{"fault": "neighbor", "service": "currencyservice", "level": "1x100", "repeat": 3,
+ "inject_time": 1796502539.339399838, "end_time": 1796502629.432920891, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

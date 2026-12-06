@@ -1,0 +1,3 @@
+fault,level,cpu_usage,mem_bytes,net_rx_bps,net_tx_bps,psi_cpu_some,psi_cpu_full,psi_mem_some,psi_io_some,throttled_frac,tcp_retrans_per_s,tcp_retrans_ratio,ss_rtt_mean_ms,ss_rtt_max_ms,runq_mean_us,runq_max_us,runq_slow_per_s,runq_wait_per_s,ebpf_srtt_mean_us,ebpf_srtt_max_us,ebpf_rtx_per_s
+delay,50,5.7,0.0,1.9,1.7,2.1,1.8,0.0,0.0,0.0,0.0,0.0,23.6,15.1,4.5,2.8,0.0,4.9,139.6,20.6,0.0
+loss,5,1.8,1.6,3.3,2.9,0.3,0.5,0.0,0.0,0.0,31.0,32.0,1.0,0.8,0.5,0.4,0.0,0.6,1.6,1.2,31.0

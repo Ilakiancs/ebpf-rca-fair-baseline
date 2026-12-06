@@ -1,0 +1,36 @@
+fault,level,arm,v0,v1,v2,v3
+cpu,40,A0 app,0.0,1.0,0.25,1.0
+cpu,40,K kernel counters,1.0,1.0,1.0,1.0
+cpu,40,E eBPF,1.0,1.0,1.0,1.0
+cpu,40,A0+K,0.25,1.0,0.5,1.0
+cpu,40,A0+K+S (no eBPF),0.25,1.0,0.5,1.0
+cpu,40,A0+E,0.25,1.0,0.5,1.0
+cpu,40,A0+K+S+E (all),0.25,1.0,0.5,1.0
+neighbor,1x100,A0 app,0.0,0.08,0.17,0.08
+neighbor,1x100,K kernel counters,0.42,0.42,1.0,1.0
+neighbor,1x100,E eBPF,0.33,0.75,1.0,1.0
+neighbor,1x100,A0+K,0.17,0.42,0.33,1.0
+neighbor,1x100,A0+K+S (no eBPF),0.17,0.42,0.33,1.0
+neighbor,1x100,A0+E,0.17,0.75,0.33,1.0
+neighbor,1x100,A0+K+S+E (all),0.17,0.75,0.33,1.0
+neighbor,1x25,A0 app,0.08,0.17,0.08,0.25
+neighbor,1x25,K kernel counters,0.25,0.25,1.0,1.0
+neighbor,1x25,E eBPF,0.25,0.58,1.0,1.0
+neighbor,1x25,A0+K,0.17,0.25,0.67,1.0
+neighbor,1x25,A0+K+S (no eBPF),0.17,0.25,0.67,1.0
+neighbor,1x25,A0+E,0.17,0.58,0.67,1.0
+neighbor,1x25,A0+K+S+E (all),0.17,0.58,0.67,1.0
+neighbor,1x50,A0 app,0.0,0.0,0.08,0.0
+neighbor,1x50,K kernel counters,0.42,0.42,1.0,1.0
+neighbor,1x50,E eBPF,0.33,0.58,1.0,1.0
+neighbor,1x50,A0+K,0.17,0.42,0.75,1.0
+neighbor,1x50,A0+K+S (no eBPF),0.17,0.42,0.75,1.0
+neighbor,1x50,A0+E,0.08,0.58,0.83,1.0
+neighbor,1x50,A0+K+S+E (all),0.08,0.58,0.83,1.0
+neighbor,3x100,A0 app,0.0,0.08,0.08,0.0
+neighbor,3x100,K kernel counters,0.33,0.33,0.92,0.92
+neighbor,3x100,E eBPF,0.25,0.75,1.0,1.0
+neighbor,3x100,A0+K,0.17,0.33,0.42,0.92
+neighbor,3x100,A0+K+S (no eBPF),0.17,0.33,0.42,0.92
+neighbor,3x100,A0+E,0.17,0.75,0.5,1.0
+neighbor,3x100,A0+K+S+E (all),0.17,0.75,0.5,1.0

@@ -1,0 +1,458 @@
+\documentclass[sigconf,nonacm]{acmart}
+% nonacm: arXiv preprint layout (no ACM copyright block). Remove it for a camera-ready submission.
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xspace}
+\input{tables/numbers.tex}
+
+\newcommand{\ebpf}{eBPF\xspace}
+\newcommand{\ACone}{AC@1\xspace}
+\newcommand{\metric}[1]{\texttt{\small #1}}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+
+\begin{document}
+
+\title{Do You Need eBPF for Microservice Root-Cause Analysis?}
+\subtitle{A Fair-Baseline Study of Kernel Telemetry Sources}
+
+\author{Author Name}
+\affiliation{%
+  \institution{Institution}
+  \city{City}
+  \country{Country}}
+\email{author@example.com}
+
+\begin{abstract}
+eBPF is widely promoted as the telemetry source that makes microservice root-cause analysis (RCA)
+work, and it is usually evaluated against application-level metrics such as those cAdvisor exports.
+We ask a narrower question: does eBPF help localise a faulty service \emph{beyond the best kernel
+telemetry that needs no eBPF}? That telemetry includes pressure stall information (PSI), cgroup CPU
+statistics, per-network-namespace TCP counters, and \texttt{ss} socket polling.
+On a Kubernetes deployment of Online Boutique, we injected 13~fault conditions across
+\the\numexpr\nCpu+\nNet+\nBurst\relax{} valid runs: CPU noisy neighbours, steady packet delay and
+loss, and sub-second delay bursts. A single BARO-style ranker scored every telemetry source.
+On every steady fault, a free kernel interface matched or beat eBPF. PSI tracks eBPF run-queue
+latency (median Spearman $r=\cpuR$), the pod's own \texttt{/proc/net/snmp} retransmit counter localised
+1\% loss in every run, and \texttt{ss} polling localised delay better than eBPF's smoothed RTT.
+eBPF's apparent value comes from the weak baseline it is usually compared against.
+We also show that the comparison itself is fragile. With max-over-metrics rankers, adding telemetry
+can lower accuracy from 1.00 to 0.08 while the perfect signal is still present (\emph{telemetry
+dilution}), and the choice of anomaly scorer can reverse which source wins.
+The one place where eBPF's every-event view helped was delay bursts shorter than the polling
+interval, which we then tested in a pre-registered confirmation experiment.
+\end{abstract}
+
+\keywords{eBPF, root-cause analysis, microservices, observability, PSI, Kubernetes, telemetry}
+
+\maketitle
+
+% ======================================================================
+\section{Introduction}
+
+When a microservice slows down, an RCA method ranks the services by how anomalous their telemetry
+looks and points the operator at the top one. What the ranker can see bounds what it can find. A
+service that waits for a CPU held by a noisy neighbour does not use more CPU, so the metrics most
+RCA benchmarks collect (CPU, memory and network usage per container) barely move~\cite{pham2025rcaeval}.
+
+eBPF offers a way out. It can measure run-queue latency, per-socket round-trip time and every TCP
+retransmission inside the kernel, per container, without changing the application~\cite{gregg2019bpf}.
+Recent systems use exactly these signals for diagnosis and attribution~\cite{landau2025ebpf,
+netflix2024noisy,volpert2025noisy,li2026schedblame}. Their evaluations, however, compare eBPF with
+application-level metrics, or with no baseline at all~\cite{landau2025ebpf}.
+
+That comparison leaves out a middle tier. Since Linux 4.20 the kernel exports pressure stall
+information (PSI) per cgroup~\cite{weiner2018psi}. cgroup~v2 exports CPU throttling. Each pod's network
+namespace has its own TCP counters in \texttt{/proc/net/snmp}, and \texttt{ss -ti} reads the kernel's
+smoothed RTT for every socket. None of these needs eBPF, and all are cheap to read. If they carry the
+same information, an operator gains nothing from deploying eBPF probes for RCA.
+
+This paper measures that gap directly. We make three contributions.
+
+\begin{enumerate}
+\item \textbf{A fair-baseline methodology.} We compare telemetry \emph{arms} (app metrics, free kernel
+  counters, socket polling and eBPF) under one fixed ranker, on the same runs, with
+  validity checks and pre-registered hypotheses (\S\ref{sec:method}).
+\item \textbf{A negative result for steady faults.} On CPU contention and on steady delay and loss,
+  eBPF never beat the best free source (\S\ref{sec:cpu}, \S\ref{sec:net}).
+  Each eBPF signal had a free near-equivalent that was already exported by the kernel.
+\item \textbf{Two pitfalls of telemetry comparison.} Max-over-metrics rankers suffer from
+  \emph{telemetry dilution}: adding metrics, eBPF or not, lowers accuracy even when one metric is
+  perfect. The anomaly scorer can also flip conclusions (\S\ref{sec:dilution}).
+\end{enumerate}
+
+We also report where eBPF \emph{may} earn its place: delay bursts shorter than the polling interval
+(\S\ref{sec:burst}). An arm-level effect found in an exploratory pilot was re-tested in a separate,
+pre-registered confirmation run.
+
+% ======================================================================
+\section{Background}
+\label{sec:background}
+
+\paragraph{Free kernel telemetry.}
+\begin{itemize}
+\item \emph{PSI.} For each cgroup, \texttt{cpu.pressure} reports the share of time in which at least one
+  task was runnable but not running (\texttt{some}) or in which all tasks were (\texttt{full})~\cite{weiner2018psi}.
+\item \emph{cgroup~v2 \texttt{cpu.stat}.} It reports how often the cgroup was throttled.
+\item \emph{Per-namespace TCP counters.} Each network namespace keeps its own TCP MIB, so
+  \texttt{RetransSegs} and \texttt{OutSegs} read through a pod's \texttt{/proc/<pid>/net/snmp} are
+  per-pod counters.
+\item \emph{Socket polling.} \texttt{ss -ti}, run inside the pod's namespace, prints the kernel's
+  smoothed RTT (srtt) for every open TCP socket at the instant it is called.
+\end{itemize}
+
+\paragraph{eBPF telemetry.}
+eBPF programs attached to scheduler tracepoints can record every wake-up-to-run interval, giving a
+full run-queue latency distribution per cgroup~\cite{gregg2019bpf}. A kprobe on
+\texttt{tcp\_rcv\_established} sees the srtt of every received segment. The
+\texttt{tcp:tcp\_retransmit\_skb} tracepoint sees every retransmission. The difference from the free
+sources is resolution: eBPF observes every event, while PSI and \texttt{snmp} are cumulative and
+\texttt{ss} is a snapshot.
+
+\paragraph{Metric-based RCA\@.}
+BARO~\cite{pham2024baro} and the simple baselines in RCAEval~\cite{pham2025rcaeval} score each metric
+of each service by how far it moved from a pre-fault baseline, using a robust z-score
+$|x-\tilde{x}|/\mathrm{IQR}$, and rank services by their highest-scoring metric. Pham et al.\ found
+that such simple methods are competitive with causal-inference RCA~\cite{pham2024howfar}. We use this
+family because it is transparent and because the same ranker can be applied unchanged to any set of
+metrics.
+
+% ======================================================================
+\section{Methodology}
+\label{sec:method}
+
+\paragraph{Testbed.}
+Online Boutique v0.10.7~\cite{onlineboutique} ran on single-node k3s v1.37 inside a 6-vCPU, 10\,GiB
+arm64 Linux VM (Ubuntu 24.04, kernel 6.8) on an Apple-silicon host. Its x86 images ran under Rosetta
+emulation. The bundled load generator drove 30~concurrent users throughout. Four services were victims: the cart, currency, product-catalogue and recommendation services.
+
+\paragraph{Faults.}
+Table~\ref{tab:faults} lists the 13 conditions. Each run had a 90\,s baseline, a 90\,s fault and a
+15\,s tail, followed by a 30\,s cool-down. The order of runs was shuffled.
+\begin{itemize}
+\item \emph{Noisy neighbour.} The victim's threads were pinned to one CPU, and \texttt{stress-ng}
+  workers outside the pod were pinned to the same CPU.
+\item \emph{In-container CPU stress.} This is a control that app metrics should catch.
+\item \emph{Network faults.} These used NetEm~\cite{hemminger2005netem} on the pod's \texttt{eth0}.
+  The bursty variants switched NetEm on for a short burst at the start of every period.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Fault conditions. Each condition was run on 4 victim services with 3 repeats (4 for the
+confirmation run). The CPU-stress control was run once per service.}
+\label{tab:faults}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Experiment & Fault & Levels \\
+\midrule
+CPU (\nCpu{} runs) & noisy neighbour & 1$\times$25\%, 1$\times$50\%, 1$\times$100\%, 3$\times$100\% \\
+ & in-container stress & 40\% (control) \\
+Network (\nNet) & delay & 5\,ms, 50\,ms \\
+ & loss & 1\%, 5\% \\
+Bursts (\nBurst) & delay burst / 10\,s & 20\,ms$\times$1\,s, 100\,ms$\times$1\,s, 100\,ms$\times$0.5\,s \\
+ & loss burst / 10\,s & 10\%$\times$1\,s \\
+Confirmation (32) & delay burst / 7\,s & 100\,ms$\times$0.5\,s, 100\,ms$\times$0.25\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Telemetry arms.}
+One collector read every source at 5\,s intervals and wrote one row per pod, metric and interval.
+Every metric was therefore present in every run, and each arm is a column subset of the same data
+(Table~\ref{tab:arms}).
+\begin{itemize}
+\item eBPF probes ran in one bpftrace~0.20.2 script~\cite{bpftrace}. Run-queue events were keyed by
+  thread and mapped to pods. TCP events were keyed by network-namespace inode.
+\item The 1\,s socket-polling arm (S1) was added for the confirmation run. A separate thread polled
+  \texttt{ss} every second and reported the mean and max of its samples per 5\,s interval.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Telemetry arms. All arms are computed from the same runs.}
+\label{tab:arms}
+\small
+\begin{tabular}{@{}lp{5.6cm}@{}}
+\toprule
+Arm & Metrics per pod \\
+\midrule
+A0 app & CPU usage, memory, network rx/tx bytes (cAdvisor-style) \\
+K counters & PSI cpu some/full, mem some, io some; throttled fraction; \texttt{snmp} retransmits/s and retransmit ratio \\
+S \texttt{ss} 5\,s & mean and max srtt over sockets, one snapshot per interval \\
+S1 \texttt{ss} 1\,s & mean and max srtt over five 1\,s snapshots \\
+E eBPF & run-queue mean, max, slow-wakeups/s, total wait/s; srtt mean and max over received segments; retransmits/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ranker and scorers.}
+For each pod and metric we computed the robust z-score of every fault-window sample against the
+baseline. We aggregated the samples (max or median), took each service's highest-scoring metric
+within the arm, and ranked the services. We report \ACone (the victim is ranked first) and the mean
+reciprocal rank (MRR). Four scorers vary two choices:
+\begin{itemize}
+\item \emph{Window aggregation.} v0 and v1 take the max over the fault window; v2 and v3 take the median.
+\item \emph{Noise floor.} v1 and v3 raise the IQR to at least 5\% of the baseline median and 1\% of the
+  metric's typical level, so near-constant baselines do not yield huge z-scores.
+\end{itemize}
+v3 is the primary scorer. It was chosen after the CPU experiment and fixed before every later one.
+
+\paragraph{Validity and pre-registration.}
+A run was flagged invalid, and repeated, if the fault failed to inject or if any container restarted
+during the run.
+\begin{itemize}
+\item Two burst runs restarted because 100\,ms bursts made liveness probes time out; both were repeated.
+\item One CPU run was lost to an out-of-memory kill under emulation; it was also repeated.
+\end{itemize}
+The hypotheses, primary metrics, tests and decision rules for the burst and confirmation experiments
+were written to a file before their first run. The CPU and steady-network analyses are exploratory.
+
+% ======================================================================
+\section{Results}
+
+\subsection{CPU contention: PSI already sees it}
+\label{sec:cpu}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/cpu_ac1.pdf}
+\caption{Noisy-neighbour localisation (scorer v3). App metrics miss the fault. PSI and eBPF
+run-queue latency both find it at every intensity.}
+\label{fig:cpu}
+\end{figure}
+
+Figure~\ref{fig:cpu} shows the noisy-neighbour results.
+\begin{itemize}
+\item \emph{App metrics.} They localise the victim in at most 25\% of runs, because its CPU usage
+  does not rise; it waits.
+\item \emph{PSI and cgroup statistics.} They reach \ACone 1.00 at the three lower intensities and
+  0.92 at the highest.
+\item \emph{eBPF run-queue latency.} It reaches 1.00 everywhere. Its single extra success is one
+  run in twelve.
+\item \emph{Control.} On in-container stress, all arms reach 1.00.
+\end{itemize}
+The agreement between PSI and eBPF is structural, not a coincidence. PSI \texttt{cpu.some} accumulates
+exactly the runnable-but-waiting time that run-queue probes measure. On the victim, the two series have a
+median per-run Spearman correlation of \cpuR.
+
+\subsection{Steady network faults: counters and polling suffice}
+\label{sec:net}
+
+\begin{table}[t]
+\caption{Steady network faults: MRR of the victim when services are ranked by one metric
+(scorer v3, 12 runs per cell). The best value per column is in bold.}
+\label{tab:net}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/net_mrr.tex}}
+\end{table}
+
+PSI has no network signal, so this is where eBPF's TCP probes should help. Table~\ref{tab:net}
+ranks services by one metric at a time.
+
+\paragraph{Loss.}
+The free per-namespace retransmit counter localised the victim in \emph{every} run, even at 1\% loss.
+The eBPF retransmit tracepoint counts the same events and scores identically.
+
+\paragraph{Delay.}
+The best single signal was the mean srtt from 5\,s \texttt{ss} polling:
+\begin{itemize}
+\item \texttt{ss} mean srtt: MRR 0.81--0.82, \ACone 0.67 at both levels.
+\item eBPF srtt mean: MRR 0.62--0.75.
+\item eBPF srtt max: MRR 0.61--0.78.
+\end{itemize}
+Delay on the victim also raises the RTT its callers observe. Because \texttt{tcp\_rcv\_established}
+fires per received segment, eBPF srtt is weighted towards the caller with the most traffic. On eBPF
+srtt mean, another service outranked the victim in 14 of 24 delay runs (the frontend in 12 of them).
+On \texttt{ss} mean RTT this happened in 8 of 24.
+
+\subsection{Telemetry dilution and scorer sensitivity}
+\label{sec:dilution}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/dilution.pdf}
+\caption{Telemetry dilution (scorer v3). The retransmit counter alone localises loss almost always.
+The arms that \emph{contain} it do far worse, because the ranker takes each service's
+highest-scoring metric.}
+\label{fig:dilution}
+\end{figure}
+
+Table~\ref{tab:net} raises a question. If a perfect loss signal exists in both K and E, why do those
+arms score poorly on loss? Figure~\ref{fig:dilution} shows the effect.
+\begin{itemize}
+\item At 1\% loss, the retransmit counter alone has \ACone 1.00. The counter arm (K), which
+  contains it, has 0.08. The eBPF arm, which contains an identical retransmit metric, has 0.00.
+\item The same holds at 5\% loss (1.00 vs.\ 0.58 vs.\ 0.08) and under bursty loss (0.92 vs.\ 0.25 vs.\ 0.00).
+\end{itemize}
+Under max-over-metrics ranking, every added metric gives every \emph{other} service one more chance
+to produce the top score. The eBPF arm has more metrics, and noisier ones, so it is diluted more.
+
+We call this \emph{telemetry dilution}. It means that comparing telemetry sources by plugging them
+into a max-aggregating ranker measures, in part, how many metrics each source has. It does not only
+measure how informative they are. Pham et al.\ observed that RCA methods do worse with hundreds of
+metrics than with a few dozen~\cite{pham2024howfar}. Our contribution is to isolate the effect at a
+fixed fault, with a known-perfect signal held constant.
+
+\begin{table}[t]
+\caption{Scorer sensitivity: \ACone of the counter (K) and eBPF (E) arms under each scorer.}
+\label{tab:sens}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/sensitivity.tex}}
+\end{table}
+
+The anomaly scorer matters as much (Table~\ref{tab:sens}).
+\begin{itemize}
+\item \emph{CPU neighbour faults.} The BARO-style max-z scorer (v0) gives both kernel arms about 0.3.
+  Adding a noise floor alone (v1) makes eBPF look twice as good as PSI (0.67 vs.\ 0.35). Median
+  aggregation puts both near 1.00.
+\item \emph{Cause.} Single spikes in max-type metrics (the slowest wake-up in an interval) and
+  near-constant memory baselines dominate the max.
+\item \emph{50\,ms delay.} The noise floor alone changes eBPF's \ACone from 0.08 to 0.50.
+\end{itemize}
+A study that reports one scorer can therefore reach either conclusion about eBPF.
+
+\subsection{Sub-second bursts: where eBPF may help}
+\label{sec:burst}
+
+\begin{table*}[t]
+\caption{Delay bursts: single-metric MRR of eBPF srtt max and of \texttt{ss} polling. The last column
+gives the arm-level paired difference in reciprocal rank (wins/ties/losses for eBPF, two-sided
+Wilcoxon). The no-eBPF arm is A0+K+S in pilot~3 and A0+K+S+S1 in the confirmation run.}
+\label{tab:burst}
+\small
+\input{tables/burst.tex}
+\end{table*}
+
+eBPF sees every segment. A 5\,s poll sees one instant. A delay burst shorter than the polling
+interval should therefore be visible to eBPF and often invisible to \texttt{ss}.
+
+\paragraph{Pilot (pre-registered, exploratory outcome).}
+We pre-registered that eBPF mean srtt would beat \texttt{ss} mean RTT by at least 0.15 MRR at two or
+more burst levels. That prediction failed: paired $p$ was between 0.41 and 0.59 at every level.
+
+The arm-level comparison was a secondary test (Table~\ref{tab:burst}, upper rows). At the shortest
+bursts (100\,ms for 0.5\,s every 10\,s), the eBPF arm beat the best no-eBPF arm:
+\begin{itemize}
+\item MRR difference $+0.41$ ($p=0.010$, Bonferroni-adjusted 0.03).
+\item \ACone 0.67 vs.\ 0.17.
+\end{itemize}
+The advantage shrank as bursts lengthened, as the mechanism predicts. Exploratory analysis located
+the effect in srtt \emph{max} ($+0.30$, $p=0.062$), not in the pre-registered mean.
+
+The pilot also exposed a flaw in its fault design. Removing the NetEm qdisc at the end of each burst
+dropped the packets it still held. As a result, bursty delay produced 0.06--0.18 retransmits/s on the
+victim, against none under steady delay. That artefact gave the \emph{free} counters an extra signal.
+
+\paragraph{Confirmation (pre-registered).}
+\label{sec:confirm}
+We re-ran the shortest bursts with three changes, and with new bursts of 0.25\,s:
+\begin{itemize}
+\item A no-drop toggle: one NetEm qdisc, with a large queue limit, switched between 100\,ms and 0\,ms.
+\item A 7\,s burst period, out of step with the 10\,s liveness probe.
+\item A 1\,s \texttt{ss} polling arm, as the strongest polling baseline.
+\end{itemize}
+The primary hypothesis was H1: eBPF srtt max beats 5\,s \texttt{ss} mean RTT (one-sided paired
+Wilcoxon over all 32 runs, $\alpha=0.05$). Two secondary hypotheses were:
+\begin{itemize}
+\item H2: eBPF srtt max beats 1\,s polling max.
+\item H3: the eBPF arm beats the best no-eBPF arm with 1\,s polling.
+\end{itemize}
+\input{tables/confirm_result.tex}
+
+% ======================================================================
+\section{Discussion}
+
+\paragraph{For practitioners.}
+For localising CPU contention, packet loss and steady delay to a pod, PSI, cgroup statistics,
+per-namespace \texttt{snmp} counters and \texttt{ss} were enough in our setting. All of them are
+already exported by the kernel, and none needs probes loaded into it.
+eBPF remains valuable for what these interfaces cannot give:
+\begin{itemize}
+\item naming the culprit rather than the victim~\cite{li2026schedblame,netflix2024noisy};
+\item per-peer and per-request attribution;
+\item off-CPU waits, which PSI does not count;
+\item events shorter than any affordable polling interval.
+\end{itemize}
+
+\paragraph{For evaluating telemetry.}
+Claims that a telemetry source improves RCA should be tested against the strongest baseline that
+does not use it, not against application metrics alone. They should also hold across scorers, and
+they should not depend on how many metrics each source contributes. Two practical remedies:
+\begin{itemize}
+\item report single-metric results next to arm-level results;
+\item prefer aggregation that does not reward metric count.
+\end{itemize}
+
+\paragraph{Threats to validity.}
+\begin{itemize}
+\item \emph{One testbed.} We used one application on a single-node cluster in an arm64 VM, with x86
+  services under emulation. Absolute latencies and some noise levels will differ on bare metal and
+  multi-node clusters, although the structural equivalences we report (PSI vs.\ run-queue wait,
+  \texttt{snmp} vs.\ tracepoint retransmits) do not depend on the platform.
+\item \emph{Sample size.} Twelve runs per cell is enough to detect large effects only. Some ties in
+  Table~\ref{tab:net} may hide small ones.
+\item \emph{One ranker family.} Learned and causal RCA methods may use extra metrics without being diluted.
+\item \emph{Post-hoc scorer.} Scorer v3 was chosen after the CPU experiment, so the CPU results are
+  exploratory, and we report all four scorers.
+\item \emph{Overhead not measured.} We compared information, not cost. Neither eBPF probe overhead
+  nor the cost of 1\,s polling was measured.
+\end{itemize}
+
+% ======================================================================
+\section{Related Work}
+
+\paragraph{RCA benchmarks and methods.}
+\begin{itemize}
+\item RCAEval provides 735 fault cases and 15 baselines on three microservice systems, using metrics,
+  logs and traces~\cite{pham2025rcaeval}.
+\item BARO~\cite{pham2024baro} and the study by Pham et al.~\cite{pham2024howfar} show that simple
+  metric-based methods are strong.
+\item Eadro~\cite{lee2023eadro} and Nezha~\cite{yu2023nezha} combine several modalities, and their
+  ablations compare modalities rather than kernel telemetry sources.
+\item Two recent audits question what benchmark accuracy measures: Buljić~\cite{buljic2026graph}
+  on RCAEval, and Gopal and Krishnan~\cite{gopal2026howfar} on real-world telemetry.
+\end{itemize}
+None of these works compares kernel interfaces with one another.
+
+\paragraph{eBPF for diagnosis.}
+\begin{itemize}
+\item ViperProbe~\cite{levin2020viperprobe} selects which eBPF metrics to collect for microservices.
+\item Landau et al.~\cite{landau2025ebpf} build eBPF instrumentation for diagnosing performance
+  degradation and argue that system metrics lack the needed detail, but they do not run that
+  comparison.
+\item For CPU contention: Netflix tags preemptions by cgroup~\cite{netflix2024noisy}, Volpert et
+  al.\ detect noisy neighbours in isolated cgroups~\cite{volpert2025noisy}, and
+  SchedBlame~\cite{li2026schedblame} attributes run-queue wait to culprits.
+  SchedBlame notes that PSI quantifies the victim's suffering but names no cause. Our results
+  measure the other half of that statement: for \emph{localising the victim}, PSI is enough.
+\item CPI$^2$~\cite{zhang2013cpi2} identified antagonists from hardware counters long before eBPF.
+\end{itemize}
+
+% ======================================================================
+\section{Conclusion}
+
+Against the strongest kernel telemetry that needs no eBPF, eBPF did not improve the localisation of
+steady CPU and network faults in our study. Its reported advantage comes largely from comparing it
+with application metrics. Comparisons of telemetry sources are also fragile: max-over-metrics rankers
+penalise sources that add metrics, and the anomaly scorer can reverse the outcome. We release the
+collector, fault scripts, run data and analysis so that these results can be checked and extended,
+in particular to off-CPU waits, culprit attribution and multi-node clusters.
+
+\begin{acks}
+\textbf{Use of AI tools.} The author used Anthropic's Claude (a large language model) as an assistant
+to write experiment and analysis code, to search and summarise related work, and to draft and edit
+text. The author designed the study, reviewed all code and text, checked every reported number
+against the released data, and takes full responsibility for the content.
+\end{acks}
+
+\paragraph{Artifact availability.}
+The collector, bpftrace probes, fault-injection and runner scripts, all run data, pre-registration
+files and the scripts that generate every figure and table in this paper are available at
+\textsc{[repository URL]}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

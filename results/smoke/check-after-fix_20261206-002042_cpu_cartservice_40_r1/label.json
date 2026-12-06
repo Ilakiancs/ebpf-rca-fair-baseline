@@ -1,0 +1,3 @@
+{"fault": "cpu", "service": "cartservice", "level": 40, "repeat": 1,
+ "inject_time": 1796496663.322842523, "end_time": 1796496673.617355603, "baseline_s": 20,
+ "valid": true, "invalid_reason": ""}

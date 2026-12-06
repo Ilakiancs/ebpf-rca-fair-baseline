@@ -1,0 +1,17 @@
+fault,level,arm,runs,AC1,AC3,MRR
+delay,50,A0 app,1,1.0,1.0,1.0
+delay,50,K kernel counters,1,0.0,1.0,0.33
+delay,50,S socket polling,1,0.0,1.0,0.33
+delay,50,E eBPF,1,1.0,1.0,1.0
+delay,50,A0+K,1,1.0,1.0,1.0
+delay,50,A0+K+S (no eBPF),1,0.0,1.0,0.33
+delay,50,A0+E,1,1.0,1.0,1.0
+delay,50,A0+K+S+E (all),1,0.0,1.0,0.5
+loss,5,A0 app,1,1.0,1.0,1.0
+loss,5,K kernel counters,1,1.0,1.0,1.0
+loss,5,S socket polling,1,0.0,1.0,0.33
+loss,5,E eBPF,1,1.0,1.0,1.0
+loss,5,A0+K,1,1.0,1.0,1.0
+loss,5,A0+K+S (no eBPF),1,1.0,1.0,1.0
+loss,5,A0+E,1,1.0,1.0,1.0
+loss,5,A0+K+S+E (all),1,1.0,1.0,1.0

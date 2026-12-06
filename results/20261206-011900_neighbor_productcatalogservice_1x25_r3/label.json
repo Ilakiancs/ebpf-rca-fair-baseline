@@ -1,0 +1,3 @@
+{"fault": "neighbor", "service": "productcatalogservice", "level": "1x25", "repeat": 3,
+ "inject_time": 1796500231.800539226, "end_time": 1796500321.899568797, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

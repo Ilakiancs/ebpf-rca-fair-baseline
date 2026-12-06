@@ -1,0 +1,3 @@
+{"fault": "neighbor", "service": "recommendationservice", "level": "3x100", "repeat": 2,
+ "inject_time": 1796506396.395559927, "end_time": 1796506486.532859628, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

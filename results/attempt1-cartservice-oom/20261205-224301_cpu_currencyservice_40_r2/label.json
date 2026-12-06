@@ -1,0 +1,2 @@
+{"fault": "cpu", "service": "currencyservice", "level": 40, "repeat": 2,
+ "inject_time": 1796490979.279181993, "end_time": 1796491098.999746237, "baseline_s": 120}

@@ -1,0 +1,34 @@
+skip 20261206-105915_bdelay_cartservice_100x0.5_r2: inject failed; container restarted during run
+skip 20261206-112058_bdelay_currencyservice_100x0.5_r3: inject failed; container restarted during run
+
+## single-metric AC@1 (victim ranked by this metric alone)
+scorer                        v2                                                 v3                                    
+cond              bdelay 100x0.5 bdelay 100x1 bdelay 20x1 bloss 10x1 bdelay 100x0.5 bdelay 100x1 bdelay 20x1 bloss 10x1
+metric                                                                                                                 
+cpu_usage                   0.17         0.00        0.17       0.17           0.17         0.00        0.17       0.17
+net_tx_bps                  0.08         0.00        0.08       0.17           0.08         0.00        0.08       0.17
+psi_cpu_some                0.00         0.08        0.08       0.25           0.00         0.17        0.08       0.25
+tcp_retrans_per_s           0.42         0.33        0.00       0.92           0.42         0.33        0.00       0.92
+tcp_retrans_ratio           0.58         0.42        0.00       0.92           0.58         0.42        0.00       0.92
+ss_rtt_mean_ms              0.25         0.50        0.33       0.17           0.25         0.58        0.42       0.17
+ss_rtt_max_ms               0.08         0.25        0.42       0.08           0.17         0.25        0.42       0.08
+runq_wait_per_s             0.08         0.08        0.08       0.17           0.08         0.08        0.08       0.17
+ebpf_srtt_mean_us           0.08         0.08        0.08       0.00           0.25         0.33        0.25       0.00
+ebpf_srtt_max_us            0.67         0.50        0.50       0.00           0.67         0.50        0.50       0.08
+ebpf_rtx_per_s              0.42         0.33        0.00       0.92           0.42         0.33        0.00       0.92
+
+## single-metric MRR (victim ranked by this metric alone)
+scorer                        v2                                                 v3                                    
+cond              bdelay 100x0.5 bdelay 100x1 bdelay 20x1 bloss 10x1 bdelay 100x0.5 bdelay 100x1 bdelay 20x1 bloss 10x1
+metric                                                                                                                 
+cpu_usage                   0.31         0.18        0.34       0.37           0.31         0.18        0.34       0.37
+net_tx_bps                  0.27         0.22        0.31       0.31           0.27         0.22        0.31       0.31
+psi_cpu_some                0.23         0.30        0.30       0.34           0.23         0.34        0.30       0.34
+tcp_retrans_per_s           0.60         0.56        0.23       0.96           0.60         0.56        0.23       0.96
+tcp_retrans_ratio           0.68         0.60        0.23       0.96           0.68         0.60        0.23       0.96
+ss_rtt_mean_ms              0.48         0.67        0.62       0.34           0.51         0.72        0.69       0.39
+ss_rtt_max_ms               0.31         0.53        0.62       0.31           0.42         0.56        0.68       0.36
+runq_wait_per_s             0.29         0.27        0.26       0.31           0.29         0.27        0.26       0.31
+ebpf_srtt_mean_us           0.51         0.54        0.49       0.17           0.60         0.67        0.60       0.19
+ebpf_srtt_max_us            0.82         0.74        0.75       0.21           0.82         0.75        0.75       0.29
+ebpf_rtx_per_s              0.63         0.56        0.23       0.96           0.63         0.56        0.23       0.96

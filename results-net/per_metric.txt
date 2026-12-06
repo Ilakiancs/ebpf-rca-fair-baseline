@@ -1,0 +1,32 @@
+
+## single-metric AC@1 (victim ranked by this metric alone)
+scorer                 v2                             v3                       
+cond              delay 5 delay 50 loss 1 loss 5 delay 5 delay 50 loss 1 loss 5
+metric                                                                         
+cpu_usage            0.00     0.08   0.08   0.17    0.00     0.08   0.08   0.17
+net_tx_bps           0.08     0.17   0.08   0.08    0.08     0.17   0.08   0.08
+psi_cpu_some         0.17     0.25   0.00   0.08    0.17     0.25   0.00   0.08
+tcp_retrans_per_s    0.00     0.00   1.00   1.00    0.00     0.00   1.00   1.00
+tcp_retrans_ratio    0.00     0.00   1.00   1.00    0.00     0.00   1.00   1.00
+ss_rtt_mean_ms       0.67     0.67   0.00   0.00    0.67     0.67   0.00   0.08
+ss_rtt_max_ms        0.67     0.00   0.00   0.00    0.67     0.00   0.08   0.00
+runq_wait_per_s      0.00     0.08   0.00   0.00    0.00     0.08   0.00   0.00
+ebpf_srtt_mean_us    0.08     0.00   0.17   0.00    0.33     0.50   0.25   0.00
+ebpf_srtt_max_us     0.58     0.42   0.08   0.00    0.58     0.33   0.17   0.00
+ebpf_rtx_per_s       0.00     0.00   1.00   1.00    0.00     0.00   1.00   1.00
+
+## single-metric MRR (victim ranked by this metric alone)
+scorer                 v2                             v3                       
+cond              delay 5 delay 50 loss 1 loss 5 delay 5 delay 50 loss 1 loss 5
+metric                                                                         
+cpu_usage            0.23     0.29   0.22   0.32    0.23     0.29   0.22   0.32
+net_tx_bps           0.30     0.32   0.24   0.28    0.30     0.32   0.24   0.28
+psi_cpu_some         0.34     0.45   0.20   0.33    0.34     0.45   0.20   0.33
+tcp_retrans_per_s    0.25     0.25   1.00   1.00    0.25     0.25   1.00   1.00
+tcp_retrans_ratio    0.25     0.25   1.00   1.00    0.25     0.25   1.00   1.00
+ss_rtt_mean_ms       0.81     0.82   0.16   0.20    0.81     0.82   0.16   0.26
+ss_rtt_max_ms        0.77     0.34   0.16   0.18    0.79     0.35   0.23   0.24
+runq_wait_per_s      0.23     0.31   0.24   0.21    0.24     0.31   0.26   0.21
+ebpf_srtt_mean_us    0.50     0.50   0.34   0.28    0.62     0.75   0.39   0.30
+ebpf_srtt_max_us     0.75     0.67   0.31   0.20    0.78     0.61   0.39   0.28
+ebpf_rtx_per_s       0.25     0.25   1.00   1.00    0.25     0.25   1.00   1.00

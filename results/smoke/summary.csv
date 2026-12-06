@@ -1,0 +1,21 @@
+fault,level,arm,runs,AC1,AC3,MRR
+cpu,40,A0 app only,1,1.0,1.0,1.0
+cpu,40,A1 app + PSI/cpu.stat,1,1.0,1.0,1.0
+cpu,40,A1+A2 all,1,1.0,1.0,1.0
+cpu,40,A2 app + eBPF,1,1.0,1.0,1.0
+cpu,40,A3 eBPF only,1,1.0,1.0,1.0
+cpu,100,A0 app only,1,0.0,1.0,0.5
+cpu,100,A1 app + PSI/cpu.stat,1,1.0,1.0,1.0
+cpu,100,A1+A2 all,1,1.0,1.0,1.0
+cpu,100,A2 app + eBPF,1,1.0,1.0,1.0
+cpu,100,A3 eBPF only,1,1.0,1.0,1.0
+neighbor,1,A0 app only,1,0.0,0.0,0.11
+neighbor,1,A1 app + PSI/cpu.stat,1,0.0,0.0,0.25
+neighbor,1,A1+A2 all,1,0.0,0.0,0.2
+neighbor,1,A2 app + eBPF,1,0.0,1.0,0.33
+neighbor,1,A3 eBPF only,1,0.0,1.0,0.5
+neighbor,3,A0 app only,1,0.0,0.0,0.2
+neighbor,3,A1 app + PSI/cpu.stat,1,1.0,1.0,1.0
+neighbor,3,A1+A2 all,1,1.0,1.0,1.0
+neighbor,3,A2 app + eBPF,1,1.0,1.0,1.0
+neighbor,3,A3 eBPF only,1,1.0,1.0,1.0

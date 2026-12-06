@@ -1,0 +1,33 @@
+fault,level,arm,runs,AC1,AC3,MRR
+bdelay,100x0.5,A0 app,12,0.17,0.25,0.3
+bdelay,100x0.5,K kernel counters,12,0.0,0.25,0.23
+bdelay,100x0.5,S socket polling,12,0.25,0.67,0.47
+bdelay,100x0.5,E eBPF,12,0.67,0.92,0.79
+bdelay,100x0.5,A0+K,12,0.08,0.17,0.25
+bdelay,100x0.5,A0+K+S (no eBPF),12,0.17,0.58,0.39
+bdelay,100x0.5,A0+E,12,0.67,0.92,0.79
+bdelay,100x0.5,A0+K+S+E (all),12,0.67,0.92,0.79
+bdelay,100x1,A0 app,12,0.0,0.17,0.19
+bdelay,100x1,K kernel counters,12,0.08,0.42,0.3
+bdelay,100x1,S socket polling,12,0.42,0.83,0.65
+bdelay,100x1,E eBPF,12,0.5,1.0,0.75
+bdelay,100x1,A0+K,12,0.0,0.25,0.22
+bdelay,100x1,A0+K+S (no eBPF),12,0.42,0.83,0.64
+bdelay,100x1,A0+E,12,0.5,1.0,0.75
+bdelay,100x1,A0+K+S+E (all),12,0.5,1.0,0.75
+bdelay,20x1,A0 app,12,0.17,0.42,0.35
+bdelay,20x1,K kernel counters,12,0.17,0.42,0.36
+bdelay,20x1,S socket polling,12,0.5,1.0,0.75
+bdelay,20x1,E eBPF,12,0.42,1.0,0.69
+bdelay,20x1,A0+K,12,0.17,0.42,0.37
+bdelay,20x1,A0+K+S (no eBPF),12,0.42,1.0,0.71
+bdelay,20x1,A0+E,12,0.42,1.0,0.69
+bdelay,20x1,A0+K+S+E (all),12,0.42,1.0,0.69
+bloss,10x1,A0 app,12,0.17,0.42,0.34
+bloss,10x1,K kernel counters,12,0.25,0.42,0.39
+bloss,10x1,S socket polling,12,0.08,0.58,0.39
+bloss,10x1,E eBPF,12,0.0,0.17,0.21
+bloss,10x1,A0+K,12,0.08,0.42,0.32
+bloss,10x1,A0+K+S (no eBPF),12,0.17,0.5,0.39
+bloss,10x1,A0+E,12,0.0,0.08,0.19
+bloss,10x1,A0+K+S+E (all),12,0.0,0.17,0.23

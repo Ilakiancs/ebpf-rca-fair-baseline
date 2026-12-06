@@ -1,0 +1,3 @@
+{"fault": "delay", "service": "recommendationservice", "level": "50", "repeat": 3,
+ "inject_time": 1796512267.283042010, "end_time": 1796512357.372939915, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

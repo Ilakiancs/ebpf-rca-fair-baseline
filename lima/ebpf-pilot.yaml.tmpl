@@ -1,0 +1,43 @@
+# Lima VM for the eBPF RCA pilot: Ubuntu 24.04 (kernel 6.8, BTF, cgroup v2) + single-node k3s.
+# Generated into ebpf-pilot.yaml by scripts/setup-vm.sh, which fills in __PILOT_DIR__.
+vmType: vz
+arch: aarch64
+# Online Boutique publishes x86-only images; Rosetta runs them inside the arm64 VM.
+# The kernel (and so every eBPF probe) stays native arm64.
+vmOpts:
+  vz:
+    rosetta:
+      enabled: true
+      binfmt: true
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+cpus: 6
+memory: "10GiB"
+disk: "30GiB"   # sparse: the file on the Mac only grows to what is used (about 8 GB for this pilot)
+mountType: virtiofs
+mounts:
+  - location: "__PILOT_DIR__"
+    mountPoint: "/pilot"
+    writable: true
+containerd:
+  system: false
+  user: false
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends bpftrace stress-ng jq python3 python3-pandas python3-numpy util-linux
+      if ! command -v k3s >/dev/null; then
+        curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable traefik --disable metrics-server --write-kubeconfig-mode 644" sh -
+      fi
+probes:
+  - description: "k3s is ready"
+    script: |
+      #!/bin/bash
+      set -eux
+      timeout 300 bash -c 'until sudo k3s kubectl get nodes 2>/dev/null | grep -q " Ready"; do sleep 3; done'
+    hint: "k3s did not become ready; check: sudo journalctl -u k3s"

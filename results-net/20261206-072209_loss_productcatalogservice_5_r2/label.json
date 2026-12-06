@@ -1,0 +1,3 @@
+{"fault": "loss", "service": "productcatalogservice", "level": "5", "repeat": 2,
+ "inject_time": 1796522021.094223620, "end_time": 1796522111.185709879, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

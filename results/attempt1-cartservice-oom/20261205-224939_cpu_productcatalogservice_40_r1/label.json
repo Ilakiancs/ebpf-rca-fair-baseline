@@ -1,0 +1,2 @@
+{"fault": "cpu", "service": "productcatalogservice", "level": 40, "repeat": 1,
+ "inject_time": 1796491423.549647817, "end_time": 1796491543.499242951, "baseline_s": 120}

@@ -1,0 +1,3 @@
+{"fault": "loss", "service": "recommendationservice", "level": "5", "repeat": 2,
+ "inject_time": 1796518162.530498970, "end_time": 1796518252.628592877, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

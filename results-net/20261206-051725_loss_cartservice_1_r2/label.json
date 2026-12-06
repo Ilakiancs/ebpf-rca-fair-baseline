@@ -1,0 +1,3 @@
+{"fault": "loss", "service": "cartservice", "level": "1", "repeat": 2,
+ "inject_time": 1796514537.360637061, "end_time": 1796514627.453644953, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}

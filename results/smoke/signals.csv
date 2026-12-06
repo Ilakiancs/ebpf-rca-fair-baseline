@@ -1,0 +1,5 @@
+fault,level,cpu_usage,mem_bytes,net_rx_bps,net_tx_bps,psi_cpu_some,psi_cpu_full,psi_mem_some,psi_io_some,throttled_frac,runq_mean_us,runq_max_us,runq_slow_per_s,runq_wait_per_s
+cpu,40,20.5,1.4,0.7,0.7,13471.9,20372.8,0.0,0.0,1.0,20481.6,577.8,45.6,11767.3
+cpu,100,15.1,18.8,0.9,0.8,9165.0,10117.0,0.0,0.0,1.0,7197.5,703.8,68.0,16978.2
+neighbor,1,2.4,2.9,2.4,2.3,29.8,22.8,0.0,0.0,1.1,22.8,13.3,35.0,24.3
+neighbor,3,4.7,3.4,1.1,1.1,365.4,288.3,0.0,0.0,0.0,221.8,1432.7,3.7,265.7

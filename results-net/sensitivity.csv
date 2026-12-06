@@ -1,0 +1,33 @@
+fault,level,arm,v0,v1,v2,v3
+delay,5,A0 app,0.08,0.08,0.0,0.0
+delay,5,K kernel counters,0.25,0.25,0.17,0.17
+delay,5,S socket polling,0.42,0.58,0.75,0.75
+delay,5,E eBPF,0.25,0.25,0.17,0.33
+delay,5,A0+K,0.08,0.25,0.0,0.08
+delay,5,A0+K+S (no eBPF),0.08,0.25,0.17,0.75
+delay,5,A0+E,0.08,0.25,0.08,0.33
+delay,5,A0+K+S+E (all),0.08,0.25,0.08,0.33
+delay,50,A0 app,0.08,0.0,0.17,0.08
+delay,50,K kernel counters,0.25,0.25,0.25,0.25
+delay,50,S socket polling,0.17,0.33,0.17,0.33
+delay,50,E eBPF,0.25,0.25,0.08,0.5
+delay,50,A0+K,0.08,0.25,0.17,0.08
+delay,50,A0+K+S (no eBPF),0.08,0.25,0.25,0.33
+delay,50,A0+E,0.08,0.25,0.25,0.5
+delay,50,A0+K+S+E (all),0.08,0.25,0.25,0.5
+loss,1,A0 app,0.0,0.17,0.0,0.08
+loss,1,K kernel counters,0.25,0.25,0.08,0.08
+loss,1,S socket polling,0.0,0.0,0.0,0.08
+loss,1,E eBPF,0.25,0.17,0.0,0.0
+loss,1,A0+K,0.08,0.25,0.0,0.08
+loss,1,A0+K+S (no eBPF),0.08,0.25,0.0,0.08
+loss,1,A0+E,0.08,0.17,0.0,0.0
+loss,1,A0+K+S+E (all),0.08,0.17,0.0,0.08
+loss,5,A0 app,0.08,0.0,0.17,0.17
+loss,5,K kernel counters,0.25,0.25,0.58,0.58
+loss,5,S socket polling,0.0,0.0,0.0,0.0
+loss,5,E eBPF,0.17,0.25,0.08,0.08
+loss,5,A0+K,0.08,0.25,0.17,0.67
+loss,5,A0+K+S (no eBPF),0.08,0.25,0.08,0.58
+loss,5,A0+E,0.08,0.25,0.08,0.08
+loss,5,A0+K+S+E (all),0.08,0.25,0.08,0.08

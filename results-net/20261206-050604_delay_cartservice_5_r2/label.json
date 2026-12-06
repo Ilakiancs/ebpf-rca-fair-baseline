@@ -1,0 +1,3 @@
+{"fault": "delay", "service": "cartservice", "level": "5", "repeat": 2,
+ "inject_time": 1796513856.282011697, "end_time": 1796513946.361449769, "baseline_s": 90,
+ "valid": true, "invalid_reason": ""}
