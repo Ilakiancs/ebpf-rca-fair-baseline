@@ -4,7 +4,7 @@ Written 2026-12-07, before the test node was launched and before any run. The an
 (`analysis/scaling.py`) is committed with this file.
 
 Registered on OSF at 2026-12-07 07:24:04 UTC, before the test node was launched:
-<https://osf.io/krxqt>.
+<https://osf.io/krxqt> (DOI [10.17605/OSF.IO/KRXQT](https://doi.org/10.17605/OSF.IO/KRXQT)).
 
 ## Question
 

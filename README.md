@@ -53,7 +53,7 @@ and all arms are ranked by the same method.
 | Same, under changing load (RQ6) | `results-aws-ns/` | 48 |
 | Memory, I/O and culprit faults (RQ6) | `results-aws-new/` | 48 |
 | Second application, Sock Shop (RQ6) | `results-aws-x/` | 48 |
-| Cost scaling with pod count, registered on [OSF](https://osf.io/krxqt) (RQ5) | `results-aws-scale/` | 96 |
+| Cost scaling with pod count, registered on [OSF](https://doi.org/10.17605/OSF.IO/KRXQT) (RQ5) | `results-aws-scale/` | 96 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.

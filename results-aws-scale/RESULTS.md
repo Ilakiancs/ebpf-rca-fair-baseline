@@ -1,7 +1,7 @@
 # Cost-scaling test: results
 
 Plan: `PREREG.md` in this folder (commit 00bac48; registered on OSF at 2026-12-07 07:24:04 UTC,
-<https://osf.io/krxqt>, before the node was launched). Analysis: `analysis/scaling.py`, unchanged since
+<https://osf.io/krxqt> (DOI [10.17605/OSF.IO/KRXQT](https://doi.org/10.17605/OSF.IO/KRXQT)), before the node was launched). Analysis: `analysis/scaling.py`, unchanged since
 that commit. Outputs: `slopes.csv` (Q1), `tests.csv` (H1, H2), `crossover.csv` (Q2) and
 `paper/tables/scaling.tex`. The exploratory checks below come from `analysis/scaling_explore.py`
 (`explore.csv`, `sockdiag_polls.csv`), which was written after the data were in.
