@@ -28,6 +28,10 @@ RCD needs causal-learn 0.1.2.3 with the patched files RCAEval ships in lib/causa
 
 Usage: python3 baselines.py <results dir> [--methods baro,nsigma,...] [--jobs N] [--timeout S]
 Writes <results dir>/baselines.csv (one row per run, arm and method).
+
+--aws reads a multi-node AWS block (results-aws*; plan in results-aws/PREREG.md) through aws.py's
+loader at --window seconds (default 1, the raw rows, as that plan fixes), with its extended arms K+ and
+E+ available.
 """
 import argparse
 import contextlib
@@ -114,11 +118,10 @@ def service_rank(ranks, truth, services):
 
 
 def run_one(task):
-    method, name, label, wide, arm, timeout = task
+    method, name, label, wide, arm, metrics, timeout = task
     import RCAEval.e2e as e2e  # imported in the worker; slow and not needed by the parent
 
     seed = zlib.crc32(name.encode())
-    metrics = ARMS[arm]
     df = to_rcaeval(wide, metrics, label["end_time"], seed)
     row = {"run": name, "fault": label["fault"], "level": str(label["level"]), "arm": arm,
            "method": method, "rank": None, "status": "ok", "seconds": 0.0}
@@ -161,13 +164,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--methods", default=",".join(METHODS))
-    ap.add_argument("--arms", default="", help="comma-separated arm names; default all")
+    ap.add_argument("--arms", default="", help="comma-separated arm names or short names (K, A0+K+S+S1); default all")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--timeout", type=int, default=300, help="seconds per method call")
+    ap.add_argument("--aws", action="store_true", help="multi-node AWS block layout (see above)")
+    ap.add_argument("--window", type=float, default=1.0, help="with --aws: window in seconds")
     args = ap.parse_args()
 
-    runs = load_runs(args.root)
-    arms = [a for a in ARMS if not args.arms or a in args.arms.split(",")]
+    if args.aws:
+        import aws  # noqa: E402  (also extends the arm table with K+ and E+)
+        ARMS.update(aws.ARMS)
+        runs = []
+        for name in sorted(os.listdir(args.root)):
+            d = os.path.join(args.root, name)
+            if not os.path.exists(os.path.join(d, "label.json")) or not os.path.exists(aws.metrics_path(d)):
+                continue
+            label, wide, _ = aws.windowed(d, args.window)
+            if label.get("valid", True):
+                runs.append((name, label, wide))
+    else:
+        runs = load_runs(args.root)
+    sel = args.arms.split(",") if args.arms else []
+    arms = [a for a in ARMS if not sel or a in sel or a.split(" ")[0] in sel]  # full or short name
     methods = args.methods.split(",")
     out_path = os.path.join(args.root, "baselines.csv")
     done = set()
@@ -176,7 +194,8 @@ def main():
         old = pd.read_csv(out_path, dtype={"level": str})
         old = old[(old["status"] == "ok") | ~old["method"].isin(methods)]
         done = set(zip(old["run"], old["arm"], old["method"]))
-    tasks = [(m, n, l, w, a, args.timeout) for m in methods for n, l, w in runs for a in arms
+    # The metric list travels with the task: workers may be spawned, without --aws's extra arms.
+    tasks = [(m, n, l, w, a, ARMS[a], args.timeout) for m in methods for n, l, w in runs for a in arms
              if (n, a, m) not in done]
     print(f"{len(tasks)} calls ({len(done)} already done), {args.jobs} workers", flush=True)
     rows = []

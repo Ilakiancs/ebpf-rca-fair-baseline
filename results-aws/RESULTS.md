@@ -119,6 +119,27 @@ Per-arm RR at 5 s windows (`aws_arms.csv`):
   steady-delay signal. R3's shortfall comes from the S arm as a whole, where the other socket metrics
   dilute it. This is exploratory and was not tested.
 
+### RCAEval rankers (1 s rows)
+
+Produced by `analysis/baselines.py <block> --aws` (BARO, N-Sigma, ε-Diagnosis, CIRCA, PC-PageRank;
+RCAEval 1.12.3), then `analysis/aws_generality.py`, which writes `aws_generality.csv`. RCD needs a
+separately patched causal-learn and was not run. All p-values are two-sided Wilcoxon, uncorrected.
+
+- **Overall accuracy.** Most methods are weak at 1 s. BARO's AC@1 is 0.12–0.38 in every condition of
+  Blocks R and N, whatever the arm.
+- **Steady CPU, loss and culprit (R1, R2, N1, N2, F3).** No method found eBPF significantly better.
+- **Delay (R3).** Mixed. BARO favoured S (p = 0.035) and ε-Diagnosis favoured E (p = 0.018).
+- **Bursts (R4, N4).** N-Sigma and ε-Diagnosis favoured E over A0+K+S+S1 in both blocks (p ≤ 0.008).
+  BARO favoured the arm without eBPF in R (p = 0.0004).
+- **Memory and I/O (F1, F2).** E+ was clearly better than K+ under BARO, N-Sigma and, for I/O, CIRCA:
+  AC@1 0.88–1.00 against 0.19–0.44, p ≤ 0.005.
+  - In the K+ arm these methods rank near-constant PSI `cpu.full` columns of other services first. For
+    example, N-Sigma's top column was `cpu.full` in all 32 memory and I/O runs, and on another service in
+    22 of them.
+  - Without a noise floor, small deviations of such columns get large scores. This is the dilution
+    effect of the main study.
+  - The F1/F2 equivalence therefore holds under our ranker (scorer v3) but is not robust to the ranker.
+
 ## Deviations from the plan
 
 1. **Block N validity check (35 runs falsely flagged).**

@@ -606,11 +606,33 @@ otherwise. The mixed model has a random intercept per victim.}
   eBPF arm reached only 0.66 MRR on I/O. It needed the added off-CPU metrics to match counters that
   PSI already provides. The culprit's own CPU use was visible in its cgroup statistics in 16 of 16 runs.
 \end{itemize}
+
+\paragraph{Other rankers.} As planned, we also ran five RCAEval methods (BARO, N-Sigma,
+$\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of Blocks R, N and F. RCD, which needs a
+separately patched library, was not run. Most methods performed poorly at 1\,s. BARO, for example,
+placed the victim first in 0.12--0.38 of runs in every condition of Blocks R and N, whatever the arm. The
+contrasts came out as follows:
+\begin{itemize}
+\item \emph{Steady CPU and loss faults.} No method found eBPF significantly better.
+\item \emph{Delay.} Mixed: BARO favoured 5\,s polling and $\epsilon$-Diagnosis favoured eBPF in Block R
+  ($p\leq0.035$); the other methods showed no difference.
+\item \emph{Bursts.} N-Sigma and $\epsilon$-Diagnosis favoured the eBPF arm over the best arm without it
+  in both blocks ($p\leq0.008$). BARO favoured the arm without eBPF in Block R.
+\item \emph{Memory and I/O.} Here the methods disagreed with our ranker. Under BARO and N-Sigma, and
+  under CIRCA for I/O, the extended eBPF arm was clearly better than the extended counter arm (\ACone
+  0.88--1.00 versus 0.19--0.44; $p\leq0.005$). In the counter arm, these methods were drawn to
+  near-constant PSI \texttt{cpu.full} columns of other services, whose small deviations get large scores
+  without a noise floor. This is the dilution of \S\ref{sec:rq3} in another form.
+\end{itemize}
+The memory and I/O equivalence of Block F therefore depends on a ranker that handles near-constant
+baselines.
+
 % BLOCKX: one paragraph on Sock Shop, filled from aws_tests.csv once Block X has finished.
 
 \finding{6}{On a two-node x86 cluster, under changing load, and for memory, I/O and culprit faults,
-counters matched eBPF for every steady fault except delay, where 5\,s socket polling fell behind eBPF.
-eBPF's advantage on sub-second bursts replicated.}
+counters matched eBPF under our ranker for every steady fault except delay, where 5\,s socket polling fell
+behind eBPF. eBPF's advantage on sub-second bursts replicated. For memory and I/O, rankers without a noise
+floor favoured eBPF's off-CPU metrics.}
 
 % ======================================================================
 \section{Discussion}
