@@ -1,0 +1,961 @@
+run,fault,level,arm,method,rank,status,seconds,ranked_services,n_services
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,S socket polling,baro,12.0,ok,0.01,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,K kernel counters,baro,13.0,ok,0.02,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,K kernel counters,baro,2.0,ok,0.02,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,S socket polling,baro,8.0,ok,0.02,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,K kernel counters,baro,2.0,ok,0.01,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,K kernel counters,baro,10.0,ok,0.02,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,E eBPF,baro,7.0,ok,0.04,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,S socket polling,baro,1.0,ok,0.01,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-073545_loss_carts_5_r3,loss,5,K kernel counters,baro,2.0,ok,0.01,14,14
+20261207-073545_loss_carts_5_r3,loss,5,S socket polling,baro,14.0,ok,0.01,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,E eBPF,baro,13.0,ok,0.04,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,13.0,ok,0.05,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,6.0,ok,0.06,14,14
+20261207-073946_loss_payment_5_r1,loss,5,S socket polling,baro,10.0,ok,0.01,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.05,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,E eBPF,baro,1.0,ok,0.04,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-073946_loss_payment_5_r1,loss,5,K kernel counters,baro,6.0,ok,0.02,14,14
+20261207-073545_loss_carts_5_r3,loss,5,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,S socket polling,baro,8.0,ok,0.01,14,14
+20261207-073946_loss_payment_5_r1,loss,5,E eBPF,baro,10.0,ok,0.04,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.06,14,14
+20261207-074748_delay_payment_50_r3,delay,50,S socket polling,baro,2.0,ok,0.02,14,14
+20261207-074748_delay_payment_50_r3,delay,50,K kernel counters,baro,12.0,ok,0.02,14,14
+20261207-073545_loss_carts_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,5.0,ok,0.05,14,14
+20261207-074748_delay_payment_50_r3,delay,50,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,S socket polling,baro,11.0,ok,0.01,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,E eBPF,baro,2.0,ok,0.04,14,14
+20261207-073946_loss_payment_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,7.0,ok,0.05,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,K kernel counters,baro,2.0,ok,0.01,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,S socket polling,baro,6.0,ok,0.01,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.04,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,K kernel counters,baro,14.0,ok,0.01,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,K kernel counters,baro,11.0,ok,0.01,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,E eBPF,baro,4.0,ok,0.04,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,E eBPF,baro,4.0,ok,0.03,14,14
+20261207-074748_delay_payment_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.06,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,E eBPF,baro,4.0,ok,0.03,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,S socket polling,baro,10.0,ok,0.02,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,S socket polling,baro,1.0,ok,0.01,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,E eBPF,baro,2.0,ok,0.09,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.1,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,E eBPF,baro,1.0,ok,0.04,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,K kernel counters,baro,2.0,ok,0.08,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.12,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,S socket polling,baro,14.0,ok,0.01,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,K kernel counters,baro,1.0,ok,0.07,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.11,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,E eBPF,baro,3.0,ok,0.09,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.1,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-082358_loss_carts_5_r1,loss,5,S socket polling,baro,4.0,ok,0.01,14,14
+20261207-082358_loss_carts_5_r1,loss,5,K kernel counters,baro,8.0,ok,0.02,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,4.0,ok,0.11,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.05,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,S socket polling,baro,10.0,ok,0.01,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.05,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,E eBPF,baro,3.0,ok,0.04,14,14
+20261207-082358_loss_carts_5_r1,loss,5,E eBPF,baro,4.0,ok,0.03,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,5.0,ok,0.05,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,K kernel counters,baro,8.0,ok,0.02,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,K kernel counters,baro,9.0,ok,0.06,14,14
+20261207-083602_delay_user_50_r2,delay,50,K kernel counters,baro,5.0,ok,0.01,14,14
+20261207-083602_delay_user_50_r2,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-082358_loss_carts_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,5.0,ok,0.05,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-084003_loss_payment_5_r3,loss,5,K kernel counters,baro,5.0,ok,0.01,14,14
+20261207-084003_loss_payment_5_r3,loss,5,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-084404_delay_carts_50_r3,delay,50,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-084404_delay_carts_50_r3,delay,50,S socket polling,baro,1.0,ok,0.01,14,14
+20261207-083602_delay_user_50_r2,delay,50,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.05,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,K kernel counters,baro,14.0,ok,0.02,14,14
+20261207-085207_loss_user_5_r2,loss,5,K kernel counters,baro,10.0,ok,0.02,14,14
+20261207-085207_loss_user_5_r2,loss,5,S socket polling,baro,14.0,ok,0.01,14,14
+20261207-084404_delay_carts_50_r3,delay,50,E eBPF,baro,1.0,ok,0.03,14,14
+20261207-084003_loss_payment_5_r3,loss,5,E eBPF,baro,4.0,ok,0.04,14,14
+20261207-083602_delay_user_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.05,14,14
+20261207-084003_loss_payment_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,7.0,ok,0.04,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,E eBPF,baro,5.0,ok,0.03,14,14
+20261207-085608_delay_user_50_r3,delay,50,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-085608_delay_user_50_r3,delay,50,K kernel counters,baro,7.0,ok,0.01,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,S socket polling,baro,11.0,ok,0.01,14,14
+20261207-085207_loss_user_5_r2,loss,5,E eBPF,baro,10.0,ok,0.02,14,14
+20261207-084404_delay_carts_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.05,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,K kernel counters,baro,1.0,ok,0.02,14,14
+20261207-085608_delay_user_50_r3,delay,50,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,4.0,ok,0.05,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,S socket polling,baro,8.0,ok,0.01,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,K kernel counters,baro,12.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,S socket polling,baro,11.0,ok,0.01,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,E eBPF,baro,4.0,ok,0.03,14,14
+20261207-085207_loss_user_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,12.0,ok,0.05,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,E eBPF,baro,13.0,ok,0.03,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-091212_loss_payment_5_r2,loss,5,K kernel counters,baro,4.0,ok,0.01,14,14
+20261207-085608_delay_user_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.06,14,14
+20261207-091212_loss_payment_5_r2,loss,5,S socket polling,baro,5.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,E eBPF,baro,1.0,ok,0.03,14,14
+20261207-091614_delay_carts_50_r2,delay,50,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-091614_delay_carts_50_r2,delay,50,K kernel counters,baro,1.0,ok,0.02,14,14
+20261207-091212_loss_payment_5_r2,loss,5,E eBPF,baro,10.0,ok,0.03,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,14.0,ok,0.05,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.04,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,K kernel counters,baro,8.0,ok,0.01,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,K kernel counters,baro,7.0,ok,0.01,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,K kernel counters,baro,11.0,ok,0.01,14,14
+20261207-091212_loss_payment_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,8.0,ok,0.04,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,S socket polling,baro,4.0,ok,0.01,14,14
+20261207-091614_delay_carts_50_r2,delay,50,E eBPF,baro,1.0,ok,0.04,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-091614_delay_carts_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-093218_loss_carts_5_r2,loss,5,S socket polling,baro,12.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,K kernel counters,baro,9.0,ok,0.01,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,E eBPF,baro,3.0,ok,0.02,14,14
+20261207-093619_loss_user_5_r3,loss,5,K kernel counters,baro,14.0,ok,0.01,14,14
+20261207-093619_loss_user_5_r3,loss,5,S socket polling,baro,13.0,ok,0.01,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.04,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,S socket polling,baro,8.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,K kernel counters,baro,13.0,ok,0.02,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,6.0,ok,0.04,14,14
+20261207-093619_loss_user_5_r3,loss,5,E eBPF,baro,5.0,ok,0.03,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,S socket polling,baro,5.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,13.0,ok,0.04,14,14
+20261207-094823_delay_carts_50_r1,delay,50,K kernel counters,baro,10.0,ok,0.01,14,14
+20261207-094823_delay_carts_50_r1,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,E eBPF,baro,14.0,ok,0.03,14,14
+20261207-093619_loss_user_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,12.0,ok,0.04,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,K kernel counters,baro,14.0,ok,0.01,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,E eBPF,baro,1.0,ok,0.02,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,S socket polling,baro,4.0,ok,0.01,14,14
+20261207-094823_delay_carts_50_r1,delay,50,E eBPF,baro,2.0,ok,0.02,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,9.0,ok,0.04,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,S socket polling,baro,3.0,ok,0.01,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,K kernel counters,baro,7.0,ok,0.01,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.04,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,S socket polling,baro,14.0,ok,0.01,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,E eBPF,baro,4.0,ok,0.03,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,S socket polling,baro,1.0,ok,0.01,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-094823_delay_carts_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,K kernel counters,baro,14.0,ok,0.01,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,5.0,ok,0.04,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,E eBPF,baro,1.0,ok,0.03,14,14
+20261207-100829_delay_user_50_r1,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,4.0,ok,0.04,14,14
+20261207-100829_delay_user_50_r1,delay,50,K kernel counters,baro,11.0,ok,0.01,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,E eBPF,baro,1.0,ok,0.03,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,K kernel counters,baro,8.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,K kernel counters,baro,7.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,1.0,ok,0.04,14,14
+20261207-102032_loss_user_5_r1,loss,5,S socket polling,baro,10.0,ok,0.01,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,E eBPF,baro,3.0,ok,0.02,14,14
+20261207-100829_delay_user_50_r1,delay,50,E eBPF,baro,2.0,ok,0.03,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-102032_loss_user_5_r1,loss,5,K kernel counters,baro,9.0,ok,0.01,14,14
+20261207-100829_delay_user_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.04,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,S socket polling,baro,11.0,ok,0.01,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,K kernel counters,baro,1.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.04,14,14
+20261207-102834_delay_payment_50_r2,delay,50,S socket polling,baro,2.0,ok,0.01,14,14
+20261207-102834_delay_payment_50_r2,delay,50,K kernel counters,baro,5.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-102032_loss_user_5_r1,loss,5,E eBPF,baro,12.0,ok,0.03,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,E eBPF,baro,4.0,ok,0.02,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,K kernel counters,nsigma,10.0,ok,0.01,14,14
+20261207-102032_loss_user_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",baro,13.0,ok,0.04,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,S socket polling,nsigma,8.0,ok,0.01,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,K kernel counters,nsigma,13.0,ok,0.01,14,14
+20261207-102834_delay_payment_50_r2,delay,50,E eBPF,baro,3.0,ok,0.03,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",baro,3.0,ok,0.04,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,S socket polling,nsigma,13.0,ok,0.01,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,E eBPF,nsigma,13.0,ok,0.02,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,S socket polling,nsigma,1.0,ok,0.01,14,14
+20261207-102834_delay_payment_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",baro,2.0,ok,0.04,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,K kernel counters,nsigma,2.0,ok,0.01,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,4.0,ok,0.04,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-073545_loss_carts_5_r3,loss,5,S socket polling,nsigma,14.0,ok,0.01,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,14.0,ok,0.04,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-073946_loss_payment_5_r1,loss,5,S socket polling,nsigma,7.0,ok,0.01,14,14
+20261207-073545_loss_carts_5_r3,loss,5,K kernel counters,nsigma,1.0,ok,0.02,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-073946_loss_payment_5_r1,loss,5,K kernel counters,nsigma,9.0,ok,0.01,14,14
+20261207-073545_loss_carts_5_r3,loss,5,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,S socket polling,nsigma,4.0,ok,0.01,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.03,14,14
+20261207-073946_loss_payment_5_r1,loss,5,E eBPF,nsigma,9.0,ok,0.02,14,14
+20261207-074748_delay_payment_50_r3,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-074748_delay_payment_50_r3,delay,50,K kernel counters,nsigma,14.0,ok,0.01,14,14
+20261207-073545_loss_carts_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,S socket polling,nsigma,9.0,ok,0.01,14,14
+20261207-073946_loss_payment_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,9.0,ok,0.03,14,14
+20261207-074748_delay_payment_50_r3,delay,50,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,K kernel counters,nsigma,2.0,ok,0.01,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,S socket polling,nsigma,7.0,ok,0.01,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.03,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,K kernel counters,nsigma,11.0,ok,0.01,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-074748_delay_payment_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,K kernel counters,nsigma,13.0,ok,0.01,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,E eBPF,nsigma,2.0,ok,0.02,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,S socket polling,nsigma,9.0,ok,0.01,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,K kernel counters,nsigma,2.0,ok,0.01,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,S socket polling,nsigma,1.0,ok,0.01,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,S socket polling,nsigma,14.0,ok,0.01,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,4.0,ok,0.03,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,K kernel counters,nsigma,7.0,ok,0.01,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-082358_loss_carts_5_r1,loss,5,S socket polling,nsigma,4.0,ok,0.01,14,14
+20261207-082358_loss_carts_5_r1,loss,5,K kernel counters,nsigma,9.0,ok,0.01,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.03,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,S socket polling,nsigma,10.0,ok,0.01,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-082358_loss_carts_5_r1,loss,5,E eBPF,nsigma,4.0,ok,0.02,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,E eBPF,nsigma,4.0,ok,0.03,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,K kernel counters,nsigma,9.0,ok,0.01,14,14
+20261207-083602_delay_user_50_r2,delay,50,K kernel counters,nsigma,5.0,ok,0.01,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-083602_delay_user_50_r2,delay,50,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.04,14,14
+20261207-084003_loss_payment_5_r3,loss,5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-084003_loss_payment_5_r3,loss,5,K kernel counters,nsigma,5.0,ok,0.01,14,14
+20261207-082358_loss_carts_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,5.0,ok,0.05,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-084404_delay_carts_50_r3,delay,50,S socket polling,nsigma,1.0,ok,0.01,14,14
+20261207-084404_delay_carts_50_r3,delay,50,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-083602_delay_user_50_r2,delay,50,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,K kernel counters,nsigma,14.0,ok,0.01,14,14
+20261207-084003_loss_payment_5_r3,loss,5,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-084003_loss_payment_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,7.0,ok,0.04,14,14
+20261207-085207_loss_user_5_r2,loss,5,K kernel counters,nsigma,9.0,ok,0.01,14,14
+20261207-085207_loss_user_5_r2,loss,5,S socket polling,nsigma,14.0,ok,0.01,14,14
+20261207-083602_delay_user_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.04,14,14
+20261207-084404_delay_carts_50_r3,delay,50,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-085608_delay_user_50_r3,delay,50,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-085608_delay_user_50_r3,delay,50,K kernel counters,nsigma,8.0,ok,0.01,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,E eBPF,nsigma,4.0,ok,0.03,14,14
+20261207-084404_delay_carts_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,S socket polling,nsigma,8.0,ok,0.01,14,14
+20261207-085608_delay_user_50_r3,delay,50,E eBPF,nsigma,2.0,ok,0.02,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,4.0,ok,0.03,14,14
+20261207-085207_loss_user_5_r2,loss,5,E eBPF,nsigma,8.0,ok,0.03,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,S socket polling,nsigma,8.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,S socket polling,nsigma,14.0,ok,0.01,14,14
+20261207-085207_loss_user_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,12.0,ok,0.04,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,K kernel counters,nsigma,12.0,ok,0.02,14,14
+20261207-085608_delay_user_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.03,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.02,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,E eBPF,nsigma,13.0,ok,0.02,14,14
+20261207-091212_loss_payment_5_r2,loss,5,S socket polling,nsigma,5.0,ok,0.01,14,14
+20261207-091212_loss_payment_5_r2,loss,5,K kernel counters,nsigma,2.0,ok,0.01,14,14
+20261207-091614_delay_carts_50_r2,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-091614_delay_carts_50_r2,delay,50,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.03,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,K kernel counters,nsigma,8.0,ok,0.01,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,14.0,ok,0.04,14,14
+20261207-091212_loss_payment_5_r2,loss,5,E eBPF,nsigma,7.0,ok,0.03,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,K kernel counters,nsigma,5.0,ok,0.01,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.04,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-091614_delay_carts_50_r2,delay,50,E eBPF,nsigma,1.0,ok,0.03,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,E eBPF,nsigma,2.0,ok,0.02,14,14
+20261207-091212_loss_payment_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,4.0,ok,0.04,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,K kernel counters,nsigma,10.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,S socket polling,nsigma,13.0,ok,0.01,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-091614_delay_carts_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.05,14,14
+20261207-093218_loss_carts_5_r2,loss,5,K kernel counters,nsigma,9.0,ok,0.01,14,14
+20261207-093619_loss_user_5_r3,loss,5,S socket polling,nsigma,13.0,ok,0.01,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.05,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.03,14,14
+20261207-093619_loss_user_5_r3,loss,5,K kernel counters,nsigma,14.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,S socket polling,nsigma,11.0,ok,0.01,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.04,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,S socket polling,nsigma,4.0,ok,0.01,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,K kernel counters,nsigma,13.0,ok,0.01,14,14
+20261207-093218_loss_carts_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,11.0,ok,0.04,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.02,14,14
+20261207-094823_delay_carts_50_r1,delay,50,K kernel counters,nsigma,10.0,ok,0.01,14,14
+20261207-094823_delay_carts_50_r1,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-093619_loss_user_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,13.0,ok,0.03,14,14
+20261207-093619_loss_user_5_r3,loss,5,E eBPF,nsigma,4.0,ok,0.03,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,E eBPF,nsigma,13.0,ok,0.03,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.03,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,K kernel counters,nsigma,6.0,ok,0.01,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,K kernel counters,nsigma,12.0,ok,0.01,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.03,14,14
+20261207-094823_delay_carts_50_r1,delay,50,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,11.0,ok,0.05,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.01,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,S socket polling,nsigma,11.0,ok,0.01,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,S socket polling,nsigma,1.0,ok,0.01,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,E eBPF,nsigma,4.0,ok,0.02,14,14
+20261207-094823_delay_carts_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,K kernel counters,nsigma,14.0,ok,0.01,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-100829_delay_user_50_r1,delay,50,S socket polling,nsigma,3.0,ok,0.01,14,14
+20261207-100829_delay_user_50_r1,delay,50,K kernel counters,nsigma,11.0,ok,0.01,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,E eBPF,nsigma,1.0,ok,0.02,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.04,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,K kernel counters,nsigma,10.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-100829_delay_user_50_r1,delay,50,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-101631_delay_payment_50_r1,delay,50,K kernel counters,nsigma,8.0,ok,0.01,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,1.0,ok,0.05,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-102032_loss_user_5_r1,loss,5,S socket polling,nsigma,10.0,ok,0.01,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-102032_loss_user_5_r1,loss,5,K kernel counters,nsigma,8.0,ok,0.01,14,14
+20261207-100829_delay_user_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,3.0,ok,0.03,14,14
+20261207-101631_delay_payment_50_r1,delay,50,E eBPF,nsigma,3.0,ok,0.03,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,S socket polling,nsigma,5.0,ok,0.01,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,K kernel counters,nsigma,1.0,ok,0.02,14,14
+20261207-102834_delay_payment_50_r2,delay,50,K kernel counters,nsigma,4.0,ok,0.01,14,14
+20261207-102032_loss_user_5_r1,loss,5,E eBPF,nsigma,11.0,ok,0.02,14,14
+20261207-102834_delay_payment_50_r2,delay,50,S socket polling,nsigma,2.0,ok,0.01,14,14
+20261207-101631_delay_payment_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.05,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,E eBPF,nsigma,2.0,ok,0.03,14,14
+20261207-102834_delay_payment_50_r2,delay,50,E eBPF,nsigma,3.0,ok,0.02,14,14
+20261207-102032_loss_user_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,13.0,ok,0.04,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.04,14,14
+20261207-102834_delay_payment_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",nsigma,2.0,ok,0.05,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,S socket polling,e_diagnosis,8.5,ok,0.32,2,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.35,2,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.36,2,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.42,2,14
+20261207-072342_loss_catalogue_5_r1,loss,5,K kernel counters,e_diagnosis,7.5,ok,0.46,0,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,K kernel counters,e_diagnosis,8.0,ok,0.49,1,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,S socket polling,e_diagnosis,1.0,ok,0.32,2,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,K kernel counters,e_diagnosis,7.5,ok,0.41,0,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,E eBPF,e_diagnosis,9.0,ok,1.06,3,14
+20261207-072342_loss_catalogue_5_r1,loss,5,E eBPF,e_diagnosis,2.0,ok,1.07,3,14
+20261207-073545_loss_carts_5_r3,loss,5,S socket polling,e_diagnosis,8.5,ok,0.31,2,14
+20261207-073545_loss_carts_5_r3,loss,5,K kernel counters,e_diagnosis,2.0,ok,0.43,2,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,E eBPF,e_diagnosis,2.0,ok,1.0,2,14
+20261207-073946_loss_payment_5_r1,loss,5,S socket polling,e_diagnosis,8.5,ok,0.33,2,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,1.08,2,14
+20261207-073946_loss_payment_5_r1,loss,5,K kernel counters,e_diagnosis,8.5,ok,0.43,2,14
+20261207-072342_loss_catalogue_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.87,3,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.31,2,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.4,2,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.95,2,14
+20261207-073545_loss_carts_5_r3,loss,5,E eBPF,e_diagnosis,8.5,ok,1.05,2,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.84,3,14
+20261207-074748_delay_payment_50_r3,delay,50,S socket polling,e_diagnosis,9.0,ok,0.3,3,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.81,3,14
+20261207-074748_delay_payment_50_r3,delay,50,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-073946_loss_payment_5_r1,loss,5,E eBPF,e_diagnosis,8.5,ok,1.02,2,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,S socket polling,e_diagnosis,2.0,ok,0.29,3,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,K kernel counters,e_diagnosis,7.5,ok,0.42,0,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,0.99,2,14
+20261207-073545_loss_carts_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.83,3,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,K kernel counters,e_diagnosis,8.0,ok,0.41,1,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.34,2,14
+20261207-074748_delay_payment_50_r3,delay,50,E eBPF,e_diagnosis,8.5,ok,1.05,2,14
+20261207-073946_loss_payment_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,0.99,2,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.35,2,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.44,2,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.74,3,14
+20261207-080353_delay_catalogue_50_r1,delay,50,S socket polling,e_diagnosis,8.5,ok,0.34,2,14
+20261207-080353_delay_catalogue_50_r1,delay,50,K kernel counters,e_diagnosis,8.0,ok,0.44,1,14
+20261207-074748_delay_payment_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.74,3,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,1.07,2,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.33,2,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,1.0,2,14
+20261207-080353_delay_catalogue_50_r1,delay,50,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,S socket polling,e_diagnosis,2.0,ok,0.34,2,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.42,2,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.79,3,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,K kernel counters,e_diagnosis,8.0,ok,0.37,1,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,0.9,2,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.31,2,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,K kernel counters,e_diagnosis,8.0,ok,0.37,1,14
+20261207-080353_delay_catalogue_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.63,3,14
+20261207-082358_loss_carts_5_r1,loss,5,S socket polling,e_diagnosis,8.5,ok,0.27,2,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,0.97,2,14
+20261207-082358_loss_carts_5_r1,loss,5,K kernel counters,e_diagnosis,8.0,ok,0.37,1,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.63,3,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.36,2,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,E eBPF,e_diagnosis,7.5,ok,0.93,0,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.34,2,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.66,3,14
+20261207-082358_loss_carts_5_r1,loss,5,E eBPF,e_diagnosis,8.0,ok,0.95,1,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.35,2,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.41,2,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.67,2,14
+20261207-083602_delay_user_50_r2,delay,50,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,0.96,2,14
+20261207-083602_delay_user_50_r2,delay,50,K kernel counters,e_diagnosis,8.0,ok,0.36,1,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.64,3,14
+20261207-084003_loss_payment_5_r3,loss,5,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-084003_loss_payment_5_r3,loss,5,K kernel counters,e_diagnosis,8.5,ok,0.4,2,14
+20261207-082358_loss_carts_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.64,3,14
+20261207-084404_delay_carts_50_r3,delay,50,S socket polling,e_diagnosis,9.0,ok,0.29,3,14
+20261207-083602_delay_user_50_r2,delay,50,E eBPF,e_diagnosis,8.5,ok,0.95,2,14
+20261207-084404_delay_carts_50_r3,delay,50,K kernel counters,e_diagnosis,8.0,ok,0.43,1,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.62,3,14
+20261207-084003_loss_payment_5_r3,loss,5,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.32,2,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,K kernel counters,e_diagnosis,8.0,ok,0.45,1,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.73,3,14
+20261207-085207_loss_user_5_r2,loss,5,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-084404_delay_carts_50_r3,delay,50,E eBPF,e_diagnosis,8.5,ok,0.96,2,14
+20261207-085207_loss_user_5_r2,loss,5,K kernel counters,e_diagnosis,8.0,ok,0.41,1,14
+20261207-085608_delay_user_50_r3,delay,50,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-083602_delay_user_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-085608_delay_user_50_r3,delay,50,K kernel counters,e_diagnosis,7.5,ok,0.39,0,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-084003_loss_payment_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-085207_loss_user_5_r2,loss,5,E eBPF,e_diagnosis,8.0,ok,0.96,1,14
+20261207-084404_delay_carts_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.75,3,14
+20261207-090410_loss_catalogue_5_r2,loss,5,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-085608_delay_user_50_r3,delay,50,E eBPF,e_diagnosis,8.0,ok,0.97,1,14
+20261207-090410_loss_catalogue_5_r2,loss,5,K kernel counters,e_diagnosis,7.5,ok,0.41,0,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.61,3,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,E eBPF,e_diagnosis,7.5,ok,1.01,0,14
+20261207-085207_loss_user_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.6,3,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.44,2,14
+20261207-091212_loss_payment_5_r2,loss,5,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-090410_loss_catalogue_5_r2,loss,5,E eBPF,e_diagnosis,7.5,ok,0.97,0,14
+20261207-091212_loss_payment_5_r2,loss,5,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-085608_delay_user_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.59,3,14
+20261207-091614_delay_carts_50_r2,delay,50,S socket polling,e_diagnosis,9.0,ok,0.31,3,14
+20261207-091614_delay_carts_50_r2,delay,50,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,1.0,2,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.58,3,14
+20261207-092015_delay_catalogue_50_r2,delay,50,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-092015_delay_catalogue_50_r2,delay,50,K kernel counters,e_diagnosis,8.5,ok,0.41,2,14
+20261207-091212_loss_payment_5_r2,loss,5,E eBPF,e_diagnosis,8.5,ok,1.02,2,14
+20261207-090410_loss_catalogue_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.61,3,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.61,3,14
+20261207-091614_delay_carts_50_r2,delay,50,E eBPF,e_diagnosis,8.5,ok,0.97,2,14
+20261207-092416_delay_catalogue_50_r3,delay,50,K kernel counters,e_diagnosis,8.0,ok,0.39,1,14
+20261207-092416_delay_catalogue_50_r3,delay,50,S socket polling,e_diagnosis,8.5,ok,0.3,2,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,S socket polling,e_diagnosis,8.0,ok,0.28,1,14
+20261207-092015_delay_catalogue_50_r2,delay,50,E eBPF,e_diagnosis,8.5,ok,1.0,2,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.42,2,14
+20261207-091212_loss_payment_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.69,3,14
+20261207-093218_loss_carts_5_r2,loss,5,S socket polling,e_diagnosis,8.5,ok,0.27,2,14
+20261207-093218_loss_carts_5_r2,loss,5,K kernel counters,e_diagnosis,7.5,ok,0.43,0,14
+20261207-091614_delay_carts_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.6,2,14
+20261207-092416_delay_catalogue_50_r3,delay,50,E eBPF,e_diagnosis,8.0,ok,1.06,1,14
+20261207-093619_loss_user_5_r3,loss,5,S socket polling,e_diagnosis,8.5,ok,0.3,2,14
+20261207-093619_loss_user_5_r3,loss,5,K kernel counters,e_diagnosis,8.5,ok,0.42,2,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,E eBPF,e_diagnosis,8.0,ok,1.07,1,14
+20261207-092015_delay_catalogue_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.66,3,14
+20261207-094021_loss_catalogue_5_r3,loss,5,S socket polling,e_diagnosis,8.5,ok,0.32,2,14
+20261207-093218_loss_carts_5_r2,loss,5,E eBPF,e_diagnosis,7.5,ok,1.05,0,14
+20261207-092416_delay_catalogue_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.65,3,14
+20261207-094021_loss_catalogue_5_r3,loss,5,K kernel counters,e_diagnosis,7.5,ok,0.46,0,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,S socket polling,e_diagnosis,2.0,ok,0.3,2,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.73,3,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,K kernel counters,e_diagnosis,7.5,ok,0.44,0,14
+20261207-093619_loss_user_5_r3,loss,5,E eBPF,e_diagnosis,8.5,ok,1.09,2,14
+20261207-094823_delay_carts_50_r1,delay,50,S socket polling,e_diagnosis,8.5,ok,0.34,2,14
+20261207-094021_loss_catalogue_5_r3,loss,5,E eBPF,e_diagnosis,8.0,ok,1.05,1,14
+20261207-094823_delay_carts_50_r1,delay,50,K kernel counters,e_diagnosis,8.0,ok,0.41,1,14
+20261207-093218_loss_carts_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.79,3,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.27,2,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,1.04,2,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,K kernel counters,e_diagnosis,1.0,ok,0.4,2,14
+20261207-093619_loss_user_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.74,3,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.31,2,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.42,2,14
+20261207-094823_delay_carts_50_r1,delay,50,E eBPF,e_diagnosis,8.5,ok,1.01,2,14
+20261207-094021_loss_catalogue_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.8,3,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,S socket polling,e_diagnosis,9.0,ok,0.28,3,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.69,3,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,K kernel counters,e_diagnosis,8.5,ok,0.4,2,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,E eBPF,e_diagnosis,2.0,ok,1.06,2,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,0.98,2,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,K kernel counters,e_diagnosis,8.5,ok,0.39,2,14
+20261207-094823_delay_carts_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.64,3,14
+20261207-100829_delay_user_50_r1,delay,50,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-100829_delay_user_50_r1,delay,50,K kernel counters,e_diagnosis,7.5,ok,0.4,0,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,1.07,2,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.73,3,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,S socket polling,e_diagnosis,9.0,ok,0.27,3,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,K kernel counters,e_diagnosis,8.0,ok,0.42,1,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.66,3,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,E eBPF,e_diagnosis,8.5,ok,0.99,2,14
+20261207-101631_delay_payment_50_r1,delay,50,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-100829_delay_user_50_r1,delay,50,E eBPF,e_diagnosis,3.0,ok,0.98,3,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.6,2,14
+20261207-101631_delay_payment_50_r1,delay,50,K kernel counters,e_diagnosis,8.5,ok,0.4,2,14
+20261207-102032_loss_user_5_r1,loss,5,S socket polling,e_diagnosis,8.5,ok,0.29,2,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.65,3,14
+20261207-102032_loss_user_5_r1,loss,5,K kernel counters,e_diagnosis,8.0,ok,0.4,1,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,E eBPF,e_diagnosis,9.0,ok,1.01,3,14
+20261207-100829_delay_user_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.61,3,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,S socket polling,e_diagnosis,8.5,ok,0.28,2,14
+20261207-101631_delay_payment_50_r1,delay,50,E eBPF,e_diagnosis,8.5,ok,0.96,2,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,K kernel counters,e_diagnosis,3.0,ok,0.4,3,14
+20261207-102834_delay_payment_50_r2,delay,50,S socket polling,e_diagnosis,8.5,ok,0.36,2,14
+20261207-102834_delay_payment_50_r2,delay,50,K kernel counters,e_diagnosis,7.5,ok,0.44,0,14
+20261207-102032_loss_user_5_r1,loss,5,E eBPF,e_diagnosis,8.5,ok,1.09,2,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.77,2,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,S socket polling,circa,2.0,ok,0.22,14,14
+20261207-101631_delay_payment_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.71,3,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,E eBPF,e_diagnosis,8.5,ok,1.06,2,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,K kernel counters,circa,6.0,ok,0.48,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,S socket polling,circa,4.0,ok,0.26,14,14
+20261207-102834_delay_payment_50_r2,delay,50,E eBPF,e_diagnosis,8.5,ok,1.06,2,14
+20261207-102032_loss_user_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.75,3,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,S socket polling,circa,9.0,ok,0.21,13,14
+20261207-072342_loss_catalogue_5_r1,loss,5,K kernel counters,circa,1.0,ok,0.73,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,K kernel counters,circa,1.0,ok,0.37,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,8.5,ok,1.75,2,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,S socket polling,circa,1.0,ok,0.19,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,K kernel counters,circa,11.0,ok,0.41,14,14
+20261207-102834_delay_payment_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",e_diagnosis,9.0,ok,1.76,3,14
+20261207-073545_loss_carts_5_r3,loss,5,S socket polling,circa,2.0,ok,0.19,14,14
+20261207-073545_loss_carts_5_r3,loss,5,K kernel counters,circa,1.0,ok,1.22,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,E eBPF,circa,13.0,ok,4.59,14,14
+20261207-073946_loss_payment_5_r1,loss,5,K kernel counters,circa,6.0,ok,0.53,14,14
+20261207-073946_loss_payment_5_r1,loss,5,S socket polling,circa,7.0,ok,0.16,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,E eBPF,circa,14.0,ok,4.54,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,E eBPF,circa,1.0,ok,5.28,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,K kernel counters,circa,2.0,ok,0.52,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,S socket polling,circa,11.0,ok,0.16,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,E eBPF,circa,7.0,ok,7.43,14,14
+20261207-073946_loss_payment_5_r1,loss,5,E eBPF,circa,13.0,ok,6.58,14,14
+20261207-074748_delay_payment_50_r3,delay,50,K kernel counters,circa,5.0,ok,0.56,14,14
+20261207-074748_delay_payment_50_r3,delay,50,S socket polling,circa,2.0,ok,0.17,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,E eBPF,circa,1.0,ok,6.68,14,14
+20261207-073545_loss_carts_5_r3,loss,5,E eBPF,circa,3.0,ok,12.24,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,K kernel counters,circa,1.0,ok,0.31,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,S socket polling,circa,9.0,ok,0.16,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,E eBPF,circa,1.0,ok,6.01,14,14
+20261207-074748_delay_payment_50_r3,delay,50,E eBPF,circa,2.0,ok,8.29,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,K kernel counters,circa,1.0,ok,0.48,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,S socket polling,circa,10.0,ok,0.24,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,E eBPF,circa,1.0,ok,6.68,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,31.96,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,K kernel counters,circa,10.0,ok,0.68,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,S socket polling,circa,5.0,ok,0.15,14,14
+20261207-073946_loss_payment_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,29.25,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,35.77,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,K kernel counters,circa,10.0,ok,0.64,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,S socket polling,circa,2.0,ok,0.24,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,7.0,ok,34.31,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,E eBPF,circa,10.0,ok,8.59,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,K kernel counters,circa,1.0,ok,0.34,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,S socket polling,circa,2.0,ok,0.23,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,E eBPF,circa,1.0,ok,5.75,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,E eBPF,circa,3.0,ok,13.57,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,K kernel counters,circa,12.0,ok,0.65,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,S socket polling,circa,1.0,ok,0.18,14,14
+20261207-074748_delay_payment_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,44.8,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,38.37,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,K kernel counters,circa,1.0,ok,0.66,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,S socket polling,circa,11.0,ok,0.22,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,E eBPF,circa,1.0,ok,8.38,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,34.87,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,K kernel counters,circa,3.0,ok,0.57,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,S socket polling,circa,3.0,ok,0.2,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,E eBPF,circa,1.0,ok,7.01,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,67.11,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,12.0,ok,33.29,14,14
+20261207-082358_loss_carts_5_r1,loss,5,S socket polling,circa,2.0,ok,0.14,14,14
+20261207-082358_loss_carts_5_r1,loss,5,K kernel counters,circa,1.0,ok,1.69,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,E eBPF,circa,7.0,ok,6.96,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,K kernel counters,circa,1.0,ok,0.53,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,S socket polling,circa,11.0,ok,0.17,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,E eBPF,circa,1.0,ok,6.9,14,14
+20261207-082358_loss_carts_5_r1,loss,5,E eBPF,circa,3.0,ok,17.89,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,K kernel counters,circa,12.0,ok,0.61,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,S socket polling,circa,2.0,ok,0.19,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,39.02,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,E eBPF,circa,2.0,ok,8.01,14,14
+20261207-083602_delay_user_50_r2,delay,50,K kernel counters,circa,10.0,ok,0.86,14,14
+20261207-083602_delay_user_50_r2,delay,50,S socket polling,circa,2.0,ok,0.43,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,44.1,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,42.37,14,14
+20261207-084003_loss_payment_5_r3,loss,5,K kernel counters,circa,3.0,ok,0.53,14,14
+20261207-084003_loss_payment_5_r3,loss,5,S socket polling,circa,9.0,ok,0.14,14,14
+20261207-084003_loss_payment_5_r3,loss,5,E eBPF,circa,10.0,ok,7.46,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,53.32,14,14
+20261207-084404_delay_carts_50_r3,delay,50,K kernel counters,circa,7.0,ok,0.76,14,14
+20261207-084404_delay_carts_50_r3,delay,50,S socket polling,circa,1.0,ok,0.22,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,44.43,14,14
+20261207-083602_delay_user_50_r2,delay,50,E eBPF,circa,3.0,ok,27.23,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,K kernel counters,circa,6.0,ok,0.48,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,S socket polling,circa,2.0,ok,0.12,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,124.45,14,14
+20261207-073545_loss_carts_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,126.55,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,41.73,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,E eBPF,circa,4.0,ok,5.63,14,14
+20261207-085207_loss_user_5_r2,loss,5,S socket polling,circa,13.0,ok,0.13,14,14
+20261207-085207_loss_user_5_r2,loss,5,K kernel counters,circa,1.0,ok,1.32,14,14
+20261207-085608_delay_user_50_r3,delay,50,K kernel counters,circa,14.0,ok,0.73,14,14
+20261207-085608_delay_user_50_r3,delay,50,S socket polling,circa,3.0,ok,0.21,13,14
+20261207-084404_delay_carts_50_r3,delay,50,E eBPF,circa,1.0,ok,16.07,14,14
+20261207-084003_loss_payment_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,13.0,ok,32.83,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,K kernel counters,circa,2.0,ok,0.55,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,S socket polling,circa,11.0,ok,0.11,14,14
+20261207-085207_loss_user_5_r2,loss,5,E eBPF,circa,4.0,ok,16.37,14,14
+20261207-085608_delay_user_50_r3,delay,50,E eBPF,circa,2.0,ok,18.16,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,K kernel counters,circa,1.0,ok,1.08,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,S socket polling,circa,9.0,ok,0.14,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,E eBPF,circa,3.0,ok,6.79,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,29.27,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,K kernel counters,circa,1.0,ok,0.48,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,S socket polling,circa,12.0,ok,0.12,13,14
+20261207-080353_delay_catalogue_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,116.2,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,E eBPF,circa,1.0,ok,7.26,14,14
+20261207-091212_loss_payment_5_r2,loss,5,K kernel counters,circa,2.0,ok,0.64,14,14
+20261207-091212_loss_payment_5_r2,loss,5,S socket polling,circa,2.0,ok,0.11,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,E eBPF,circa,2.0,ok,15.15,14,14
+20261207-091212_loss_payment_5_r2,loss,5,E eBPF,circa,1.0,ok,6.66,14,14
+20261207-091614_delay_carts_50_r2,delay,50,K kernel counters,circa,5.0,ok,0.66,14,14
+20261207-091614_delay_carts_50_r2,delay,50,S socket polling,circa,4.0,ok,0.22,13,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,8.0,ok,35.83,14,14
+20261207-091614_delay_carts_50_r2,delay,50,E eBPF,circa,1.0,ok,18.74,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,K kernel counters,circa,7.0,ok,0.68,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,S socket polling,circa,3.0,ok,0.18,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,38.86,14,14
+20261207-091212_loss_payment_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,9.0,ok,32.49,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,K kernel counters,circa,11.0,ok,0.67,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,S socket polling,circa,3.0,ok,0.16,14,14
+20261207-082358_loss_carts_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,132.03,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,E eBPF,circa,2.0,ok,18.44,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,K kernel counters,circa,11.0,ok,0.53,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,S socket polling,circa,12.0,ok,0.12,13,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,E eBPF,circa,13.0,ok,5.5,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,E eBPF,circa,3.0,ok,18.34,14,14
+20261207-093218_loss_carts_5_r2,loss,5,K kernel counters,circa,1.0,ok,1.27,14,14
+20261207-093218_loss_carts_5_r2,loss,5,S socket polling,circa,2.0,ok,0.14,14,14
+20261207-093218_loss_carts_5_r2,loss,5,E eBPF,circa,4.0,ok,14.76,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,4.0,ok,39.04,14,14
+20261207-093619_loss_user_5_r3,loss,5,K kernel counters,circa,1.0,ok,1.42,14,14
+20261207-093619_loss_user_5_r3,loss,5,S socket polling,circa,4.0,ok,0.11,14,14
+20261207-085207_loss_user_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,125.6,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,118.64,14,14
+20261207-093619_loss_user_5_r3,loss,5,E eBPF,circa,5.0,ok,15.68,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,K kernel counters,circa,2.0,ok,1.17,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,S socket polling,circa,1.0,ok,0.19,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,E eBPF,circa,5.0,ok,15.1,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,K kernel counters,circa,2.0,ok,0.49,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,S socket polling,circa,6.0,ok,0.12,14,14
+20261207-084404_delay_carts_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,169.56,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,E eBPF,circa,1.0,ok,8.33,14,14
+20261207-094823_delay_carts_50_r1,delay,50,K kernel counters,circa,5.0,ok,0.83,14,14
+20261207-094823_delay_carts_50_r1,delay,50,S socket polling,circa,2.0,ok,0.35,14,14
+20261207-085608_delay_user_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,166.76,14,14
+20261207-083602_delay_user_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,4.0,ok,214.54,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,K kernel counters,circa,1.0,ok,0.58,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,S socket polling,circa,11.0,ok,0.15,14,14
+20261207-094823_delay_carts_50_r1,delay,50,E eBPF,circa,1.0,ok,21.47,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,E eBPF,circa,4.0,ok,6.23,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,K kernel counters,circa,8.0,ok,0.54,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,S socket polling,circa,10.0,ok,0.12,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,129.34,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,E eBPF,circa,5.0,ok,6.31,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,K kernel counters,circa,1.0,ok,0.57,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,S socket polling,circa,13.0,ok,0.17,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,40.87,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,E eBPF,circa,1.0,ok,6.98,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,K kernel counters,circa,8.0,ok,0.66,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,S socket polling,circa,1.0,ok,0.17,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,149.52,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,E eBPF,circa,1.0,ok,8.09,14,14
+20261207-100829_delay_user_50_r1,delay,50,K kernel counters,circa,10.0,ok,0.7,14,14
+20261207-100829_delay_user_50_r1,delay,50,S socket polling,circa,4.0,ok,0.25,12,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,36.8,14,14
+20261207-093218_loss_carts_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,124.35,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,K kernel counters,circa,10.0,ok,0.55,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,S socket polling,circa,2.0,ok,0.13,13,14
+20261207-091614_delay_carts_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,4.0,ok,179.71,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,13.0,ok,32.37,14,14
+20261207-101631_delay_payment_50_r1,delay,50,K kernel counters,circa,9.0,ok,0.61,14,14
+20261207-101631_delay_payment_50_r1,delay,50,S socket polling,circa,2.0,ok,0.11,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,E eBPF,circa,1.0,ok,5.71,14,14
+20261207-100829_delay_user_50_r1,delay,50,E eBPF,circa,2.0,ok,18.19,14,14
+20261207-102032_loss_user_5_r1,loss,5,K kernel counters,circa,3.0,ok,1.28,14,14
+20261207-102032_loss_user_5_r1,loss,5,S socket polling,circa,5.0,ok,0.16,13,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,36.85,14,14
+20261207-101631_delay_payment_50_r1,delay,50,E eBPF,circa,2.0,ok,9.01,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,K kernel counters,circa,1.0,ok,0.43,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,S socket polling,circa,14.0,ok,0.14,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,E eBPF,circa,1.0,ok,6.19,14,14
+20261207-093619_loss_user_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,124.09,14,14
+20261207-102834_delay_payment_50_r2,delay,50,K kernel counters,circa,4.0,ok,0.65,14,14
+20261207-102834_delay_payment_50_r2,delay,50,S socket polling,circa,3.0,ok,0.14,13,14
+20261207-102032_loss_user_5_r1,loss,5,E eBPF,circa,10.0,ok,14.88,14,14
+20261207-102834_delay_payment_50_r2,delay,50,E eBPF,circa,2.0,ok,8.0,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,K kernel counters,pc_pagerank,1.0,ok,0.44,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,S socket polling,pc_pagerank,4.0,ok,0.2,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,43.06,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,3.0,ok,119.18,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,K kernel counters,pc_pagerank,5.0,ok,0.77,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,S socket polling,pc_pagerank,2.0,ok,0.26,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,30.24,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,E eBPF,pc_pagerank,7.0,ok,4.9,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,K kernel counters,pc_pagerank,14.0,ok,0.4,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,S socket polling,pc_pagerank,9.0,ok,0.23,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,E eBPF,pc_pagerank,12.0,ok,8.09,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,E eBPF,pc_pagerank,11.0,ok,5.92,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,K kernel counters,pc_pagerank,6.0,ok,0.41,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,S socket polling,pc_pagerank,6.0,ok,0.16,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,E eBPF,pc_pagerank,6.0,ok,4.58,14,14
+20261207-101631_delay_payment_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,52.85,14,14
+20261207-073545_loss_carts_5_r3,loss,5,K kernel counters,pc_pagerank,2.0,ok,1.43,14,14
+20261207-073545_loss_carts_5_r3,loss,5,S socket polling,pc_pagerank,3.0,ok,0.24,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",circa,1.0,ok,41.46,14,14
+20261207-102834_delay_payment_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,48.28,14,14
+20261207-073946_loss_payment_5_r1,loss,5,K kernel counters,pc_pagerank,7.0,ok,0.47,14,14
+20261207-073946_loss_payment_5_r1,loss,5,S socket polling,pc_pagerank,2.0,ok,0.12,14,14
+20261207-073545_loss_carts_5_r3,loss,5,E eBPF,pc_pagerank,4.0,ok,14.48,14,14
+20261207-073946_loss_payment_5_r1,loss,5,E eBPF,pc_pagerank,11.0,ok,6.43,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,K kernel counters,pc_pagerank,4.0,ok,0.43,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,S socket polling,pc_pagerank,10.0,ok,0.14,14,14
+20261207-072743_neighbor_user_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,3.0,ok,45.84,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,E eBPF,pc_pagerank,8.0,ok,6.59,14,14
+20261207-074748_delay_payment_50_r3,delay,50,K kernel counters,pc_pagerank,5.0,ok,0.52,14,14
+20261207-073144_bdelay_carts_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,13.0,ok,40.42,14,14
+20261207-074748_delay_payment_50_r3,delay,50,S socket polling,pc_pagerank,9.0,ok,0.14,14,14
+20261207-074748_delay_payment_50_r3,delay,50,E eBPF,pc_pagerank,12.0,ok,8.73,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,K kernel counters,pc_pagerank,7.0,ok,0.36,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,S socket polling,pc_pagerank,6.0,ok,0.15,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,E eBPF,pc_pagerank,2.0,ok,6.04,14,14
+20261207-073946_loss_payment_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,31.54,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,K kernel counters,pc_pagerank,3.0,ok,0.38,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,S socket polling,pc_pagerank,7.0,ok,0.16,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,E eBPF,pc_pagerank,9.0,ok,5.86,14,14
+20261207-071940_bdelay_user_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,82.72,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,K kernel counters,pc_pagerank,12.0,ok,0.69,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,S socket polling,pc_pagerank,9.0,ok,0.13,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,E eBPF,pc_pagerank,7.0,ok,8.92,14,14
+20261207-074347_neighbor_payment_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,9.0,ok,38.28,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,K kernel counters,pc_pagerank,9.0,ok,0.62,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,S socket polling,pc_pagerank,7.0,ok,0.2,14,14
+20261207-074748_delay_payment_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,7.0,ok,47.8,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,E eBPF,pc_pagerank,10.0,ok,13.63,14,14
+20261207-102032_loss_user_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",circa,13.0,ok,127.81,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,K kernel counters,pc_pagerank,12.0,ok,0.29,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,S socket polling,pc_pagerank,1.0,ok,0.15,14,14
+20261207-075150_neighbor_catalogue_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,10.0,ok,38.79,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,K kernel counters,pc_pagerank,5.0,ok,0.63,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,S socket polling,pc_pagerank,14.0,ok,0.14,14,14
+20261207-094823_delay_carts_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,2.0,ok,200.0,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,E eBPF,pc_pagerank,12.0,ok,6.1,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,K kernel counters,pc_pagerank,2.0,ok,0.49,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,S socket polling,pc_pagerank,3.0,ok,0.16,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,E eBPF,pc_pagerank,8.0,ok,7.13,14,14
+20261207-075550_neighbor_catalogue_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,12.0,ok,36.64,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,K kernel counters,pc_pagerank,1.0,ok,0.56,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,S socket polling,pc_pagerank,6.0,ok,0.18,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,E eBPF,pc_pagerank,8.0,ok,7.31,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,E eBPF,pc_pagerank,3.0,ok,6.76,14,14
+20261207-075951_bdelay_payment_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,11.0,ok,33.69,14,14
+20261207-082358_loss_carts_5_r1,loss,5,S socket polling,pc_pagerank,4.0,ok,0.11,14,14
+20261207-082358_loss_carts_5_r1,loss,5,K kernel counters,pc_pagerank,13.0,ok,1.48,14,14
+20261207-100829_delay_user_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",circa,4.0,ok,171.4,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,K kernel counters,pc_pagerank,7.0,ok,0.46,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,S socket polling,pc_pagerank,10.0,ok,0.14,14,14
+20261207-082358_loss_carts_5_r1,loss,5,E eBPF,pc_pagerank,1.0,ok,16.39,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,E eBPF,pc_pagerank,4.0,ok,6.16,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,K kernel counters,pc_pagerank,13.0,ok,0.48,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,S socket polling,pc_pagerank,12.0,ok,0.15,14,14
+20261207-080754_neighbor_catalogue_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,39.04,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,E eBPF,pc_pagerank,12.0,ok,6.44,14,14
+20261207-083602_delay_user_50_r2,delay,50,K kernel counters,pc_pagerank,13.0,ok,0.69,14,14
+20261207-083602_delay_user_50_r2,delay,50,S socket polling,pc_pagerank,6.0,ok,0.31,14,14
+20261207-072342_loss_catalogue_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,7.0,ok,150.19,14,14
+20261207-081155_bdelay_carts_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,4.0,ok,39.99,14,14
+20261207-084003_loss_payment_5_r3,loss,5,K kernel counters,pc_pagerank,9.0,ok,0.44,14,14
+20261207-084003_loss_payment_5_r3,loss,5,S socket polling,pc_pagerank,14.0,ok,0.11,14,14
+20261207-081556_neighbor_carts_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,1.0,ok,38.96,14,14
+20261207-084003_loss_payment_5_r3,loss,5,E eBPF,pc_pagerank,1.0,ok,5.95,14,14
+20261207-084404_delay_carts_50_r3,delay,50,K kernel counters,pc_pagerank,9.0,ok,0.7,14,14
+20261207-084404_delay_carts_50_r3,delay,50,S socket polling,pc_pagerank,1.0,ok,0.2,14,14
+20261207-073545_loss_carts_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,139.14,14,14
+20261207-081957_bdelay_user_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,5.0,ok,49.82,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,K kernel counters,pc_pagerank,1.0,ok,0.46,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,S socket polling,pc_pagerank,2.0,ok,0.09,14,14
+20261207-083602_delay_user_50_r2,delay,50,E eBPF,pc_pagerank,2.0,ok,22.38,14,14
+20261207-084404_delay_carts_50_r3,delay,50,E eBPF,pc_pagerank,3.0,ok,16.69,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,E eBPF,pc_pagerank,8.0,ok,5.8,14,14
+20261207-085207_loss_user_5_r2,loss,5,S socket polling,pc_pagerank,6.0,ok,0.11,14,14
+20261207-085207_loss_user_5_r2,loss,5,K kernel counters,pc_pagerank,1.0,ok,1.28,14,14
+20261207-082759_neighbor_carts_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,10.0,ok,38.52,14,14
+20261207-085608_delay_user_50_r3,delay,50,K kernel counters,pc_pagerank,1.0,ok,0.62,14,14
+20261207-085608_delay_user_50_r3,delay,50,S socket polling,pc_pagerank,1.0,ok,0.19,14,14
+20261207-083201_bdelay_payment_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,5.0,ok,36.5,14,14
+20261207-084003_loss_payment_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,9.0,ok,31.6,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,K kernel counters,pc_pagerank,12.0,ok,0.42,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,S socket polling,pc_pagerank,11.0,ok,0.09,14,14
+20261207-085207_loss_user_5_r2,loss,5,E eBPF,pc_pagerank,12.0,ok,15.73,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,E eBPF,pc_pagerank,4.0,ok,6.31,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,K kernel counters,pc_pagerank,6.0,ok,1.02,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,S socket polling,pc_pagerank,6.0,ok,0.13,14,14
+20261207-085608_delay_user_50_r3,delay,50,E eBPF,pc_pagerank,4.0,ok,19.01,14,14
+20261207-084805_bdelay_user_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,2.0,ok,28.7,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,K kernel counters,pc_pagerank,10.0,ok,0.4,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,S socket polling,pc_pagerank,8.0,ok,0.08,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,E eBPF,pc_pagerank,4.0,ok,7.33,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,E eBPF,pc_pagerank,8.0,ok,15.32,14,14
+20261207-091212_loss_payment_5_r2,loss,5,K kernel counters,pc_pagerank,7.0,ok,0.6,14,14
+20261207-091212_loss_payment_5_r2,loss,5,S socket polling,pc_pagerank,2.0,ok,0.09,14,14
+20261207-080353_delay_catalogue_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,13.0,ok,113.41,14,14
+20261207-091212_loss_payment_5_r2,loss,5,E eBPF,pc_pagerank,10.0,ok,5.84,14,14
+20261207-091614_delay_carts_50_r2,delay,50,K kernel counters,pc_pagerank,4.0,ok,0.57,14,14
+20261207-091614_delay_carts_50_r2,delay,50,S socket polling,pc_pagerank,13.0,ok,0.21,14,14
+20261207-090009_neighbor_payment_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,13.0,ok,36.05,14,14
+20261207-091614_delay_carts_50_r2,delay,50,E eBPF,pc_pagerank,11.0,ok,16.46,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,K kernel counters,pc_pagerank,9.0,ok,0.72,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,S socket polling,pc_pagerank,8.0,ok,0.19,14,14
+20261207-090811_neighbor_user_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,13.0,ok,37.02,14,14
+20261207-082358_loss_carts_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,1.0,ok,119.84,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,K kernel counters,pc_pagerank,3.0,ok,0.66,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,S socket polling,pc_pagerank,11.0,ok,0.13,14,14
+20261207-091212_loss_payment_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,31.72,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,E eBPF,pc_pagerank,1.0,ok,16.59,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,K kernel counters,pc_pagerank,11.0,ok,0.47,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,S socket polling,pc_pagerank,8.0,ok,0.08,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,E eBPF,pc_pagerank,2.0,ok,5.35,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,E eBPF,pc_pagerank,5.0,ok,17.81,14,14
+20261207-093218_loss_carts_5_r2,loss,5,K kernel counters,pc_pagerank,5.0,ok,1.68,14,14
+20261207-093218_loss_carts_5_r2,loss,5,S socket polling,pc_pagerank,10.0,ok,0.14,14,14
+20261207-093218_loss_carts_5_r2,loss,5,E eBPF,pc_pagerank,14.0,ok,15.72,14,14
+20261207-092817_bdelay_catalogue_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,8.0,ok,38.75,14,14
+20261207-093619_loss_user_5_r3,loss,5,K kernel counters,pc_pagerank,1.0,ok,1.38,14,14
+20261207-093619_loss_user_5_r3,loss,5,S socket polling,pc_pagerank,12.0,ok,0.15,14,14
+20261207-085207_loss_user_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,2.0,ok,123.43,14,14
+20261207-093619_loss_user_5_r3,loss,5,E eBPF,pc_pagerank,1.0,ok,15.01,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,K kernel counters,pc_pagerank,2.0,ok,1.02,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,S socket polling,pc_pagerank,2.0,ok,0.15,14,14
+20261207-090410_loss_catalogue_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,7.0,ok,116.28,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,E eBPF,pc_pagerank,8.0,ok,13.64,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,K kernel counters,pc_pagerank,11.0,ok,0.42,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,S socket polling,pc_pagerank,8.0,ok,0.1,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,E eBPF,pc_pagerank,3.0,ok,7.77,14,14
+20261207-084404_delay_carts_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,4.0,ok,178.37,14,14
+20261207-094823_delay_carts_50_r1,delay,50,K kernel counters,pc_pagerank,10.0,ok,0.83,14,14
+20261207-094823_delay_carts_50_r1,delay,50,S socket polling,pc_pagerank,2.0,ok,0.34,14,14
+20261207-085608_delay_user_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,4.0,ok,174.84,14,14
+20261207-094823_delay_carts_50_r1,delay,50,E eBPF,pc_pagerank,14.0,ok,20.27,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,K kernel counters,pc_pagerank,12.0,ok,0.59,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,S socket polling,pc_pagerank,2.0,ok,0.1,14,14
+20261207-083602_delay_user_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,3.0,ok,219.71,14,14
+20261207-094422_neighbor_payment_3x100_r1,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,3.0,ok,37.33,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,K kernel counters,pc_pagerank,7.0,ok,0.49,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,S socket polling,pc_pagerank,1.0,ok,0.08,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,E eBPF,pc_pagerank,2.0,ok,6.25,14,14
+20261207-092416_delay_catalogue_50_r3,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,128.92,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,K kernel counters,pc_pagerank,12.0,ok,0.46,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,S socket polling,pc_pagerank,14.0,ok,0.08,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,E eBPF,pc_pagerank,14.0,ok,5.4,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,E eBPF,pc_pagerank,9.0,ok,6.52,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,K kernel counters,pc_pagerank,6.0,ok,0.5,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,S socket polling,pc_pagerank,2.0,ok,0.12,14,14
+20261207-092015_delay_catalogue_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,3.0,ok,144.48,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,E eBPF,pc_pagerank,8.0,ok,6.61,14,14
+20261207-100829_delay_user_50_r1,delay,50,K kernel counters,pc_pagerank,8.0,ok,0.64,14,14
+20261207-100829_delay_user_50_r1,delay,50,S socket polling,pc_pagerank,9.0,ok,0.21,14,14
+20261207-095625_bdelay_catalogue_100x0.5_r2,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,2.0,ok,29.3,14,14
+20261207-095224_bdelay_catalogue_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,14.0,ok,35.73,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,K kernel counters,pc_pagerank,12.0,ok,0.6,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,S socket polling,pc_pagerank,3.0,ok,0.11,14,14
+20261207-100829_delay_user_50_r1,delay,50,E eBPF,pc_pagerank,5.0,ok,19.48,14,14
+20261207-093218_loss_carts_5_r2,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,12.0,ok,130.27,14,14
+20261207-101631_delay_payment_50_r1,delay,50,K kernel counters,pc_pagerank,8.0,ok,0.6,14,14
+20261207-101631_delay_payment_50_r1,delay,50,S socket polling,pc_pagerank,6.0,ok,0.11,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,E eBPF,pc_pagerank,6.0,ok,6.65,14,14
+20261207-100026_neighbor_carts_3x100_r2,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,7.0,ok,34.99,14,14
+20261207-102032_loss_user_5_r1,loss,5,K kernel counters,pc_pagerank,1.0,ok,1.34,14,14
+20261207-102032_loss_user_5_r1,loss,5,S socket polling,pc_pagerank,6.0,ok,0.14,14,14
+20261207-091614_delay_carts_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,188.08,14,14
+20261207-093619_loss_user_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,2.0,ok,116.54,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,K kernel counters,pc_pagerank,5.0,ok,0.39,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,S socket polling,pc_pagerank,13.0,ok,0.13,14,14
+20261207-101631_delay_payment_50_r1,delay,50,E eBPF,pc_pagerank,12.0,ok,9.4,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,E eBPF,pc_pagerank,2.0,ok,6.2,14,14
+20261207-102834_delay_payment_50_r2,delay,50,K kernel counters,pc_pagerank,14.0,ok,0.52,14,14
+20261207-102834_delay_payment_50_r2,delay,50,S socket polling,pc_pagerank,6.0,ok,0.09,14,14
+20261207-102032_loss_user_5_r1,loss,5,E eBPF,pc_pagerank,6.0,ok,14.49,14,14
+20261207-100427_bdelay_carts_100x0.5_r1,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,1.0,ok,41.28,14,14
+20261207-102834_delay_payment_50_r2,delay,50,E eBPF,pc_pagerank,11.0,ok,6.76,14,14
+20261207-094021_loss_catalogue_5_r3,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,9.0,ok,116.08,14,14
+20261207-101230_bdelay_payment_100x0.5_r3,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,11.0,ok,27.4,14,14
+20261207-102433_neighbor_user_3x100_r3,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,5.0,ok,29.48,14,14
+20261207-101631_delay_payment_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,11.0,ok,43.95,14,14
+20261207-102834_delay_payment_50_r2,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,11.0,ok,32.74,14,14
+20261207-102032_loss_user_5_r1,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,2.0,ok,96.18,14,14
+20261207-094823_delay_carts_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,6.0,ok,168.69,14,14
+20261207-100829_delay_user_50_r1,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",pc_pagerank,14.0,ok,145.03,14,14

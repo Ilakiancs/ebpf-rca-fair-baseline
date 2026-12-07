@@ -1,0 +1,229 @@
+block,fault,level,arm,ac1,ac3,rr
+results-aws,bdelay,100x0.25,A0 app,0.08333333333333333,0.16666666666666666,0.25222462722462724
+results-aws,bdelay,100x0.25,A0+E,0.5833333333333334,0.8333333333333334,0.7458333333333332
+results-aws,bdelay,100x0.25,A0+K,0.0,0.16666666666666666,0.19990379990379992
+results-aws,bdelay,100x0.25,A0+K+S (no eBPF),0.0,0.3333333333333333,0.21878607503607503
+results-aws,bdelay,100x0.25,A0+K+S+E (all),0.3333333333333333,0.8333333333333334,0.6069444444444444
+results-aws,bdelay,100x0.25,"A0+K+S+S1 (no eBPF, fast polling)",0.16666666666666666,0.5,0.3911706349206349
+results-aws,bdelay,100x0.25,E eBPF,0.5833333333333334,0.8333333333333334,0.75
+results-aws,bdelay,100x0.25,E+ eBPF (ext.),0.5,0.8333333333333334,0.7041666666666666
+results-aws,bdelay,100x0.25,K kernel counters,0.0,0.25,0.2571428571428572
+results-aws,bdelay,100x0.25,K+ kernel counters (ext.),0.0,0.25,0.2571428571428572
+results-aws,bdelay,100x0.25,S socket polling,0.08333333333333333,0.3333333333333333,0.28852513227513227
+results-aws,bdelay,100x0.25,S1 socket polling 1s,0.25,0.5,0.4710016835016835
+results-aws,bdelay,100x0.5,A0 app,0.3333333333333333,0.4166666666666667,0.43006553631553635
+results-aws,bdelay,100x0.5,A0+E,0.75,1.0,0.8611111111111112
+results-aws,bdelay,100x0.5,A0+K,0.4166666666666667,0.5,0.5147516835016835
+results-aws,bdelay,100x0.5,A0+K+S (no eBPF),0.16666666666666666,0.5,0.36746632996632994
+results-aws,bdelay,100x0.5,A0+K+S+E (all),0.75,1.0,0.8611111111111112
+results-aws,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",0.5,0.8333333333333334,0.6694444444444444
+results-aws,bdelay,100x0.5,E eBPF,0.75,1.0,0.8611111111111112
+results-aws,bdelay,100x0.5,E+ eBPF (ext.),0.75,1.0,0.8611111111111112
+results-aws,bdelay,100x0.5,K kernel counters,0.08333333333333333,0.5,0.35426587301587303
+results-aws,bdelay,100x0.5,K+ kernel counters (ext.),0.08333333333333333,0.5,0.35426587301587303
+results-aws,bdelay,100x0.5,S socket polling,0.08333333333333333,0.25,0.2808591871091871
+results-aws,bdelay,100x0.5,S1 socket polling 1s,0.4166666666666667,0.6666666666666666,0.5868055555555555
+results-aws,delay,50,A0 app,0.3333333333333333,0.5,0.4611111111111111
+results-aws,delay,50,A0+E,0.4166666666666667,0.9166666666666666,0.6736111111111112
+results-aws,delay,50,A0+K,0.3333333333333333,0.5,0.4863425925925926
+results-aws,delay,50,A0+K+S (no eBPF),0.3333333333333333,0.8333333333333334,0.611111111111111
+results-aws,delay,50,A0+K+S+E (all),0.3333333333333333,0.9166666666666666,0.6458333333333334
+results-aws,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",0.6666666666666666,1.0,0.8333333333333334
+results-aws,delay,50,E eBPF,0.4166666666666667,0.9166666666666666,0.6736111111111112
+results-aws,delay,50,E+ eBPF (ext.),0.4166666666666667,0.9166666666666666,0.6736111111111112
+results-aws,delay,50,K kernel counters,0.5,0.6666666666666666,0.6392195767195767
+results-aws,delay,50,K+ kernel counters (ext.),0.5,0.6666666666666666,0.6392195767195767
+results-aws,delay,50,S socket polling,0.3333333333333333,0.8333333333333334,0.611111111111111
+results-aws,delay,50,S1 socket polling 1s,0.6666666666666666,1.0,0.8333333333333334
+results-aws,loss,5,A0 app,0.08333333333333333,0.25,0.2479527417027417
+results-aws,loss,5,A0+E,0.25,0.5,0.4673611111111111
+results-aws,loss,5,A0+K,0.6666666666666666,0.9166666666666666,0.7881944444444445
+results-aws,loss,5,A0+K+S (no eBPF),0.4166666666666667,0.8333333333333334,0.6243055555555556
+results-aws,loss,5,A0+K+S+E (all),0.25,0.5,0.4322751322751323
+results-aws,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",0.4166666666666667,0.5833333333333334,0.5764880952380952
+results-aws,loss,5,E eBPF,0.25,0.5,0.4777777777777778
+results-aws,loss,5,E+ eBPF (ext.),0.25,0.5,0.47361111111111115
+results-aws,loss,5,K kernel counters,0.6666666666666666,0.9166666666666666,0.8125
+results-aws,loss,5,K+ kernel counters (ext.),0.6666666666666666,0.9166666666666666,0.8125
+results-aws,loss,5,S socket polling,0.3333333333333333,0.5,0.4857142857142857
+results-aws,loss,5,S1 socket polling 1s,0.16666666666666666,0.5,0.40138888888888885
+results-aws,neighbor,1x50,A0 app,0.5833333333333334,0.9166666666666666,0.7527777777777778
+results-aws,neighbor,1x50,A0+E,1.0,1.0,1.0
+results-aws,neighbor,1x50,A0+K,1.0,1.0,1.0
+results-aws,neighbor,1x50,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws,neighbor,1x50,A0+K+S+E (all),1.0,1.0,1.0
+results-aws,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws,neighbor,1x50,E eBPF,1.0,1.0,1.0
+results-aws,neighbor,1x50,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws,neighbor,1x50,K kernel counters,1.0,1.0,1.0
+results-aws,neighbor,1x50,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws,neighbor,1x50,S socket polling,0.3333333333333333,0.5833333333333334,0.5057870370370371
+results-aws,neighbor,1x50,S1 socket polling 1s,0.4166666666666667,0.6666666666666666,0.5668981481481482
+results-aws,neighbor,3x100,A0 app,0.16666666666666666,0.5833333333333334,0.40138888888888885
+results-aws,neighbor,3x100,A0+E,0.8333333333333334,1.0,0.9166666666666666
+results-aws,neighbor,3x100,A0+K,1.0,1.0,1.0
+results-aws,neighbor,3x100,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws,neighbor,3x100,A0+K+S+E (all),0.8333333333333334,1.0,0.9166666666666666
+results-aws,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws,neighbor,3x100,E eBPF,0.8333333333333334,1.0,0.9166666666666666
+results-aws,neighbor,3x100,E+ eBPF (ext.),0.8333333333333334,1.0,0.9166666666666666
+results-aws,neighbor,3x100,K kernel counters,1.0,1.0,1.0
+results-aws,neighbor,3x100,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws,neighbor,3x100,S socket polling,0.25,0.6666666666666666,0.5146825396825397
+results-aws,neighbor,3x100,S1 socket polling 1s,0.25,0.75,0.5494047619047618
+results-aws-new,culprit,2,A0 app,0.25,0.625,0.48291396103896106
+results-aws-new,culprit,2,A0+E,1.0,1.0,1.0
+results-aws-new,culprit,2,A0+K,1.0,1.0,1.0
+results-aws-new,culprit,2,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws-new,culprit,2,A0+K+S+E (all),1.0,1.0,1.0
+results-aws-new,culprit,2,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws-new,culprit,2,E eBPF,1.0,1.0,1.0
+results-aws-new,culprit,2,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws-new,culprit,2,K kernel counters,1.0,1.0,1.0
+results-aws-new,culprit,2,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-new,culprit,2,S socket polling,0.25,0.8125,0.5458333333333333
+results-aws-new,culprit,2,S1 socket polling 1s,0.1875,0.6875,0.47502705627705627
+results-aws-new,io,5,A0 app,1.0,1.0,1.0
+results-aws-new,io,5,A0+E,1.0,1.0,1.0
+results-aws-new,io,5,A0+K,1.0,1.0,1.0
+results-aws-new,io,5,A0+K+S (no eBPF),0.9375,1.0,0.96875
+results-aws-new,io,5,A0+K+S+E (all),0.9375,1.0,0.96875
+results-aws-new,io,5,"A0+K+S+S1 (no eBPF, fast polling)",0.9375,1.0,0.96875
+results-aws-new,io,5,E eBPF,0.4375,0.875,0.6588541666666666
+results-aws-new,io,5,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws-new,io,5,K kernel counters,1.0,1.0,1.0
+results-aws-new,io,5,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-new,io,5,S socket polling,0.0,0.1875,0.17636859668109667
+results-aws-new,io,5,S1 socket polling 1s,0.0625,0.25,0.23088248556998556
+results-aws-new,mem,16,A0 app,0.9375,1.0,0.96875
+results-aws-new,mem,16,A0+E,0.875,1.0,0.9375
+results-aws-new,mem,16,A0+K,1.0,1.0,1.0
+results-aws-new,mem,16,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws-new,mem,16,A0+K+S+E (all),0.9375,1.0,0.96875
+results-aws-new,mem,16,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws-new,mem,16,E eBPF,0.9375,1.0,0.96875
+results-aws-new,mem,16,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws-new,mem,16,K kernel counters,1.0,1.0,1.0
+results-aws-new,mem,16,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-new,mem,16,S socket polling,0.0625,0.3125,0.27007124819624817
+results-aws-new,mem,16,S1 socket polling 1s,0.0625,0.3125,0.25417343073593074
+results-aws-ns,bdelay,100x0.25,A0 app,0.0,0.375,0.25223214285714285
+results-aws-ns,bdelay,100x0.25,A0+E,0.625,1.0,0.7916666666666666
+results-aws-ns,bdelay,100x0.25,A0+K,0.125,0.5,0.3524305555555555
+results-aws-ns,bdelay,100x0.25,A0+K+S (no eBPF),0.125,0.375,0.3365124458874459
+results-aws-ns,bdelay,100x0.25,A0+K+S+E (all),0.625,1.0,0.7916666666666666
+results-aws-ns,bdelay,100x0.25,"A0+K+S+S1 (no eBPF, fast polling)",0.25,0.5,0.4461805555555555
+results-aws-ns,bdelay,100x0.25,E eBPF,0.625,1.0,0.8125
+results-aws-ns,bdelay,100x0.25,E+ eBPF (ext.),0.5,1.0,0.75
+results-aws-ns,bdelay,100x0.25,K kernel counters,0.25,0.375,0.39732142857142855
+results-aws-ns,bdelay,100x0.25,K+ kernel counters (ext.),0.25,0.375,0.39732142857142855
+results-aws-ns,bdelay,100x0.25,S socket polling,0.125,0.375,0.3138888888888889
+results-aws-ns,bdelay,100x0.25,S1 socket polling 1s,0.25,0.625,0.49910714285714286
+results-aws-ns,bdelay,100x0.5,A0 app,0.0,0.25,0.24508928571428573
+results-aws-ns,bdelay,100x0.5,A0+E,0.75,1.0,0.875
+results-aws-ns,bdelay,100x0.5,A0+K,0.0,0.125,0.1784767316017316
+results-aws-ns,bdelay,100x0.5,A0+K+S (no eBPF),0.0,0.125,0.1646374458874459
+results-aws-ns,bdelay,100x0.5,A0+K+S+E (all),0.75,1.0,0.875
+results-aws-ns,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",0.25,0.375,0.4113636363636364
+results-aws-ns,bdelay,100x0.5,E eBPF,0.75,1.0,0.875
+results-aws-ns,bdelay,100x0.5,E+ eBPF (ext.),0.75,1.0,0.875
+results-aws-ns,bdelay,100x0.5,K kernel counters,0.0,0.125,0.1839330808080808
+results-aws-ns,bdelay,100x0.5,K+ kernel counters (ext.),0.0,0.125,0.1839330808080808
+results-aws-ns,bdelay,100x0.5,S socket polling,0.0,0.375,0.25725108225108223
+results-aws-ns,bdelay,100x0.5,S1 socket polling 1s,0.5,0.875,0.6791666666666667
+results-aws-ns,delay,50,A0 app,0.25,0.375,0.3960362554112554
+results-aws-ns,delay,50,A0+E,0.625,1.0,0.8125
+results-aws-ns,delay,50,A0+K,0.25,0.375,0.3995535714285714
+results-aws-ns,delay,50,A0+K+S (no eBPF),0.25,1.0,0.5416666666666666
+results-aws-ns,delay,50,A0+K+S+E (all),0.375,1.0,0.6875
+results-aws-ns,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",0.25,0.875,0.59375
+results-aws-ns,delay,50,E eBPF,0.625,1.0,0.8125
+results-aws-ns,delay,50,E+ eBPF (ext.),0.625,1.0,0.8125
+results-aws-ns,delay,50,K kernel counters,0.25,0.375,0.41458333333333336
+results-aws-ns,delay,50,K+ kernel counters (ext.),0.25,0.375,0.41458333333333336
+results-aws-ns,delay,50,S socket polling,0.25,1.0,0.5416666666666666
+results-aws-ns,delay,50,S1 socket polling 1s,0.375,0.875,0.65625
+results-aws-ns,loss,5,A0 app,0.125,0.25,0.33150252525252527
+results-aws-ns,loss,5,A0+E,0.375,0.875,0.6145833333333334
+results-aws-ns,loss,5,A0+K,0.75,0.875,0.8166666666666667
+results-aws-ns,loss,5,A0+K+S (no eBPF),0.75,0.875,0.8125
+results-aws-ns,loss,5,A0+K+S+E (all),0.375,0.75,0.59375
+results-aws-ns,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",0.75,0.875,0.8125
+results-aws-ns,loss,5,E eBPF,0.375,0.875,0.6145833333333334
+results-aws-ns,loss,5,E+ eBPF (ext.),0.375,0.875,0.6083333333333333
+results-aws-ns,loss,5,K kernel counters,0.75,0.875,0.8166666666666667
+results-aws-ns,loss,5,K+ kernel counters (ext.),0.75,0.875,0.8166666666666667
+results-aws-ns,loss,5,S socket polling,0.25,0.5,0.4458333333333333
+results-aws-ns,loss,5,S1 socket polling 1s,0.5,0.5,0.5794642857142857
+results-aws-ns,neighbor,1x50,A0 app,0.25,0.5,0.44181547619047623
+results-aws-ns,neighbor,1x50,A0+E,1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,A0+K,1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,A0+K+S+E (all),1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,E eBPF,1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,K kernel counters,1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-ns,neighbor,1x50,S socket polling,0.125,0.25,0.2898358585858586
+results-aws-ns,neighbor,1x50,S1 socket polling 1s,0.0,0.375,0.2502525252525252
+results-aws-ns,neighbor,3x100,A0 app,0.125,0.375,0.3148809523809524
+results-aws-ns,neighbor,3x100,A0+E,0.875,1.0,0.9375
+results-aws-ns,neighbor,3x100,A0+K,1.0,1.0,1.0
+results-aws-ns,neighbor,3x100,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws-ns,neighbor,3x100,A0+K+S+E (all),0.875,1.0,0.9375
+results-aws-ns,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws-ns,neighbor,3x100,E eBPF,0.875,1.0,0.9375
+results-aws-ns,neighbor,3x100,E+ eBPF (ext.),0.875,1.0,0.9375
+results-aws-ns,neighbor,3x100,K kernel counters,1.0,1.0,1.0
+results-aws-ns,neighbor,3x100,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-ns,neighbor,3x100,S socket polling,0.375,0.75,0.5520833333333334
+results-aws-ns,neighbor,3x100,S1 socket polling 1s,0.25,0.625,0.4563041125541125
+results-aws-x,bdelay,100x0.5,A0 app,0.08333333333333333,0.08333333333333333,0.19239417989417987
+results-aws-x,bdelay,100x0.5,A0+E,0.25,1.0,0.611111111111111
+results-aws-x,bdelay,100x0.5,A0+K,0.08333333333333333,0.08333333333333333,0.18554177304177302
+results-aws-x,bdelay,100x0.5,A0+K+S (no eBPF),0.25,0.75,0.5077991452991453
+results-aws-x,bdelay,100x0.5,A0+K+S+E (all),0.25,1.0,0.5833333333333334
+results-aws-x,bdelay,100x0.5,"A0+K+S+S1 (no eBPF, fast polling)",0.25,0.9166666666666666,0.577020202020202
+results-aws-x,bdelay,100x0.5,E eBPF,0.25,1.0,0.611111111111111
+results-aws-x,bdelay,100x0.5,E+ eBPF (ext.),0.25,1.0,0.611111111111111
+results-aws-x,bdelay,100x0.5,K kernel counters,0.08333333333333333,0.16666666666666666,0.2136964886964887
+results-aws-x,bdelay,100x0.5,K+ kernel counters (ext.),0.08333333333333333,0.16666666666666666,0.2136964886964887
+results-aws-x,bdelay,100x0.5,S socket polling,0.25,0.75,0.5121972934472935
+results-aws-x,bdelay,100x0.5,S1 socket polling 1s,0.25,0.9166666666666666,0.5833333333333334
+results-aws-x,delay,50,A0 app,0.3333333333333333,0.5,0.4721590909090909
+results-aws-x,delay,50,A0+E,0.25,1.0,0.5972222222222222
+results-aws-x,delay,50,A0+K,0.3333333333333333,0.5,0.4646194083694084
+results-aws-x,delay,50,A0+K+S (no eBPF),0.08333333333333333,1.0,0.5416666666666666
+results-aws-x,delay,50,A0+K+S+E (all),0.25,1.0,0.5972222222222222
+results-aws-x,delay,50,"A0+K+S+S1 (no eBPF, fast polling)",0.08333333333333333,1.0,0.5277777777777778
+results-aws-x,delay,50,E eBPF,0.25,1.0,0.5972222222222222
+results-aws-x,delay,50,E+ eBPF (ext.),0.25,1.0,0.5972222222222222
+results-aws-x,delay,50,K kernel counters,0.25,0.6666666666666666,0.5069444444444445
+results-aws-x,delay,50,K+ kernel counters (ext.),0.25,0.6666666666666666,0.5069444444444445
+results-aws-x,delay,50,S socket polling,0.08333333333333333,1.0,0.5416666666666666
+results-aws-x,delay,50,S1 socket polling 1s,0.08333333333333333,1.0,0.5277777777777778
+results-aws-x,loss,5,A0 app,0.16666666666666666,0.25,0.30759564509564513
+results-aws-x,loss,5,A0+E,0.0,0.3333333333333333,0.27777777777777773
+results-aws-x,loss,5,A0+K,0.75,1.0,0.8472222222222222
+results-aws-x,loss,5,A0+K+S (no eBPF),0.3333333333333333,0.9166666666666666,0.6138888888888889
+results-aws-x,loss,5,A0+K+S+E (all),0.0,0.4166666666666667,0.27579365079365076
+results-aws-x,loss,5,"A0+K+S+S1 (no eBPF, fast polling)",0.16666666666666666,0.9166666666666666,0.4861111111111111
+results-aws-x,loss,5,E eBPF,0.0,0.4166666666666667,0.2986111111111111
+results-aws-x,loss,5,E+ eBPF (ext.),0.0,0.3333333333333333,0.2916666666666667
+results-aws-x,loss,5,K kernel counters,0.9166666666666666,1.0,0.9444444444444445
+results-aws-x,loss,5,K+ kernel counters (ext.),0.9166666666666666,1.0,0.9444444444444445
+results-aws-x,loss,5,S socket polling,0.16666666666666666,0.3333333333333333,0.3655122655122655
+results-aws-x,loss,5,S1 socket polling 1s,0.0,0.5,0.275036075036075
+results-aws-x,neighbor,3x100,A0 app,0.16666666666666666,0.75,0.4816468253968254
+results-aws-x,neighbor,3x100,A0+E,1.0,1.0,1.0
+results-aws-x,neighbor,3x100,A0+K,1.0,1.0,1.0
+results-aws-x,neighbor,3x100,A0+K+S (no eBPF),1.0,1.0,1.0
+results-aws-x,neighbor,3x100,A0+K+S+E (all),1.0,1.0,1.0
+results-aws-x,neighbor,3x100,"A0+K+S+S1 (no eBPF, fast polling)",1.0,1.0,1.0
+results-aws-x,neighbor,3x100,E eBPF,1.0,1.0,1.0
+results-aws-x,neighbor,3x100,E+ eBPF (ext.),1.0,1.0,1.0
+results-aws-x,neighbor,3x100,K kernel counters,1.0,1.0,1.0
+results-aws-x,neighbor,3x100,K+ kernel counters (ext.),1.0,1.0,1.0
+results-aws-x,neighbor,3x100,S socket polling,0.0,0.25,0.18931670181670182
+results-aws-x,neighbor,3x100,S1 socket polling 1s,0.0,0.16666666666666666,0.18491554741554742

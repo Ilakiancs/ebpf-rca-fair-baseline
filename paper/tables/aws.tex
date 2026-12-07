@@ -9,7 +9,7 @@ R3 & Delay: S $\not<$ E & 12 & 0.61 & 0.67 & 0.25 & $+0.00$ [$-0.10$, $0.10$] & 
 R4 & Bursts: E $>$ no-eBPF (1\,s) & 24 & 0.81 & 0.53 & 0.003 & $+0.23$ [$0.08$, $0.38$] & holds \\
 R5 & Bursts: eBPF srtt max $>$ \texttt{ss} 1\,s max & 24 & 0.76 & 0.56 & 0.03 & $+0.14$ [$-0.06$, $0.33$] & holds \\
 \addlinespace
-N1 & Neighbour: K $\not<$ E & 15 & 1.00 & 0.97 & $8.1\times10^{-5}$ & $+0.00$ [$-0.10$, $0.10$] & holds \\
+N1 & Neighbour: K $\not<$ E & 16 & 1.00 & 0.97 & $4.8\times10^{-5}$ & $+0.00$ [$-0.09$, $0.09$] & holds \\
 N2 & Loss: K $\not<$ E & 8 & 0.82 & 0.61 & 0.004 & $+0.20$ [$-0.05$, $0.45$] & holds \\
 N3 & Delay: S $\not<$ E & 8 & 0.54 & 0.81 & 0.79 & $-0.27$ [$-0.51$, $-0.03$] & \textbf{fails} \\
 N4 & Bursts: E $>$ no-eBPF (1\,s) & 16 & 0.84 & 0.43 & 0.002 & $+0.41$ [$0.22$, $0.61$] & holds \\
@@ -18,5 +18,11 @@ N5 & Bursts: eBPF srtt max $>$ \texttt{ss} 1\,s max & 16 & 0.86 & 0.56 & 0.004 &
 F1 & Memory: K+ $\not<$ E+ & 16 & 1.00 & 1.00 & $3.2\times10^{-5}$ & $+0.00$ [$0.00$, $0.00$] & holds \\
 F2 & I/O: K+ $\not<$ E+ & 16 & 1.00 & 1.00 & $3.2\times10^{-5}$ & $+0.00$ [$0.00$, $0.00$] & holds \\
 F3 & Culprit pod: K $\not<$ E & 16 & 1.00 & 1.00 & $3.2\times10^{-5}$ & $+0.00$ [$0.00$, $0.00$] & holds \\
+\addlinespace
+X1 & Neighbour: K $\not<$ E & 12 & 1.00 & 1.00 & $2.4\times10^{-4}$ & $+0.00$ [$0.00$, $0.00$] & holds \\
+X2 & Loss: K $\not<$ E & 12 & 0.94 & 0.30 & $2.4\times10^{-4}$ & $+0.65$ [$0.48$, $0.82$] & holds \\
+X3 & Delay: S $\not<$ E & 12 & 0.54 & 0.60 & 0.12 & $-0.06$ [$-0.24$, $0.13$] & \textbf{fails} \\
+X4 & Bursts: E $>$ no-eBPF (1\,s) & 12 & 0.61 & 0.58 & 0.50 & $+0.00$ [$-0.11$, $0.11$] & \textbf{fails} \\
+X5 & Bursts: eBPF srtt max $>$ \texttt{ss} 1\,s max & 12 & 0.61 & 0.51 & 0.12 & -- & \textbf{fails} \\
 \bottomrule
 \end{tabular}

@@ -20,9 +20,9 @@ Reproduce with `PYTHONHASHSEED=0 python3 analysis/aws.py .` and `... --window 1`
 | Block | Folder | Runs | Valid | Notes |
 | --- | --- | --- | --- | --- |
 | R, replication | `results-aws/` | 72 | 72 | |
-| N, non-stationary load | `results-aws-ns/` | 48 | 47 | 1 run with a real restart; its rerun comes after Block X |
+| N, non-stationary load | `results-aws-ns/` | 49 | 48 | 1 run with a real restart, rerun after Block X (valid) |
 | F, new faults | `results-aws-new/` | 48 | 48 | |
-| X, Sock Shop | `results-aws-x/` | 48 | *pending* | see Deviations |
+| X, Sock Shop | `results-aws-x/` | 48 | 48 | after the deployment fix; see Deviations |
 
 ## Primary family: Block R (Holm over R1–R5, α = 0.05, 5 s windows)
 
@@ -57,7 +57,7 @@ The load generator ran 1 to 3 replicas (30 users each), changed at random every 
 
 | | Contrast | n | RR a | RR b | Diff. | p | Mixed model [95% CI] |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| N1 | neighbour: K vs E | 15 | 1.00 | 0.97 | +0.03 | 8.1e-5 | 0.00 [−0.10, 0.10] |
+| N1 | neighbour: K vs E | 16 | 1.00 | 0.97 | +0.03 | 4.8e-5 | 0.00 [−0.09, 0.09] |
 | N2 | loss: K vs E | 8 | 0.82 | 0.61 | +0.20 | 0.0039 | +0.20 [−0.05, 0.45] |
 | N3 | delay: S vs E | 8 | 0.54 | 0.81 | −0.27 | 0.79 | −0.27 [−0.51, −0.03] |
 | N4 | bursts: E vs no-eBPF fast | 16 | 0.84 | 0.43 | +0.41 | 0.0019 | +0.41 [0.22, 0.61] |
@@ -86,7 +86,28 @@ The load generator ran 1 to 3 replicas (30 users each), changed at random every 
 
 ### Block X: Sock Shop
 
-Pending. Block X is running at the time of writing.
+| | Contrast | n | RR a | RR b | Diff. | p | Mixed model [95% CI] | Outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| X1 | neighbour 3×100: K vs E | 12 | 1.00 | 1.00 | 0.00 | 2.4e-4 | 0.00 [0.00, 0.00] | holds |
+| X2 | loss 5%: K vs E | 12 | 0.94 | 0.30 | +0.65 | 2.4e-4 | +0.65 [0.48, 0.82] | holds |
+| X3 | delay 50 ms: S vs E | 12 | 0.54 | 0.60 | −0.06 | 0.12 | −0.06 [−0.24, 0.13] | **fails** |
+| X4 | bursts 100×0.5: E vs no-eBPF fast | 12 | 0.61 | 0.58 | +0.03 | 0.50 | 0.00 [−0.11, 0.11] | **fails** |
+| X5 | bursts: eBPF srtt max vs ss1 max | 12 | 0.61 | 0.51 | +0.10 | 0.13 | 0.00 | **fails** |
+
+- **Steady faults.** CPU contention and loss carry over to Sock Shop. For loss the counters are far ahead
+  of eBPF (0.94 against 0.30).
+- **Delay.** It fails again, as in R and N.
+- **Bursts.** The eBPF advantage does **not** carry over. Under the plan's reading, this marks a claim
+  that does not carry over to a second application.
+- **Why bursts fail on Sock Shop.** No source localises network faults well here. The best arm's AC@1
+  for bursts is 0.25, and for steady delay 0.33 (A0). Delay on a victim also raises the RTT seen by its callers
+  (front-end, orders) and by its own database (for example catalogue-db). Ranked by `ebpf_srtt_max_us`,
+  the top service in the 12 burst runs was front-end, carts, orders or catalogue-db, 3 runs each. With
+  10 users, traffic is also much lighter than in Online Boutique, so per-segment RTT has fewer samples.
+- **At 1 s windows.** The results are the same: X1 and X2 hold, X3–X5 fail.
+- **Rankers.** For steady faults, no RCAEval method found eBPF better: BARO and N-Sigma favoured K for
+  neighbour, CIRCA favoured K for loss. For delay and bursts, only ε-Diagnosis favoured E (p = 0.031
+  and 0.023).
 
 ## Exploratory
 
@@ -149,8 +170,8 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
    - Comparing `pods.json` between consecutive runs found no real restart or move in 34 of the 35 runs.
      Those were relabelled valid, and each label keeps `original_valid`, `original_invalid_reason`
      and `revalidated`.
-   - One run had a real restart. It is excluded and rerun after Block X, as the plan's rule for invalid
-     runs says.
+   - One run had a real restart. It is excluded and was rerun after Block X, as the plan's rule for
+     invalid runs says. The rerun is valid.
 2. **Block X deployment fixed before any valid run.**
    - Sock Shop's 2023 manifest uses unpinned `redis:alpine` and `mongo` images. Current Redis could not
      write its snapshots on the read-only root filesystem and refused writes, so sessions failed and

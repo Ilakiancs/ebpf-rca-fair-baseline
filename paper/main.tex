@@ -572,7 +572,8 @@ the main study, aligned to the injection time. Faults were injected on the victi
   throttling (a 5\,MB/s write limit) and a CPU-hungry \emph{culprit} pod pinned to the victim's CPU. For
   these, K+ adds PSI \texttt{memory}/\texttt{io} \texttt{full} and memory-limit events to K, and E+ adds
   off-CPU blocking time and direct-reclaim events to E.
-\item \emph{Block X} (\nAwsX{} runs) replaces Online Boutique with Sock Shop~\cite{sockshop}, a
+\item \emph{Block X} (\nAwsX{} runs; the same faults except the 1$\times$50\% neighbour and the
+  0.25\,s bursts) replaces Online Boutique with Sock Shop~\cite{sockshop}, a
   different application with Java, Go and Node.js services, and four victims (catalogue, carts, user
   and payment).
 \end{itemize}
@@ -591,8 +592,8 @@ otherwise. The mixed model has a random intercept per victim.}
 \begin{itemize}
 \item \emph{Steady CPU and loss faults replicate.} Kernel counters were not worse than eBPF for noisy
   neighbours and loss in Blocks R and N. For loss they were again better (MRR 0.81 versus 0.48 in R).
-\item \emph{The burst advantage replicates.} The eBPF arm beat the best arm without eBPF, including 1\,s
-  polling, in both blocks (MRR 0.81 versus 0.53 in R, 0.84 versus 0.43 in N). The metric-level contrast
+\item \emph{The burst advantage replicates on Online Boutique.} The eBPF arm beat the best arm without
+  eBPF, including 1\,s polling, in Blocks R and N (MRR 0.81 versus 0.53 in R, 0.84 versus 0.43 in N). The metric-level contrast
   R5 also held, but its mixed-model interval includes zero, so it rests partly on which victims are
   sampled.
 \item \emph{The delay result does not replicate.} R3 failed: 5\,s socket polling reached MRR 0.61 against
@@ -608,16 +609,17 @@ otherwise. The mixed model has a random intercept per victim.}
 \end{itemize}
 
 \paragraph{Other rankers.} As planned, we also ran five RCAEval methods (BARO, N-Sigma,
-$\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of Blocks R, N and F. RCD, which needs a
+$\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of all four blocks. RCD, which needs a
 separately patched library, was not run. Most methods performed poorly at 1\,s. BARO, for example,
 placed the victim first in 0.12--0.38 of runs in every condition of Blocks R and N, whatever the arm. The
 contrasts came out as follows:
 \begin{itemize}
-\item \emph{Steady CPU and loss faults.} No method found eBPF significantly better.
-\item \emph{Delay.} Mixed: BARO favoured 5\,s polling and $\epsilon$-Diagnosis favoured eBPF in Block R
-  ($p\leq0.035$); the other methods showed no difference.
+\item \emph{Steady CPU and loss faults.} No method found eBPF significantly better, in any block.
+\item \emph{Delay.} Mixed: BARO favoured 5\,s polling in Block R, and $\epsilon$-Diagnosis favoured eBPF
+  in Blocks R and X ($p\leq0.035$); the other methods showed no difference.
 \item \emph{Bursts.} N-Sigma and $\epsilon$-Diagnosis favoured the eBPF arm over the best arm without it
-  in both blocks ($p\leq0.008$). BARO favoured the arm without eBPF in Block R.
+  in Blocks R and N ($p\leq0.008$). BARO favoured the arm without eBPF in Block R. On Sock Shop, only
+  $\epsilon$-Diagnosis favoured eBPF ($p=0.023$).
 \item \emph{Memory and I/O.} Here the methods disagreed with our ranker. Under BARO and N-Sigma, and
   under CIRCA for I/O, the extended eBPF arm was clearly better than the extended counter arm (\ACone
   0.88--1.00 versus 0.19--0.44; $p\leq0.005$). In the counter arm, these methods were drawn to
@@ -627,12 +629,28 @@ contrasts came out as follows:
 The memory and I/O equivalence of Block F therefore depends on a ranker that handles near-constant
 baselines.
 
-% BLOCKX: one paragraph on Sock Shop, filled from aws_tests.csv once Block X has finished.
+\paragraph{A second application.} On Sock Shop (Block X), the steady-fault results carried over. Counters
+matched eBPF for noisy neighbours (MRR 1.00 each) and were far ahead for loss (0.94 versus 0.30).
+Delay failed again (X3). The burst advantage did \emph{not} carry over: the eBPF arm reached MRR 0.61
+against 0.58 for the best arm without eBPF ($p=0.50$), and the metric-level contrast also failed (X5).
+\begin{itemize}
+\item \emph{No source localised network faults well on Sock Shop.} The best arm placed the burst victim
+  first in only 0.25 of runs.
+\item \emph{Other services' RTT rose as well.} Delay on a victim raised the RTT seen by its callers
+  (front-end, orders) and by its own database. Ranked by eBPF srtt maximum, the top service in the
+  12 burst runs was front-end, carts, orders or catalogue-db, three runs each. This is the
+  caller-propagation effect of \S\ref{sec:rq2}, and here it affected every RTT source alike.
+\item \emph{Traffic was lighter.} With 10 users, Sock Shop's load is much lighter than Online
+  Boutique's, so per-segment RTT had fewer samples.
+\end{itemize}
+eBPF's resolution helps only if the victim's own RTT stands out from its neighbours', and in Sock
+Shop it did not.
 
-\finding{6}{On a two-node x86 cluster, under changing load, and for memory, I/O and culprit faults,
-counters matched eBPF under our ranker for every steady fault except delay, where 5\,s socket polling fell
-behind eBPF. eBPF's advantage on sub-second bursts replicated. For memory and I/O, rankers without a noise
-floor favoured eBPF's off-CPU metrics.}
+\finding{6}{On native x86 hardware, under changing load, in a second application and for memory, I/O
+and culprit faults, counters matched or beat eBPF for CPU contention and loss. For steady delay, 5\,s
+socket polling fell behind eBPF. eBPF's advantage on sub-second bursts replicated on Online Boutique but
+not on Sock Shop, where no source localised network faults well. For memory and I/O, rankers without a
+noise floor favoured eBPF's off-CPU metrics.}
 
 % ======================================================================
 \section{Discussion}

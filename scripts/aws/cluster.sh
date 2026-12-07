@@ -49,7 +49,7 @@ case "${1:-}" in
     start=$(( $(count) + 1 ))
     for i in $(seq "$start" $((start + n - 1))); do
       aws ec2 run-instances --image-id "$ami" --instance-type "$TYPE" --key-name "$KEY" --security-group-ids "$sg" \
-        "${subnet_args[@]}" --metadata-options HttpTokens=required \
+        ${subnet_args[@]+"${subnet_args[@]}"} --metadata-options HttpTokens=required \
         --block-device-mappings 'DeviceName=/dev/sda1,Ebs={VolumeSize=40,VolumeType=gp3,DeleteOnTermination=true}' \
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=ebpf-node$i},{Key=project,Value=$KEY}]" \
         --query 'Instances[0].InstanceId' --output text
