@@ -134,8 +134,8 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
 - **Memory and I/O (F1, F2).** E+ was clearly better than K+ under BARO, N-Sigma and, for I/O, CIRCA:
   AC@1 0.88–1.00 against 0.19–0.44, p ≤ 0.005.
   - In the K+ arm these methods rank near-constant PSI `cpu.full` columns of other services first. For
-    example, N-Sigma's top column was `cpu.full` in all 32 memory and I/O runs, and on another service in
-    22 of them.
+    example, N-Sigma's top column was a PSI CPU column in all 32 memory and I/O runs (`cpu.full` in 27).
+    In 22 of them it belonged to another service.
   - Without a noise floor, small deviations of such columns get large scores. This is the dilution
     effect of the main study.
   - The F1/F2 equivalence therefore holds under our ranker (scorer v3) but is not robust to the ranker.
