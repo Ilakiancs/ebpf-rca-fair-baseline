@@ -4,6 +4,7 @@
 # and a security group named $KEY that allows SSH from this machine and all traffic between members.
 #
 #   cluster.sh up <n>      launch n more nodes (TYPE, default c6i.xlarge, Ubuntu 24.04 x86_64)
+#                          (setup: K3S_SERVER_ARGS adds flags to the k3s server)
 #   cluster.sh setup       copy the code, install tools, form the k3s cluster (first node = server)
 #   cluster.sh sync        copy the code again (results are never overwritten)
 #   cluster.sh fetch       copy the results-aws* folders from the server node back to this machine
@@ -13,6 +14,9 @@ set -euo pipefail
 KEY=${KEY:-ebpf-research}
 TYPE=${TYPE:-c6i.xlarge}
 K3S_VERSION=${K3S_VERSION:-v1.37.3+k3s1}
+# Extra k3s server flags. The scaling test (results-aws-scale) needs room for 500 pods on one node:
+#   K3S_SERVER_ARGS="--kubelet-arg=max-pods=500 --kube-controller-manager-arg=node-cidr-mask-size=22"
+K3S_SERVER_ARGS=${K3S_SERVER_ARGS:-}
 PILOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SSH="ssh -i $HOME/.ssh/$KEY.pem -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$HOME/.ssh/known_hosts_$KEY -o ConnectTimeout=20"
 
@@ -62,7 +66,7 @@ case "${1:-}" in
     wait
     s=$(pub 1)
     $SSH "ubuntu@$s" "command -v k3s >/dev/null || curl -sfL https://get.k3s.io | sudo INSTALL_K3S_VERSION='$K3S_VERSION' \
-      INSTALL_K3S_EXEC='server --write-kubeconfig-mode 644' sh - >/dev/null"
+      INSTALL_K3S_EXEC='server --write-kubeconfig-mode 644 $K3S_SERVER_ARGS' sh - >/dev/null"
     token=$($SSH "ubuntu@$s" sudo cat /var/lib/rancher/k3s/server/node-token)
     # The server's root key lets the experiment runner reach every node.
     $SSH "ubuntu@$s" 'sudo test -f /root/.ssh/id_ed25519 || sudo ssh-keygen -q -t ed25519 -N "" -f /root/.ssh/id_ed25519'

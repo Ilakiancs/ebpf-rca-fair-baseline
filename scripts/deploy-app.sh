@@ -1,10 +1,11 @@
 #!/bin/bash
-# Run inside the VM as root. Deploys the latest Online Boutique release with its Locust load generator.
+# Run inside the VM as root. Deploys the latest Online Boutique release (or TAG, e.g. TAG=v0.10.7) with
+# its Locust load generator.
 set -euo pipefail
 K="k3s kubectl"
 USERS="${USERS:-30}"
 
-TAG=$(curl -s https://api.github.com/repos/GoogleCloudPlatform/microservices-demo/releases/latest | jq -r .tag_name)
+TAG=${TAG:-$(curl -s https://api.github.com/repos/GoogleCloudPlatform/microservices-demo/releases/latest | jq -r .tag_name)}
 echo "Online Boutique release: $TAG"
 echo "$TAG" > /pilot/results/online-boutique-version.txt
 
