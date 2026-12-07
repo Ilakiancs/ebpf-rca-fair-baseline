@@ -1,0 +1,5 @@
+{"fault": "loss", "service": "recommendationservice", "level": "5", "repeat": 3,
+ "inject_time": 1796586590.067057720, "end_time": 1796586680.626135688, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

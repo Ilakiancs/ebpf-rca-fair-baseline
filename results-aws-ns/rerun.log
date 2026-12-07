@@ -1,0 +1,61 @@
+adservice               ip-172-31-15-173
+cartservice             ip-172-31-15-173
+checkoutservice         ip-172-31-6-58
+currencyservice         ip-172-31-15-173
+emailservice            ip-172-31-15-173
+frontend                ip-172-31-6-58
+loadgenerator           ip-172-31-15-173
+paymentservice          ip-172-31-15-173
+productcatalogservice   ip-172-31-6-58
+recommendationservice   ip-172-31-6-58
+redis-cart              ip-172-31-6-58
+shippingservice         ip-172-31-15-173
+[1/48] skip bdelay_productcatalogservice_100x0.5_r2: already done
+[2/48] skip bdelay_currencyservice_100x0.5_r1: already done
+[3/48] skip delay_currencyservice_50_r2: already done
+[4/48] skip loss_recommendationservice_5_r1: already done
+[5/48] skip bdelay_currencyservice_100x0.5_r2: already done
+[6/48] skip neighbor_cartservice_3x100_r2: already done
+[7/48] skip loss_currencyservice_5_r1: already done
+[8/48] skip neighbor_currencyservice_1x50_r2: already done
+[9/48] skip bdelay_recommendationservice_100x0.5_r1: already done
+[10/48] skip bdelay_cartservice_100x0.25_r1: already done
+[11/48] skip neighbor_recommendationservice_3x100_r1: already done
+[12/48] skip bdelay_productcatalogservice_100x0.5_r1: already done
+[13/48] skip loss_productcatalogservice_5_r2: already done
+[14/48] skip delay_productcatalogservice_50_r2: already done
+[15/48] skip neighbor_currencyservice_1x50_r1: already done
+[16/48] skip neighbor_recommendationservice_1x50_r1: already done
+[17/48] skip delay_cartservice_50_r1: already done
+[18/48] skip delay_currencyservice_50_r1: already done
+[19/48] skip delay_cartservice_50_r2: already done
+[20/48] skip neighbor_recommendationservice_1x50_r2: already done
+[21/48] skip bdelay_productcatalogservice_100x0.25_r1: already done
+[22/48] skip loss_recommendationservice_5_r2: already done
+[23/48] skip bdelay_cartservice_100x0.25_r2: already done
+[24/48] skip loss_cartservice_5_r1: already done
+[25/48] skip bdelay_currencyservice_100x0.25_r2: already done
+[26/48] skip delay_productcatalogservice_50_r1: already done
+[27/48] skip neighbor_cartservice_1x50_r2: already done
+[28/48] skip bdelay_recommendationservice_100x0.5_r2: already done
+[29/48] skip delay_recommendationservice_50_r2: already done
+[30/48] skip neighbor_productcatalogservice_1x50_r1: already done
+[31/48] skip neighbor_cartservice_1x50_r1: already done
+[32/48] skip neighbor_currencyservice_3x100_r1: already done
+[33/48] skip bdelay_currencyservice_100x0.25_r1: already done
+[34/48] skip neighbor_currencyservice_3x100_r2: already done
+[35/48] skip bdelay_recommendationservice_100x0.25_r1: already done
+[36/48] skip loss_currencyservice_5_r2: already done
+[37/48] skip delay_recommendationservice_50_r1: already done
+[38/48] skip bdelay_productcatalogservice_100x0.25_r2: already done
+[39/48] skip neighbor_productcatalogservice_3x100_r1: already done
+[40/48] skip bdelay_recommendationservice_100x0.25_r2: already done
+[41/48] skip neighbor_productcatalogservice_3x100_r2: already done
+[42/48] skip neighbor_productcatalogservice_1x50_r2: already done
+[43/48] skip bdelay_cartservice_100x0.5_r2: already done
+[44/48] skip bdelay_cartservice_100x0.5_r1: already done
+[45/48] skip loss_productcatalogservice_5_r1: already done
+[46/48] skip loss_cartservice_5_r2: already done
+[47/48] skip neighbor_recommendationservice_3x100_r2: already done
+[48/48] 20261207-103509_neighbor_cartservice_3x100_r1
+Done: ran 1 of 48 runs (0 flagged invalid) in /pilot/results-aws-ns.

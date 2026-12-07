@@ -1,0 +1,74 @@
+carts           ip-172-31-6-58
+carts-db        ip-172-31-15-173
+catalogue       ip-172-31-15-173
+catalogue-db    ip-172-31-6-58
+front-end       ip-172-31-15-173
+loadgenerator   ip-172-31-15-173
+orders          ip-172-31-6-58
+orders-db       ip-172-31-15-173
+payment         ip-172-31-6-58
+queue-master    ip-172-31-6-58
+rabbitmq        ip-172-31-15-173
+session-db      ip-172-31-6-58
+shipping        ip-172-31-15-173
+user            ip-172-31-15-173
+user-db         ip-172-31-6-58
+[1/48] 20261207-065309_bdelay_user_100x0.5_r3
+  container restarted or moved during run:
+> front-end ip-172-31-15-173 1
+[2/48] 20261207-065710_loss_catalogue_5_r1
+  container restarted or moved during run:
+> front-end ip-172-31-15-173 3
+[3/48] 20261207-070148_neighbor_user_3x100_r1
+  container restarted or moved during run:
+> front-end ip-172-31-15-173 5
+[4/48] 20261207-070703_bdelay_carts_100x0.5_r2
+[1/48] 20261207-071940_bdelay_user_100x0.5_r3
+[2/48] 20261207-072342_loss_catalogue_5_r1
+[3/48] 20261207-072743_neighbor_user_3x100_r1
+[4/48] 20261207-073144_bdelay_carts_100x0.5_r2
+[5/48] 20261207-073545_loss_carts_5_r3
+[6/48] 20261207-073946_loss_payment_5_r1
+[7/48] 20261207-074347_neighbor_payment_3x100_r2
+[8/48] 20261207-074748_delay_payment_50_r3
+[9/48] 20261207-075150_neighbor_catalogue_3x100_r3
+[10/48] 20261207-075550_neighbor_catalogue_3x100_r2
+[11/48] 20261207-075951_bdelay_payment_100x0.5_r1
+[12/48] 20261207-080353_delay_catalogue_50_r1
+[13/48] 20261207-080754_neighbor_catalogue_3x100_r1
+[14/48] 20261207-081155_bdelay_carts_100x0.5_r3
+[15/48] 20261207-081556_neighbor_carts_3x100_r1
+[16/48] 20261207-081957_bdelay_user_100x0.5_r2
+[17/48] 20261207-082358_loss_carts_5_r1
+[18/48] 20261207-082759_neighbor_carts_3x100_r3
+[19/48] 20261207-083201_bdelay_payment_100x0.5_r2
+[20/48] 20261207-083602_delay_user_50_r2
+[21/48] 20261207-084003_loss_payment_5_r3
+[22/48] 20261207-084404_delay_carts_50_r3
+[23/48] 20261207-084805_bdelay_user_100x0.5_r1
+[24/48] 20261207-085207_loss_user_5_r2
+[25/48] 20261207-085608_delay_user_50_r3
+[26/48] 20261207-090009_neighbor_payment_3x100_r3
+[27/48] 20261207-090410_loss_catalogue_5_r2
+[28/48] 20261207-090811_neighbor_user_3x100_r2
+[29/48] 20261207-091212_loss_payment_5_r2
+[30/48] 20261207-091614_delay_carts_50_r2
+[31/48] 20261207-092015_delay_catalogue_50_r2
+[32/48] 20261207-092416_delay_catalogue_50_r3
+[33/48] 20261207-092817_bdelay_catalogue_100x0.5_r3
+[34/48] 20261207-093218_loss_carts_5_r2
+[35/48] 20261207-093619_loss_user_5_r3
+[36/48] 20261207-094021_loss_catalogue_5_r3
+[37/48] 20261207-094422_neighbor_payment_3x100_r1
+[38/48] 20261207-094823_delay_carts_50_r1
+[39/48] 20261207-095224_bdelay_catalogue_100x0.5_r1
+[40/48] 20261207-095625_bdelay_catalogue_100x0.5_r2
+[41/48] 20261207-100026_neighbor_carts_3x100_r2
+[42/48] 20261207-100427_bdelay_carts_100x0.5_r1
+[43/48] 20261207-100829_delay_user_50_r1
+[44/48] 20261207-101230_bdelay_payment_100x0.5_r3
+[45/48] 20261207-101631_delay_payment_50_r1
+[46/48] 20261207-102032_loss_user_5_r1
+[47/48] 20261207-102433_neighbor_user_3x100_r3
+[48/48] 20261207-102834_delay_payment_50_r2
+Done: ran 48 of 48 runs (0 flagged invalid) in /pilot/results-aws-x.

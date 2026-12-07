@@ -1,0 +1,5 @@
+{"fault": "delay", "service": "productcatalogservice", "level": "50", "repeat": 2,
+ "inject_time": 1796592600.456751497, "end_time": 1796592691.029225125, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

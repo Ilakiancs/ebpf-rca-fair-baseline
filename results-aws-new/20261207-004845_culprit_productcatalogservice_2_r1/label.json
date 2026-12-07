@@ -1,0 +1,5 @@
+{"fault": "culprit", "service": "productcatalogservice", "level": "2", "repeat": 1,
+ "inject_time": 1796604620.076142367, "end_time": 1796604711.574762157, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": "noisy"}

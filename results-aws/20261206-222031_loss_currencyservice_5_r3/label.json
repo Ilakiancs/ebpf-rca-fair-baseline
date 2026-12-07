@@ -1,0 +1,5 @@
+{"fault": "loss", "service": "currencyservice", "level": "5", "repeat": 3,
+ "inject_time": 1796595725.998122149, "end_time": 1796595816.577503488, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-15-173", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

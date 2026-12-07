@@ -1,0 +1,5 @@
+{"fault": "neighbor", "service": "productcatalogservice", "level": "3x100", "repeat": 1,
+ "inject_time": 1796623858.196228332, "end_time": 1796623948.811337000, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "N", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": true,
+ "culprit": null}

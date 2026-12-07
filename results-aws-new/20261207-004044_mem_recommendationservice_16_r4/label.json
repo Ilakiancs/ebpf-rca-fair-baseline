@@ -1,0 +1,5 @@
+{"fault": "mem", "service": "recommendationservice", "level": "16", "repeat": 4,
+ "inject_time": 1796604139.094201630, "end_time": 1796604232.883786871, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

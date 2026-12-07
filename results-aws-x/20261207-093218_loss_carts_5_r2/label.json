@@ -1,0 +1,5 @@
+{"fault": "loss", "service": "carts", "level": "5", "repeat": 2,
+ "inject_time": 1796636033.669639965, "end_time": 1796636124.289862627, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "X", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

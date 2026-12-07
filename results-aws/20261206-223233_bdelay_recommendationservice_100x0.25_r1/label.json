@@ -1,0 +1,5 @@
+{"fault": "bdelay", "service": "recommendationservice", "level": "100x0.25", "repeat": 1,
+ "inject_time": 1796596447.357101758, "end_time": 1796596538.980419950, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

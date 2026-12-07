@@ -1,0 +1,8 @@
+microservices-demo 9dff06fae4981921caec6a62393a6ebfce4b3e3f, deployed 2026-12-07T06:49:40Z
+fix 2026-12-07T07:19:40Z, before any valid run: session-db args --save "" --appendonly no (RDB snapshots failed on the read-only root fs); carts-db and orders-db pinned to mongo:3.4 (mongo latest dropped OP_QUERY). The 4 runs made before the fix are in excluded-broken-app/.
+carts-db docker.io/library/mongo@sha256:d314f7eca9d3f825d091b77c40d2f3c9d6fff4de88dde2962527353476f107ba
+catalogue-db docker.io/weaveworksdemos/catalogue-db@sha256:7ba74ec9adf88f6625b8d85d3323d1ee5232b39877e1590021ea485cf9457251
+orders-db docker.io/library/mongo@sha256:d314f7eca9d3f825d091b77c40d2f3c9d6fff4de88dde2962527353476f107ba
+rabbitmq docker.io/library/rabbitmq@sha256:0297618bd60270f03665448b02b3b1110dfc51fae60a3c6804005169f0904dad
+session-db docker.io/library/redis@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434
+user-db docker.io/weaveworksdemos/user-db@sha256:695bc22c11396c7ae747118c56e619f3b3295d9d4cbec999d30230b3f399a389

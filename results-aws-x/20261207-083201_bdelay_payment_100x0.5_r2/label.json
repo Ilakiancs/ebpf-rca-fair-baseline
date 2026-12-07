@@ -1,0 +1,5 @@
+{"fault": "bdelay", "service": "payment", "level": "100x0.5", "repeat": 2,
+ "inject_time": 1796632415.925157543, "end_time": 1796632507.595935690, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "X", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

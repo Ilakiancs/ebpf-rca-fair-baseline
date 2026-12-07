@@ -1,0 +1,5 @@
+{"fault": "delay", "service": "payment", "level": "50", "repeat": 1,
+ "inject_time": 1796638686.267359845, "end_time": 1796638776.855357733, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "X", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

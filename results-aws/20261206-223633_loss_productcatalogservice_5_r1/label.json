@@ -1,0 +1,5 @@
+{"fault": "loss", "service": "productcatalogservice", "level": "5", "repeat": 1,
+ "inject_time": 1796596687.762026851, "end_time": 1796596778.326099291, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

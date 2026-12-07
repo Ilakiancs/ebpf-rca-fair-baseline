@@ -1,0 +1,20 @@
+{
+ "fault": "delay",
+ "service": "recommendationservice",
+ "level": "50",
+ "repeat": 1,
+ "inject_time": 1796623377.1522348,
+ "end_time": 1796623467.7141867,
+ "baseline_s": 90,
+ "valid": true,
+ "invalid_reason": "",
+ "block": "N",
+ "node": "ip-172-31-6-58",
+ "nodes": 2,
+ "tick_s": 1,
+ "shaped_load": true,
+ "culprit": null,
+ "original_valid": false,
+ "original_invalid_reason": "container restarted or moved during run",
+ "revalidated": "the restart check counted the load generator's pods, which Block N scales on purpose; pods.json of the next run shows no restart or move of any application pod"
+}

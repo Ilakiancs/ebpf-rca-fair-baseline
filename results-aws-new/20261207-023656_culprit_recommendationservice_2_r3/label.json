@@ -1,0 +1,5 @@
+{"fault": "culprit", "service": "recommendationservice", "level": "2", "repeat": 3,
+ "inject_time": 1796611111.427961684, "end_time": 1796611202.934693154, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": "noisy"}

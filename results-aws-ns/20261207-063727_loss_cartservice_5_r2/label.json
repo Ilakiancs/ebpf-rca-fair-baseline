@@ -1,0 +1,20 @@
+{
+ "fault": "loss",
+ "service": "cartservice",
+ "level": "5",
+ "repeat": 2,
+ "inject_time": 1796625541.9072306,
+ "end_time": 1796625632.493321,
+ "baseline_s": 90,
+ "valid": true,
+ "invalid_reason": "",
+ "block": "N",
+ "node": "ip-172-31-15-173",
+ "nodes": 2,
+ "tick_s": 1,
+ "shaped_load": true,
+ "culprit": null,
+ "original_valid": false,
+ "original_invalid_reason": "container restarted or moved during run",
+ "revalidated": "the restart check counted the load generator's pods, which Block N scales on purpose; pods.json of the next run shows no restart or move of any application pod"
+}

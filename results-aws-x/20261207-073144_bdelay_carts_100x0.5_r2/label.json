@@ -1,0 +1,5 @@
+{"fault": "bdelay", "service": "carts", "level": "100x0.5", "repeat": 2,
+ "inject_time": 1796628799.257478986, "end_time": 1796628890.902977241, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "X", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

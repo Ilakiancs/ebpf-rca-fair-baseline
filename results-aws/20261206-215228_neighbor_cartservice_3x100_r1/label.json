@@ -1,0 +1,5 @@
+{"fault": "neighbor", "service": "cartservice", "level": "3x100", "repeat": 1,
+ "inject_time": 1796594042.968199666, "end_time": 1796594133.591433308, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-15-173", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

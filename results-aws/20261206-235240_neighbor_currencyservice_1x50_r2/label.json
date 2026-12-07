@@ -1,0 +1,5 @@
+{"fault": "neighbor", "service": "currencyservice", "level": "1x50", "repeat": 2,
+ "inject_time": 1796601255.075969227, "end_time": 1796601345.707994409, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "R", "node": "ip-172-31-15-173", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

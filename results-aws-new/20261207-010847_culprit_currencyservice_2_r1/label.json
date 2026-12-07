@@ -1,0 +1,5 @@
+{"fault": "culprit", "service": "currencyservice", "level": "2", "repeat": 1,
+ "inject_time": 1796605822.125073070, "end_time": 1796605913.452357161, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-15-173", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": "noisy"}

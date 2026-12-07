@@ -1,0 +1,5 @@
+{"fault": "mem", "service": "currencyservice", "level": "16", "repeat": 3,
+ "inject_time": 1796606543.383022967, "end_time": 1796606634.932663961, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-15-173", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

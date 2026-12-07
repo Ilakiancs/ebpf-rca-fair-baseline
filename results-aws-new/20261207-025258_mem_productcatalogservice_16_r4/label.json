@@ -1,0 +1,5 @@
+{"fault": "mem", "service": "productcatalogservice", "level": "16", "repeat": 4,
+ "inject_time": 1796612073.101624648, "end_time": 1796612166.900350748, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "F", "node": "ip-172-31-6-58", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null}

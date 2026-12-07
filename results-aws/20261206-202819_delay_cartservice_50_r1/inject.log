@@ -1,0 +1,1 @@
+qdisc netem 8006: root refcnt 5 limit 1000 delay 50ms
