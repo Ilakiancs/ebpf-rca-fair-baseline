@@ -11,19 +11,29 @@ baseline is the best telemetry that needs no eBPF: PSI, cgroup `cpu.stat`, per-n
 `ss` polling. Every source is recorded in every run, so each telemetry arm is a column subset of one dataset
 and all arms are ranked by the same method.
 
-**Main results.** For CPU contention and for steady packet loss and delay, a non-eBPF interface matched or
-beat eBPF. For delay bursts shorter than the polling interval, eBPF was clearly better, even against 1 s
-polling, in a pre-registered experiment. Adding metrics to a max-over-metrics ranker can hide a perfect
-signal (telemetry dilution).
+**Main results.**
+
+- **CPU contention and packet loss.** A non-eBPF interface matched or beat eBPF in every setting: a
+  single-node VM, a two-node x86 cluster, changing load, and a second application (Sock Shop).
+- **Steady delay.** Polled socket RTT beat eBPF on the VM but fell behind it on native hardware.
+- **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling. This was pre-registered
+  and replicated on the cluster with Online Boutique, but not with Sock Shop, where no source localised
+  network faults well.
+- **Fragile comparisons.** Adding metrics to a max-over-metrics ranker can hide a perfect signal
+  (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
+  looks better.
+- **Cost.** A production-style 1 s netlink poller used 1.6–6.9 times the CPU of a CO-RE eBPF collector,
+  more as pods are added.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `collector/` | `collector.py` (records every source every 5 s), `kernel_probes.bt` (bpftrace probes), `overhead_load.py` (cost experiment) |
+| `collector/` | `collector.py` (records every source every 5 s; VM), `collector2.py` (1 s rows; AWS), `kernel_probes.bt` (bpftrace probes), `core/` (CO-RE libbpf collector and netlink `sock_diag` poller), `overhead_load.py` (cost experiments) |
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
-| `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`) |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, cost analysis |
+| `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
+| `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh` |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |
@@ -36,6 +46,15 @@ signal (telemetry dilution).
 | Burst pilot (RQ4) | `results-burst/` | 48 |
 | Burst confirmation, pre-registered (RQ4) | `results-confirm/` | 32 |
 | Cost of each source, pre-registered (RQ5) | `results-overhead/` | 30 |
+| Cost experiment 2: netlink poller and CO-RE collector, pre-registered (RQ5) | `results-overhead2/` | 80 |
+| Replication on a two-node x86 cluster, pre-registered (RQ6) | `results-aws/` | 72 |
+| Same, under changing load (RQ6) | `results-aws-ns/` | 48 |
+| Memory, I/O and culprit faults (RQ6) | `results-aws-new/` | 48 |
+| Second application, Sock Shop (RQ6) | `results-aws-x/` | 48 |
+| Cost scaling with pod count, registered on [OSF](https://osf.io/krxqt) (RQ5) | `results-aws-scale/` | 96 |
+
+The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
+deviation from the plan.
 
 Runs flagged invalid (failed injection or a container restart) are kept, with `"valid": false` in
 `label.json`, and skipped by the analysis.
@@ -88,6 +107,27 @@ limactl shell ebpf-pilot -- sudo env PILOT=confirm /pilot/scripts/run_pilot.sh
 
 ```bash
 limactl shell ebpf-pilot -- sudo /pilot/scripts/run_overhead.sh
+```
+
+### On AWS
+
+The replication used two `c6i.xlarge` instances and the scaling test one `c6i.2xlarge` (ap-south-1,
+Ubuntu 24.04). `scripts/aws/cluster.sh` needs the AWS CLI, an EC2 key pair and a security group named
+after `KEY` (default `ebpf-research`); see the comments at its top.
+
+```bash
+scripts/aws/cluster.sh up 2 && scripts/aws/cluster.sh setup
+```
+
+On the first node, as root, `BLOCK=R /pilot/scripts/aws/run_cluster.sh` runs one block (R, N, F or X;
+X needs `deploy-sockshop.sh` first). Then copy the results back and stop paying:
+
+```bash
+scripts/aws/cluster.sh fetch && scripts/aws/cluster.sh down
+```
+
+```bash
+python3 analysis/aws.py . && python3 analysis/aws_tex.py .
 ```
 
 ## Citation

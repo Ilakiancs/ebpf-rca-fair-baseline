@@ -698,8 +698,8 @@ The main study used one application on a single-node cluster in a virtual machin
 under binary translation. The replication (\S\ref{sec:rq6}) addresses this in part: two native x86 nodes,
 changing load, three further fault classes and a second application. It confirmed the equivalences that
 are mechanistic (PSI and run-queue probes measure the same waiting time; the \texttt{snmp} counter and the
-tracepoint count the same retransmissions) and the burst advantage, and it overturned the arm-level delay
-result. Two small cloud instances are still far from a production cluster: we did not test tens of nodes,
+tracepoint count the same retransmissions) and the burst advantage on Online Boutique. It also overturned
+the arm-level delay result, and the burst advantage did not carry over to the second application. Two small cloud instances are still far from a production cluster: we did not test tens of nodes,
 service meshes, or real incidents. Besides our ranker, we tested six RCAEval methods, three of them causal
 (\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data, so the comparison does not
 settle how causal discovery would use eBPF's resolution. We did not test learned, multi-modal RCA
