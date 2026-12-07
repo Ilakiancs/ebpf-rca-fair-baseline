@@ -1,0 +1,174 @@
+Online Boutique release: v0.10.7
+deployment.apps/adservice created
+service/adservice created
+serviceaccount/adservice created
+deployment.apps/shippingservice created
+service/shippingservice created
+serviceaccount/shippingservice created
+deployment.apps/checkoutservice created
+service/checkoutservice created
+serviceaccount/checkoutservice created
+deployment.apps/currencyservice created
+service/currencyservice created
+serviceaccount/currencyservice created
+deployment.apps/emailservice created
+service/emailservice created
+serviceaccount/emailservice created
+deployment.apps/productcatalogservice created
+service/productcatalogservice created
+serviceaccount/productcatalogservice created
+deployment.apps/frontend created
+service/frontend created
+service/frontend-external created
+serviceaccount/frontend created
+deployment.apps/recommendationservice created
+service/recommendationservice created
+serviceaccount/recommendationservice created
+deployment.apps/loadgenerator created
+serviceaccount/loadgenerator created
+deployment.apps/cartservice created
+service/cartservice created
+serviceaccount/cartservice created
+deployment.apps/redis-cart created
+service/redis-cart created
+deployment.apps/paymentservice created
+service/paymentservice created
+serviceaccount/paymentservice created
+deployment.apps/loadgenerator env updated
+Waiting for all pods (first pull takes a few minutes)...
+deployment.apps/adservice condition met
+deployment.apps/cartservice condition met
+deployment.apps/checkoutservice condition met
+deployment.apps/currencyservice condition met
+deployment.apps/emailservice condition met
+deployment.apps/frontend condition met
+deployment.apps/loadgenerator condition met
+deployment.apps/paymentservice condition met
+deployment.apps/productcatalogservice condition met
+deployment.apps/recommendationservice condition met
+deployment.apps/redis-cart condition met
+deployment.apps/shippingservice condition met
+NAME                                     READY   STATUS        RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+adservice-84b79f4569-mjvfk               1/1     Running       0          3m31s   10.42.0.10   ip-172-31-18-73   <none>           <none>
+cartservice-574c7f4cdd-wdlvm             1/1     Running       0          3m30s   10.42.0.19   ip-172-31-18-73   <none>           <none>
+checkoutservice-7ddc4696cf-46kpf         1/1     Running       0          3m31s   10.42.0.12   ip-172-31-18-73   <none>           <none>
+currencyservice-6478b9fcf7-lrjvj         1/1     Running       0          3m31s   10.42.0.13   ip-172-31-18-73   <none>           <none>
+emailservice-59d546db77-b7mcr            1/1     Running       0          3m31s   10.42.0.15   ip-172-31-18-73   <none>           <none>
+frontend-54b9f9678-vhndz                 1/1     Running       0          3m31s   10.42.0.16   ip-172-31-18-73   <none>           <none>
+loadgenerator-6b5f86bb8d-4ndzk           1/1     Running       0          3m29s   10.42.0.22   ip-172-31-18-73   <none>           <none>
+loadgenerator-9878487f4-cd2cs            1/1     Terminating   0          3m30s   10.42.0.18   ip-172-31-18-73   <none>           <none>
+paymentservice-78478447c-wkrsw           1/1     Running       0          3m30s   10.42.0.21   ip-172-31-18-73   <none>           <none>
+productcatalogservice-99c4c7c7f-p7drj    1/1     Running       0          3m31s   10.42.0.14   ip-172-31-18-73   <none>           <none>
+recommendationservice-59654c7cb9-lqpn8   1/1     Running       0          3m30s   10.42.0.17   ip-172-31-18-73   <none>           <none>
+redis-cart-6fdc7894b7-mnnvn              1/1     Running       0          3m30s   10.42.0.20   ip-172-31-18-73   <none>           <none>
+shippingservice-57457d4b97-jdbcw         1/1     Running       0          3m31s   10.42.0.11   ip-172-31-18-73   <none>           <none>
+If a pod shows 'exec format error', that image has no arm64 build; see README.
+scaling idle pods to 200
+[1/96] 20261207-110547_ss5_i200_r1
+[2/96] 20261207-110658_counters_i200_r1
+[3/96] 20261207-110808_sockdiag5_i200_r1
+[4/96] 20261207-110920_ss1_i200_r1
+[5/96] 20261207-111030_ebpf_i200_r1
+[6/96] 20261207-111153_sockdiag1_i200_r1
+[7/96] 20261207-111304_ebpf_core_i200_r1
+[8/96] 20261207-111416_none_i200_r1
+scaling idle pods to 0
+[9/96] 20261207-111606_ebpf_core_i0_r1
+[10/96] 20261207-111716_sockdiag1_i0_r1
+[11/96] 20261207-111826_ebpf_i0_r1
+[12/96] 20261207-111949_sockdiag5_i0_r1
+[13/96] 20261207-112059_ss5_i0_r1
+[14/96] 20261207-112209_ss1_i0_r1
+[15/96] 20261207-112319_none_i0_r1
+[16/96] 20261207-112430_counters_i0_r1
+scaling idle pods to 400
+[17/96] 20261207-112652_sockdiag1_i400_r1
+[18/96] 20261207-112806_sockdiag5_i400_r1
+[19/96] 20261207-112919_ss5_i400_r1
+[20/96] 20261207-113029_ss1_i400_r1
+[21/96] 20261207-113141_none_i400_r1
+[22/96] 20261207-113251_ebpf_i400_r1
+[23/96] 20261207-113414_counters_i400_r1
+[24/96] 20261207-113525_ebpf_core_i400_r1
+scaling idle pods to 100
+[25/96] 20261207-113722_sockdiag1_i100_r1
+[26/96] 20261207-113833_ebpf_core_i100_r1
+[27/96] 20261207-113944_none_i100_r1
+[28/96] 20261207-114054_counters_i100_r1
+[29/96] 20261207-114205_ss1_i100_r1
+[30/96] 20261207-114315_ss5_i100_r1
+[31/96] 20261207-114425_ebpf_i100_r1
+[32/96] 20261207-114548_sockdiag5_i100_r1
+scaling idle pods to 400
+[33/96] 20261207-114759_sockdiag5_i400_r2
+[34/96] 20261207-114912_sockdiag1_i400_r2
+[35/96] 20261207-115025_none_i400_r2
+[36/96] 20261207-115135_ss1_i400_r2
+[37/96] 20261207-115248_ss5_i400_r2
+[38/96] 20261207-115358_ebpf_core_i400_r2
+[39/96] 20261207-115511_counters_i400_r2
+[40/96] 20261207-115621_ebpf_i400_r2
+scaling idle pods to 200
+[41/96] 20261207-115825_ebpf_i200_r2
+[42/96] 20261207-115947_sockdiag5_i200_r2
+[43/96] 20261207-120059_sockdiag1_i200_r2
+[44/96] 20261207-120211_ebpf_core_i200_r2
+[45/96] 20261207-120322_none_i200_r2
+[46/96] 20261207-120433_counters_i200_r2
+[47/96] 20261207-120543_ss1_i200_r2
+[48/96] 20261207-120654_ss5_i200_r2
+scaling idle pods to 0
+[49/96] 20261207-120844_ss5_i0_r2
+[50/96] 20261207-120954_none_i0_r2
+[51/96] 20261207-121104_sockdiag5_i0_r2
+[52/96] 20261207-121215_sockdiag1_i0_r2
+[53/96] 20261207-121325_ebpf_core_i0_r2
+[54/96] 20261207-121436_counters_i0_r2
+[55/96] 20261207-121546_ss1_i0_r2
+[56/96] 20261207-121656_ebpf_i0_r2
+scaling idle pods to 100
+[57/96] 20261207-121900_ebpf_i100_r2
+[58/96] 20261207-122022_ss5_i100_r2
+[59/96] 20261207-122133_sockdiag1_i100_r2
+[60/96] 20261207-122244_ebpf_core_i100_r2
+[61/96] 20261207-122354_counters_i100_r2
+[62/96] 20261207-122505_none_i100_r2
+[63/96] 20261207-122615_ss1_i100_r2
+[64/96] 20261207-122725_sockdiag5_i100_r2
+scaling idle pods to 0
+[65/96] 20261207-122911_ss1_i0_r3
+[66/96] 20261207-123021_none_i0_r3
+[67/96] 20261207-123132_ebpf_core_i0_r3
+[68/96] 20261207-123242_ebpf_i0_r3
+[69/96] 20261207-123404_ss5_i0_r3
+[70/96] 20261207-123514_sockdiag1_i0_r3
+[71/96] 20261207-123625_sockdiag5_i0_r3
+[72/96] 20261207-123735_counters_i0_r3
+scaling idle pods to 400
+[73/96] 20261207-123955_ss1_i400_r3
+[74/96] 20261207-124107_none_i400_r3
+[75/96] 20261207-124218_counters_i400_r3
+[76/96] 20261207-124328_ebpf_core_i400_r3
+[77/96] 20261207-124440_sockdiag5_i400_r3
+[78/96] 20261207-124553_sockdiag1_i400_r3
+[79/96] 20261207-124706_ebpf_i400_r3
+[80/96] 20261207-124829_ss5_i400_r3
+scaling idle pods to 100
+[81/96] 20261207-125026_ebpf_i100_r3
+[82/96] 20261207-125148_sockdiag1_i100_r3
+[83/96] 20261207-125259_ss1_i100_r3
+[84/96] 20261207-125409_none_i100_r3
+[85/96] 20261207-125519_ss5_i100_r3
+[86/96] 20261207-125630_ebpf_core_i100_r3
+[87/96] 20261207-125740_counters_i100_r3
+[88/96] 20261207-125851_sockdiag5_i100_r3
+scaling idle pods to 200
+[89/96] 20261207-130042_sockdiag5_i200_r3
+[90/96] 20261207-130154_ss5_i200_r3
+[91/96] 20261207-130304_ebpf_i200_r3
+[92/96] 20261207-130427_counters_i200_r3
+[93/96] 20261207-130537_ss1_i200_r3
+[94/96] 20261207-130648_ebpf_core_i200_r3
+[95/96] 20261207-130759_none_i200_r3
+[96/96] 20261207-130909_sockdiag1_i200_r3
+Done: 96 runs in /pilot/results-aws-scale

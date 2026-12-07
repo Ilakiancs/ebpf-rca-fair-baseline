@@ -1,5 +1,7 @@
-% Written by hand from results-overhead/summary.csv (analysis/overhead.py) and results-overhead2/
-% (analysis/overhead2.py: summary.csv, tests.csv, questions.csv); keep them in step.
+% Written by hand from results-overhead/summary.csv (analysis/overhead.py), results-overhead2/
+% (analysis/overhead2.py: summary.csv, tests.csv, questions.csv) and results-aws-scale/ (analysis/scaling.py:
+% slopes.csv, tests.csv, crossover.csv; analysis/scaling_explore.py: explore.csv, sockdiag_polls.csv);
+% keep them in step.
 To measure what each source costs, we ran each one alone, polling every pod as our collector does, for
 120\,s under the same workload and without faults, in six randomised blocks of the five configurations
 (pre-registered; 30 runs). We recorded the CPU time of the source and of the processes it spawns, the
@@ -48,7 +50,7 @@ all four registered hypotheses held after Holm correction:
 \end{itemize}
 The better poller narrowed the gap to eBPF but did not close it. At 1\,s it cost 1.6 [1.4, 1.9] times the
 CO-RE collector with 12 pods, and 6.9 [6.7, 7.2] times with 92 pods. The ratio grows because each poll
-enters every pod's namespace and dumps its socket table: every additional idle pod added 0.10\% of a core
+enters every pod's namespace and runs a socket dump there: every additional idle pod added 0.10\% of a core
 to the poller and 0.004\% to either eBPF collector. Polling every 5\,s was the cheapest RTT source with 12
 pods (0.36 times the CO-RE collector) and lost that lead by 92 pods (1.47 times). An unrelated job ran on
 the host during the first 8 of the 80 runs; excluding those runs changed no test result.
@@ -61,12 +63,54 @@ of 90\,s, and the change in node utilisation relative to no collection, at 12 an
 \resizebox{\columnwidth}{!}{\input{tables/overhead2.tex}}
 \end{table}
 
+Both cost experiments ran on the arm64 virtual machine, and the per-pod costs came from only two pod
+counts. A third test, registered on OSF before its node was launched (\url{https://osf.io/krxqt}),
+measured how the cost grows on native hardware. It used one \texttt{c6i.2xlarge} node (8 vCPU, x86-64,
+Linux~7.0) running Online Boutique with 30 users, as before. It added 0, 100, 200 or 400 idle pods and
+ran the eight modes three times each for 60\,s, in random order (96 runs).
+Table~\ref{tab:scaling} reports the results. Both registered hypotheses held after Holm correction: the
+cost per pod of the sock\_diag poller was larger than that of the CO-RE collector at 1\,s (difference
+0.22\% of a core per pod, $p=2\times10^{-5}$) and at 5\,s (0.10, $p<10^{-40}$).
+\begin{itemize}
+\item \emph{eBPF grew slowly.} Each idle pod added 0.0055\% of a core to the CO-RE collector, which
+  cost 3.0\% of a core with 412 pods on the node.
+\item \emph{Polling grew about 20 times faster.} Each idle pod added 0.11\% of a core to the
+  sock\_diag poller at 5\,s, which reached 44\% of a core at 412 pods. With the application alone,
+  it already cost 1.5 times the CO-RE collector. The registered crossover lay below zero idle pods
+  (bootstrap 95\% interval $[-4.1,-3.3]$), so on this node the 5\,s poller was never the cheaper
+  source, unlike on the virtual machine.
+\item \emph{1\,s polling hit a ceiling.} Between 0 and 100 idle pods, the 1\,s poller's cost grew by
+  0.50\% of a core per pod. From 200 idle pods it used a full core: as a single thread it could no
+  longer finish a cycle within 1\,s, and at 412 pods it completed one poll every 2\,s. Its linear
+  slope in Table~\ref{tab:scaling} therefore understates the growth. \texttt{ss} polling behaved
+  the same way.
+\end{itemize}
+The per-pod cost of polling was about five times the estimate from the virtual machine; for eBPF it was
+1.4 times. Almost all of the poller's time was kernel time, about 5\,ms per namespace per poll at every
+pod count (1.1--1.6\,ms on the virtual machine), even though idle pods hold no sockets. This suggests
+that each dump walks node-wide socket tables rather than only the namespace's own sockets; we did not
+isolate the cause. Relative to no collection, the 1\,s pollers added about 13 percentage points of node
+utilisation at 200 or more idle pods (one of eight cores), and the eBPF collectors at most 0.9.
+Median frontend latency changed by at most 0.6\,ms in any configuration.
+
+\begin{table}[t]
+\caption{Cost scaling on one x86 node: mean source CPU, including BPF program run time, over 3 runs of
+60\,s with 12 application pods plus $n$ idle pods, and the OLS slope per idle pod. The 1\,s pollers
+saturate one core from $n=200$, so their linear slopes are underestimates.}
+\label{tab:scaling}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/scaling.tex}}
+\end{table}
+
 Two caveats remain. BPF run time excludes the cost of dispatching to the programs, so the eBPF figures
 are lower bounds. Idle pods add namespaces and cgroups but no traffic, so they measure the fixed per-pod
-cost. Within these limits, the extra resolution needed for transients is not free for polling: matching
-eBPF's view of transients by polling faster costs more CPU than the eBPF probes that already outperform
-it, and the gap widens with the number of pods.
+cost, and the absolute values differed between our two machines. Within these limits, the extra
+resolution needed for transients is not free for polling: matching eBPF's view of transients by polling
+faster costs more CPU than the eBPF probes that already outperform it, and the gap widens with the number
+of pods until the poller can no longer keep its interval.
 
 \finding{5}{Kernel counters cost almost nothing. Fine-grained socket polling is not cheaper than eBPF:
-even a production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF collector,
-growing with the number of pods, and polling still localised transients less well.}
+even a production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF collector.
+On native hardware the poller's cost per pod grew about 20 (at 5\,s) to 90 (at 1\,s) times faster than
+eBPF's, and at 1\,s it saturated a core at a few hundred pods. Polling still localised transients less
+well.}

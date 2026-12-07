@@ -64,7 +64,8 @@ well. Such comparisons are also fragile: under max-over-metrics ranking, adding 
 accuracy from 1.00 to 0.08 while a perfect signal remained present (\emph{telemetry dilution}); the
 anomaly scorer could reverse which source appeared better; and for memory and I/O faults the verdict
 depended on the ranker. eBPF was also cheaper than the polling needed to match its resolution: a
-production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF collector. In our
+production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF collector, and on an
+x86 node its cost per pod grew at least 40 times faster, saturating a core at a few hundred pods. In our
 settings, eBPF's value for root-cause analysis lay mainly in temporal resolution, not in access to
 otherwise unavailable kernel state. We release all code, data and pre-registrations.
 \end{abstract}
@@ -680,7 +681,8 @@ measuring off-CPU waits that PSI does not account for, and capturing events shor
 polling interval. Our confirmation experiment demonstrates the last of these directly: for sub-second
 delay bursts, eBPF outperformed even 1\,s polling. Operators who need to diagnose transient faults,
 such as brief congestion or periodic stalls, therefore have a concrete reason to deploy eBPF probes, which
-in our measurements were also cheaper than the fast polling that would otherwise be needed; operators
+in our measurements were also cheaper than the fast polling that would otherwise be needed, increasingly
+so on nodes with many pods; operators
 concerned with sustained faults can rely on counters that cost almost nothing.
 
 \paragraph{Implications for research on telemetry.}
@@ -719,9 +721,10 @@ with a third-party registry, so their timing cannot be verified independently. T
 pushed to the public repository before its first run, and the cost-scaling test was registered on OSF
 (\url{https://osf.io/krxqt}) before its node was launched. Finally, the RTT probe
 attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose signature is not a stable
-interface, which is a practical cost of eBPF that counters and \texttt{ss} do not share. Our cost measurements (\S\ref{sec:rq5}) cover CPU time
-on one host whose load varied during the experiment; they establish the order of costs, not portable
-absolute values.
+interface, which is a practical cost of eBPF that counters and \texttt{ss} do not share. Our cost
+measurements (\S\ref{sec:rq5}) cover CPU time on two machines, one of whose load varied during the
+experiment. The per-pod cost of polling differed by a factor of about five between them while the order
+of the sources did not, so they establish the order of costs, not portable absolute values.
 
 % ======================================================================
 \section{Related Work}
@@ -758,7 +761,7 @@ never improved the localisation of the faulty service; the advantages reported f
 measured against application metrics, which for these faults are a weak baseline. Steady delay was the
 one steady fault where eBPF's in-kernel RTT outperformed polling on native hardware. For delay bursts
 shorter than the polling interval, eBPF gave a large benefit that persisted against 1\,s polling, at a
-lower CPU cost than that polling, and replicated on the cluster, but it vanished in an application where
+lower CPU cost than that polling and one that barely grew with the number of pods, and replicated on the cluster, but it vanished in an application where
 no source separated the victim from its callers. eBPF's value for RCA therefore lies mainly in temporal
 resolution rather than in access to otherwise unavailable kernel state, and only where the victim's own
 signal stands out. Comparisons between telemetry sources are themselves fragile: max-over-metrics rankers

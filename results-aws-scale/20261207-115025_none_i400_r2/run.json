@@ -1,0 +1,14 @@
+{
+  "mode": "none",
+  "repeat": 2,
+  "idle_pods": 400,
+  "pods": 412,
+  "node_busy_frac": 0.10137358554656815,
+  "cost": {
+    "mode": "none",
+    "seconds": 60.0,
+    "user_s": 0.00003200000000000078,
+    "sys_s": 0.000004999999999999796,
+    "window_s": 60.0
+  }
+}

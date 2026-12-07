@@ -1,0 +1,8 @@
+node: c6i.2xlarge, 8 vCPU, 15 GiB
+kernel: 7.0.0-1021-aws
+k3s: k3s version v1.37.3+k3s1 (77c47460)
+max pods: 500
+pod CIDR: 10.42.0.0/22
+online boutique: v0.10.7, 30 users
+started: 2026-12-07T11:04:55Z
+finished: 2026-12-07T13:10:22Z

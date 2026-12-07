@@ -23,7 +23,9 @@ and all arms are ranked by the same method.
   (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
   looks better.
 - **Cost.** A production-style 1 s netlink poller used 1.6–6.9 times the CPU of a CO-RE eBPF collector,
-  more as pods are added.
+  more as pods are added. On an 8-vCPU x86 node its cost per pod grew at least 40 times faster than
+  eBPF's (0.0055% of a core per pod), and from 200 idle pods it used a full core and could no longer
+  poll every second. Even at 5 s the poller cost more than eBPF at every pod count tested.
 
 ## Repository layout
 
@@ -33,7 +35,7 @@ and all arms are ranked by the same method.
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
 | `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh` |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`) |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |
@@ -128,6 +130,17 @@ scripts/aws/cluster.sh fetch && scripts/aws/cluster.sh down
 
 ```bash
 python3 analysis/aws.py . && python3 analysis/aws_tex.py .
+```
+
+For the scaling test, launch one larger node with room for 500 pods, run `scripts/aws/run_scale.sh` on it
+as root, fetch `results-aws-scale/`, and analyse it:
+
+```bash
+TYPE=c6i.2xlarge K3S_SERVER_ARGS="--kubelet-arg=max-pods=500 --kube-controller-manager-arg=node-cidr-mask-size=22" scripts/aws/cluster.sh up 1
+```
+
+```bash
+python3 analysis/scaling.py results-aws-scale --tex paper/tables/scaling.tex && python3 analysis/scaling_explore.py results-aws-scale results-overhead2
 ```
 
 ## Citation

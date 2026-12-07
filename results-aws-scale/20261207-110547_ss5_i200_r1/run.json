@@ -1,0 +1,15 @@
+{
+  "mode": "ss5",
+  "repeat": 1,
+  "idle_pods": 200,
+  "pods": 212,
+  "node_busy_frac": 0.11912363987732638,
+  "cost": {
+    "mode": "ss5",
+    "seconds": 60.0,
+    "ss_calls": 2544,
+    "user_s": 1.6221809999999999,
+    "sys_s": 15.277485,
+    "window_s": 60.0
+  }
+}
