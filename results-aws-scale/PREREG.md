@@ -3,6 +3,9 @@
 Written 2026-12-07, before the test node was launched and before any run. The analysis
 (`analysis/scaling.py`) is committed with this file.
 
+Registered on OSF at 2026-12-07 07:24:04 UTC, before the test node was launched:
+<https://osf.io/krxqt>.
+
 ## Question
 
 Cost experiment 2 (`results-overhead2/`) measured each collector at two pod counts, 12 and 92, on the
