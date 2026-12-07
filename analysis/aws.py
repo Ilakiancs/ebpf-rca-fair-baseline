@@ -53,10 +53,16 @@ TESTS = ([("R" + i, "results-aws", f, a, b, k) for i, f, a, b, k in CORE]
          + [("X" + i, "results-aws-x", f, a, b, k) for i, f, a, b, k in CORE])
 
 
+def metrics_path(run_dir):
+    """metrics.csv, or metrics.csv.gz as stored in the repository."""
+    p = os.path.join(run_dir, "metrics.csv")
+    return p if os.path.exists(p) else p + ".gz"
+
+
 def windowed(run_dir, window):
     with open(os.path.join(run_dir, "label.json")) as f:
         label = json.load(f)
-    df = pd.read_csv(os.path.join(run_dir, "metrics.csv"))
+    df = pd.read_csv(metrics_path(run_dir))
     extra = {}
     if label["fault"] == "culprit":  # descriptive: is the culprit's CPU use visible?
         c = df[(df["service"] == "noisy") & (df["metric"] == "cpu_usage")]
@@ -76,7 +82,7 @@ def per_run(root, window):
     rows, arm_rows = [], []
     for name in sorted(os.listdir(root)):
         d = os.path.join(root, name)
-        if not os.path.exists(os.path.join(d, "label.json")) or not os.path.exists(os.path.join(d, "metrics.csv")):
+        if not os.path.exists(os.path.join(d, "label.json")) or not os.path.exists(metrics_path(d)):
             continue
         label, wide, extra = windowed(d, window)
         if not label.get("valid", True):

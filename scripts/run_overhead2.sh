@@ -4,6 +4,8 @@
 # `make -C /pilot/collector/core`.
 #
 #   REPEATS=5 DUR=90 IDLE=80 ./run_overhead2.sh      (~2.5 h)
+# Scaling test (results-aws-scale/PREREG.md), on one large AWS node:
+#   IDLE_LEVELS="0 100 200 400" REPEATS=3 DUR=60 OUT=/pilot/results-aws-scale ./run_overhead2.sh
 set -euo pipefail
 PILOT=${PILOT_DIR:-/pilot}
 OUT=${OUT:-$PILOT/results-overhead2}
@@ -11,6 +13,7 @@ REPEATS=${REPEATS:-5}
 DUR=${DUR:-90}
 SETTLE=${SETTLE:-10}
 IDLE=${IDLE:-80}
+IDLE_LEVELS=${IDLE_LEVELS:-"0 $IDLE"}  # idle-pod counts, each run once per repeat in random order
 MODES=${MODES:-"none counters ss5 ss1 sockdiag5 sockdiag1 ebpf ebpf_core"}
 mkdir -p "$OUT"
 for b in core_collector sockdiag; do
@@ -41,7 +44,7 @@ spec:
         imagePullPolicy: Never
         resources: {requests: {cpu: 1m, memory: 4Mi}}
 YAML
-  for _ in $(seq 1 120); do
+  for _ in $(seq 1 600); do
     ready=$(k3s kubectl get deploy idle -o jsonpath='{.status.readyReplicas}')
     total=$(k3s kubectl get pods -l app=idle --no-headers 2>/dev/null | wc -l)
     if [ "${ready:-0}" -eq "$1" ] && [ "$total" -eq "$1" ]; then return 0; fi
@@ -56,7 +59,7 @@ busy() {
 
 plan=()
 for r in $(seq 1 "$REPEATS"); do
-  for s in $(printf '%s\n' 0 "$IDLE" | shuf); do
+  for s in $(printf '%s\n' $IDLE_LEVELS | shuf); do
     for m in $(printf '%s\n' $MODES | shuf); do plan+=("$m $r $s"); done
   done
 done

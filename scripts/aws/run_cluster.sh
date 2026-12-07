@@ -44,8 +44,10 @@ mkdir -p "$OUT"
 mapfile -t NODE_IPS < <($K get nodes -o jsonpath='{range .items[*]}{.status.addresses[?(@.type=="InternalIP")].address}{"\n"}{end}')
 node_ip() { $K get node "$1" -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}'; }
 
+# Restart count and node of every application pod. The load generator is left out: Block N scales it
+# on purpose, and its pods coming and going are not a fault in the application.
 restarts() {
-  $K get pods -n default -l 'app!=noisy' -o json \
+  $K get pods -n default -l 'app!=noisy,app!=loadgenerator' -o json \
     | jq -r '.items[] | "\(.metadata.labels.app) \(.spec.nodeName) \([.status.containerStatuses[]?.restartCount] | add)"' \
     | sort
 }
