@@ -11,6 +11,7 @@
 \usetikzlibrary{positioning,arrows.meta,fit,calc}
 \input{tables/numbers.tex}
 \input{tables/overhead_numbers.tex}
+\input{tables/aws_numbers.tex}
 
 \newcommand{\ACone}{AC@1\xspace}
 \newcommand{\RQ}[1]{\textbf{RQ#1}\xspace}
@@ -111,7 +112,7 @@ suggests. In the noisy-neighbour runs above, PSI \texttt{cpu.some} alone placed 
 in all 48.
 
 We therefore ask whether eBPF improves fault localisation \emph{beyond the strongest telemetry that
-does not need it}, and study the question through five research questions:
+does not need it}, and study the question through six research questions:
 
 \begin{description}
 \item[\RQ1] For CPU contention, does eBPF run-queue telemetry localise the victim better than PSI and
@@ -121,7 +122,10 @@ does not need it}, and study the question through five research questions:
 \item[\RQ3] How sensitive are such comparisons to the number of metrics a source contributes and to
   the anomaly scorer?
 \item[\RQ4] Does eBPF's per-event resolution help for transient faults shorter than the polling interval?
-\item[\RQ5] What does each telemetry source cost to collect?
+\item[\RQ5] What does each telemetry source cost to collect, and how does the cost grow with the number of
+  pods on a node?
+\item[\RQ6] Do the answers hold on native multi-node hardware, under changing load, for further fault
+  classes and in a second application?
 \end{description}
 
 \noindent Our results separate two roles of eBPF that are usually conflated. As a source of kernel
@@ -386,9 +390,9 @@ victims favoured it. A mixed model with a random intercept per victim gave $+0.1
 one victim left out, however, $p$ rose to 0.06, so this arm-level difference is suggestive rather than
 established. For delay, no difference was detectable by any of these analyses.
 
-\finding{2}{For steady packet loss and delay, non-eBPF interfaces match or exceed eBPF: the per-namespace
-retransmit counter is a perfect loss signal, and polled socket RTT localises delay better than
-per-segment eBPF RTT.}
+\finding{2}{For steady packet loss, the per-namespace retransmit counter is a perfect signal and matches
+or exceeds eBPF. For steady delay, polled socket RTT localised the victim better than per-segment eBPF RTT on
+our virtual machine, but this did not replicate at the arm level on native hardware (\S\ref{sec:rq6}).}
 
 \subsection{RQ3: Telemetry Dilution and Scorer Sensitivity}
 \label{sec:rq3}
@@ -544,6 +548,70 @@ Confirm. & H3: eBPF arm beats best arm without eBPF, incl.\ 1\,s polling & Suppo
 \label{sec:rq5}
 \input{tables/overhead_text.tex}
 
+\subsection{RQ6: Replication Beyond One Virtual Machine}
+\label{sec:rq6}
+
+Every result above comes from one application on a single-node cluster inside an arm64 virtual machine,
+with the services under binary translation. We therefore repeated the headline contrasts on native
+hardware, under load that changes during a run, with new fault classes and with a second application.
+Hypotheses, tests and decision rules for all four blocks were committed before the first run of each
+block, and the analysis code was fixed in the same commit.
+
+\paragraph{Setup.} Two \texttt{c6i.xlarge} instances (4 vCPU, 8\,GiB, x86-64, Linux~7.0) on AWS formed a
+k3s v1.37 cluster. The deployments were spread over both nodes, with the four victims placed
+round-robin, so part of each victim's traffic crossed the network between nodes. The collector of
+\S\ref{sec:design} ran on every node with 1\,s rows. These were merged and binned into the 5\,s windows of
+the main study, aligned to the injection time. Faults were injected on the victim's node.
+\begin{itemize}
+\item \emph{Block R} (\nAwsR{} runs) repeats the main faults: noisy neighbours (1$\times$50\%, 3$\times$100\%),
+  50\,ms delay, 5\% loss, and 100\,ms delay bursts of 0.5\,s and 0.25\,s every 7\,s. Its five contrasts
+  (R1--R5) form the primary family, Holm-corrected.
+\item \emph{Block N} (\nAwsN{} valid runs) repeats Block R while the load generator changes between one
+  and three replicas of 30 users at random every 60--180\,s.
+\item \emph{Block F} (\nAwsF{} runs) adds memory pressure (\texttt{memory.high} 16\,MiB above current use), I/O
+  throttling (a 5\,MB/s write limit) and a CPU-hungry \emph{culprit} pod pinned to the victim's CPU. For
+  these, K+ adds PSI \texttt{memory}/\texttt{io} \texttt{full} and memory-limit events to K, and E+ adds
+  off-CPU blocking time and direct-reclaim events to E.
+\item \emph{Block X} (\nAwsX{} runs) replaces Online Boutique with Sock Shop~\cite{sockshop}, a
+  different application with Java, Go and Node.js services, and four victims (catalogue, carts, user
+  and payment).
+\end{itemize}
+Blocks N, F and X are secondary and reported uncorrected.
+
+\begin{table*}[t]
+\caption{Replication on a two-node x86 cluster (5\,s windows, scorer v3). $\not<$: non-inferiority with
+a margin of 0.1 MRR; $>$: one-sided superiority. $p$ is Holm-adjusted for R1--R5 and uncorrected
+otherwise. The mixed model has a random intercept per victim.}
+\label{tab:aws}
+\small
+\input{tables/aws.tex}
+\end{table*}
+
+\paragraph{Results.} Table~\ref{tab:aws} lists every test.
+\begin{itemize}
+\item \emph{Steady CPU and loss faults replicate.} Kernel counters were not worse than eBPF for noisy
+  neighbours and loss in Blocks R and N. For loss they were again better (MRR 0.81 versus 0.48 in R).
+\item \emph{The burst advantage replicates.} The eBPF arm beat the best arm without eBPF, including 1\,s
+  polling, in both blocks (MRR 0.81 versus 0.53 in R, 0.84 versus 0.43 in N). The metric-level contrast
+  R5 also held, but its mixed-model interval includes zero, so it rests partly on which victims are
+  sampled.
+\item \emph{The delay result does not replicate.} R3 failed: 5\,s socket polling reached MRR 0.61 against
+  eBPF's 0.67, so it was not shown to be non-inferior. Under changing load (N3) it fell clearly behind
+  (0.54 versus 0.81). In R, the 1\,s polled RTT mean alone still ranked the victim first in all 12 delay
+  runs. The polled signal is present, but the 5\,s arm as a whole, with its maximum and mean together, did
+  not match eBPF on this hardware. Finding~2's claim about delay therefore holds only on our virtual
+  machine and only at the metric level.
+\item \emph{New fault classes need no eBPF.} For memory pressure, I/O throttling and a culprit pod, the
+  extended counter arm placed the victim first in all 48 runs, as did the extended eBPF arm. The plain
+  eBPF arm reached only 0.66 MRR on I/O. It needed the added off-CPU metrics to match counters that
+  PSI already provides. The culprit's own CPU use was visible in its cgroup statistics in 16 of 16 runs.
+\end{itemize}
+% BLOCKX: one paragraph on Sock Shop, filled from aws_tests.csv once Block X has finished.
+
+\finding{6}{On a two-node x86 cluster, under changing load, and for memory, I/O and culprit faults,
+counters matched eBPF for every steady fault except delay, where 5\,s socket polling fell behind eBPF.
+eBPF's advantage on sub-second bursts replicated.}
+
 % ======================================================================
 \section{Discussion}
 
@@ -572,11 +640,13 @@ does not reward metric count, such as per-source normalisation, reduced dilution
 \section{Threats to Validity}
 
 \paragraph{External validity.}
-We studied one application on a single-node cluster in a virtual machine, with x86 services under
-binary translation. Absolute latencies and noise levels will differ on bare-metal and multi-node
-deployments. The equivalences we report, however, are mechanistic (PSI and run-queue probes measure the
-same waiting time; the \texttt{snmp} counter and the tracepoint count the same retransmissions) and should
-not depend on the platform. Besides our ranker, we tested six RCAEval methods, three of them causal
+The main study used one application on a single-node cluster in a virtual machine, with x86 services
+under binary translation. The replication (\S\ref{sec:rq6}) addresses this in part: two native x86 nodes,
+changing load, three further fault classes and a second application. It confirmed the equivalences that
+are mechanistic (PSI and run-queue probes measure the same waiting time; the \texttt{snmp} counter and the
+tracepoint count the same retransmissions) and the burst advantage, and it overturned the arm-level delay
+result. Two small cloud instances are still far from a production cluster: we did not test tens of nodes,
+service meshes, or real incidents. Besides our ranker, we tested six RCAEval methods, three of them causal
 (\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data, so the comparison does not
 settle how causal discovery would use eBPF's resolution. We did not test learned, multi-modal RCA
 methods.
@@ -589,9 +659,11 @@ four scorers to make this visible. The bursty-fault pilot contained the packet-d
 \paragraph{Construct and statistical validity.}
 \ACone and MRR over 11 candidate services are coarse measures, and 12 runs per condition (4 victims
 $\times$ 3 repetitions) can only detect large differences; small effects may be hidden in apparent ties,
-and runs on the same victim are not fully independent. Our pre-registrations were written to time-stamped files
-before each experiment and are released with the data, but they were not lodged with a third-party
-registry, so their timing cannot be verified independently. Finally, the RTT probe
+and runs on the same victim are not fully independent. The pre-registrations of the burst, confirmation and
+first two cost experiments were written to time-stamped files before each experiment, but were not lodged
+with a third-party registry, so their timing cannot be verified independently. The replication plan was
+pushed to the public repository before its first run, and the cost-scaling test was registered on OSF
+(\url{https://osf.io/krxqt}) before its node was launched. Finally, the RTT probe
 attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose signature is not a stable
 interface, which is a practical cost of eBPF that counters and \texttt{ss} do not share. Our cost measurements (\S\ref{sec:rq5}) cover CPU time
 on one host whose load varied during the experiment; they establish the order of costs, not portable
