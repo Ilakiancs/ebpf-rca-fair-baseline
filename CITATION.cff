@@ -9,8 +9,8 @@ authors:
 doi: "10.5281/zenodo.24889682"
 repository-code: "https://github.com/Ilakiancs/ebpf-rca-fair-baseline"
 license: MIT
-version: "1.1.0"
-date-released: "2026-12-07"
+version: "1.1.1"
+date-released: "2026-12-08"
 keywords:
   - eBPF
   - root-cause analysis
