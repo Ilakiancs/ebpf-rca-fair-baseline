@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Puvanendra
     given-names: Ilakian
+    orcid: "https://orcid.org/0009-0007-2501-159X"
     email: ilakian15@gmail.com
 doi: "10.5281/zenodo.24889682"
 repository-code: "https://github.com/Ilakiancs/ebpf-rca-fair-baseline"
