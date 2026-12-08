@@ -75,7 +75,9 @@ def mixed(df):
     if df["d"].abs().sum() == 0:
         return 0.0, 0.0, 0.0, np.nan
     try:
-        fit = smf.mixedlm("d ~ 1", df, groups=df["victim"]).fit(reml=True, method="lbfgs")
+        # Powell, not L-BFGS: when the victim variance is estimated at zero, L-BFGS in statsmodels
+        # returned intercepts that differ from the paired mean (e.g. 0.00 for a mean of -0.06).
+        fit = smf.mixedlm("d ~ 1", df, groups=df["victim"]).fit(reml=True, method="powell")
         lo, hi = fit.conf_int().loc["Intercept"]
         return fit.params["Intercept"], lo, hi, fit.pvalues["Intercept"]
     except Exception:
