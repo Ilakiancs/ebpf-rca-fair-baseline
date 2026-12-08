@@ -60,7 +60,7 @@ $K rollout status deploy/echo --timeout=300s >/dev/null
   echo "max pods: $($K get node -o jsonpath='{.items[0].status.capacity.pods}')"
   echo "online boutique: v0.10.7, 30 users"
   echo "fortio: $FORTIO $(k3s crictl images --digests 2>/dev/null | awk '/fortio/ {print $3; exit}')"
-  echo "tcp ehash at boot: $(dmesg | grep -m1 'TCP established hash table' || echo unknown)"
+  echo "tcp ehash at boot: $(dmesg | awk '/TCP established hash table/ && !f {print; f=1}')"
   echo "tcp_child_ehash_entries default: $(sysctl -n net.ipv4.tcp_child_ehash_entries)"
   echo "started: $(date -u +%FT%TZ)"
 } > "$OUT/node.txt"
@@ -156,6 +156,10 @@ done_already() { ls -d "$1"/*_"$2" >/dev/null 2>&1 && [ -s "$(ls -d "$1"/*_"$2" 
 
 if [[ $PART == *A* ]]; then
   set_idle 0
+  if [ "$(sysctl -n net.ipv4.tcp_child_ehash_entries)" != 0 ]; then
+    sysctl -qw net.ipv4.tcp_child_ehash_entries=0
+    $K delete pods -n default --all --wait=false >/dev/null; sleep 20; wait_ready
+  fi
   plan=()
   for r in $(seq 1 "$REPEATS"); do
     for q in $(printf '%s\n' $QPS_LEVELS | shuf); do
