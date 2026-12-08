@@ -50,10 +50,10 @@ exported by cAdvisor. The kernel, however, already exports pressure stall inform
 statistics, per-namespace TCP counters and per-socket round-trip times without eBPF. We ask whether eBPF
 improves the localisation of a faulty service beyond this stronger baseline, ranking services with one
 robust-z-score ranker applied to every telemetry source. We report
-\the\numexpr\nCpu+\nNet+\nBurst+\nConfirm+\nAwsR+\nAwsN+\nAwsF+\nAwsX\relax{} valid runs:
+\the\numexpr\nCpu+\nNet+\nBurst+\nConfirm+\nAwsR+\nAwsN+\nAwsF+\nAwsX+\nAwsP\relax{} valid runs:
 \the\numexpr\nCpu+\nNet+\nBurst+\nConfirm\relax{} on Online Boutique in a single-node virtual machine, and
-\the\numexpr\nAwsR+\nAwsN+\nAwsF+\nAwsX\relax{} pre-registered runs on a two-node x86 cluster that add
-changing load, memory, I/O and culprit faults, and a second application. For CPU contention and packet
+\the\numexpr\nAwsR+\nAwsN+\nAwsF+\nAwsX+\nAwsP\relax{} pre-registered runs on a two-node x86 cluster that add
+changing load, memory, I/O and culprit faults, a second application and faster socket polling. For CPU contention and packet
 loss, non-eBPF interfaces matched or exceeded eBPF in every setting: PSI tracked eBPF run-queue latency
 closely (median Spearman $\rho=\cpuR$), and kernel counters beat eBPF on loss in both
 applications. Steady delay was less clear: polled mean RTT was the best single delay signal for Online
@@ -62,16 +62,16 @@ maximum diluted the mean. eBPF's advantage appeared for transients. In
 pre-registered experiments it localised sub-second delay bursts better than the best non-eBPF telemetry,
 including 1\,s socket polling (top-1 accuracy 0.62--0.75 versus 0.25--0.44; $p<10^{-3}$), and this
 replicated on the cluster, but not in the second application, where no source localised delay bursts
-well. Such comparisons are also fragile: under max-over-metrics ranking, adding metrics reduced top-1
+well. A final block qualified it: in the 5\,s windows of the main study, a netlink poller matched eBPF at
+every interval from 100\,ms to 1\,s, while in 1\,s windows eBPF beat polling at every interval. Such comparisons are also fragile: under max-over-metrics ranking, adding metrics reduced top-1
 accuracy from 1.00 to 0.08 while a perfect signal remained present (\emph{telemetry dilution}); the
 anomaly scorer could reverse which source appeared better; and for memory and I/O faults the verdict
-depended on the ranker. On default kernels, eBPF was also cheaper than the polling needed to match its
-resolution: a production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF
+depended on the ranker. On default kernels, eBPF was also cheaper than fast socket polling: a production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF
 collector and saturated a core at a few hundred pods. A pre-registered follow-up traced most of that cost
 to the TCP hash table that network namespaces share by default: with one table per namespace, the poller's
 cost per pod fell about 100-fold, below eBPF's, whose cost grew instead with traffic. In our
-settings, eBPF's value for root-cause analysis lay mainly in temporal resolution, not in access to
-otherwise unavailable kernel state. We release all code, data and pre-registrations.
+settings, eBPF's value for root-cause analysis lay mainly in observing transients at fine resolution, not
+in access to otherwise unavailable kernel state. We release all code, data and pre-registrations.
 \end{abstract}
 
 \begin{CCSXML}
@@ -123,7 +123,7 @@ suggests. In the noisy-neighbour runs above, PSI \texttt{cpu.some} alone placed 
 in all 48.
 
 We therefore ask whether eBPF improves fault localisation \emph{beyond the strongest telemetry that
-does not need it}, and study the question through six research questions:
+does not need it}, and study the question through seven research questions:
 
 \begin{description}
 \item[\RQ1] For CPU contention, does eBPF run-queue telemetry localise the victim better than PSI and
@@ -137,15 +137,19 @@ does not need it}, and study the question through six research questions:
   pods and the traffic on a node?
 \item[\RQ6] Do the answers hold on native multi-node hardware, under changing load, for further fault
   classes and in a second application?
+\item[\RQ7] Once polling is cheap, does polling faster than once per second close eBPF's advantage on
+  transients?
 \end{description}
 
 \noindent Our results separate two roles of eBPF that are usually conflated. As a source of kernel
 \emph{state}, it added little: for CPU contention and loss, every eBPF signal had a non-eBPF counterpart
 that localised the victim as well or better, on a virtual machine and on native hardware, under changing
 load and in a second application. Steady delay was a partial exception: the polled mean RTT remained
-the best single delay signal, but on native hardware the 5\,s polling arm as a whole fell behind eBPF. As a source of temporal \emph{resolution}, eBPF was decisive where the
-signal existed: for delay bursts shorter than the polling interval, it outperformed even 1\,s polling, at
-lower CPU cost on a default kernel. Where no source could separate the victim from its callers, as in our second
+the best single delay signal, but on native hardware the 5\,s polling arm as a whole fell behind eBPF. As a source of temporal \emph{resolution}, eBPF helped where the
+signal existed: for delay bursts shorter than the polling interval, it outperformed 1\,s polling with
+\texttt{ss}, at lower CPU cost on a default kernel. How much of that advantage remains depends on the
+analysis: in 5\,s windows a netlink poller matched eBPF at any interval from 100\,ms to 1\,s, while in
+1\,s windows eBPF beat even 100\,ms polling. Where no source could separate the victim from its callers, as in our second
 application, resolution did not help. This paper makes the following contributions:
 \begin{itemize}
 \item A \emph{fair-baseline methodology} that evaluates telemetry sources as subsets of a single
@@ -159,7 +163,8 @@ application, resolution did not help. This paper makes the following contributio
 \item The identification of \emph{telemetry dilution} and scorer sensitivity as confounders that can
   reverse conclusions about telemetry sources (\S\ref{sec:rq3}).
 \item A pre-registered confirmation that eBPF's per-event resolution does matter for sub-second
-  transients, even against 1\,s polling (\S\ref{sec:rq4}), and a measurement of what each source costs
+  transients, even against 1\,s polling with \texttt{ss} (\S\ref{sec:rq4}), a pre-registered test of
+  polling at 100\,ms to 1\,s that limits this to fine analysis windows (\S\ref{sec:rq7}), and a measurement of what each source costs
   and how that cost grows with the number of pods and with traffic, which identifies the kernel setting
   that dominates the cost of polling (\S\ref{sec:rq5}).
 \item A pre-registered replication on a two-node x86 cluster, with changing load, three further fault
@@ -618,7 +623,7 @@ otherwise. The mixed model (REML) has a random intercept per victim.}
 \item \emph{The burst advantage replicates on Online Boutique.} The eBPF arm beat the best arm without
   eBPF, including 1\,s polling, in Blocks R and N (MRR 0.81 versus 0.53 in R, 0.84 versus 0.43 in N). The metric-level contrast
   R5 also held, but its mixed-model interval includes zero, so it rests partly on which victims are
-  sampled.
+  sampled. Both used \texttt{ss} for 1\,s polling; \S\ref{sec:rq7} repeats them with a netlink poller.
 \item \emph{The arm-level delay result does not replicate.} R3 failed: the 5\,s polling arm reached MRR
   0.61 against eBPF's 0.67, so it was not shown to be non-inferior. Under changing load (N3) it fell
   clearly behind (0.54 versus 0.81). The polled signal itself was not weaker. On its own, the polled mean
@@ -687,6 +692,61 @@ Boutique. eBPF's advantage on sub-second bursts replicated on Online Boutique bu
 no source localised delay bursts well. For memory and I/O, rankers without a
 noise floor favoured eBPF's off-CPU metrics.}
 
+\subsection{RQ7: Faster Polling}
+\label{sec:rq7}
+
+The cost results (\S\ref{sec:rq5}) removed our reason for not testing polling faster than once per
+second: with one TCP hash table per network namespace, a sock\_diag poll cost about 0.05\,ms per pod. A
+final block therefore asked whether faster polling closes eBPF's advantage on sub-second bursts. Its plan,
+runner and analysis were pushed to the public repository before its cluster was launched.
+
+\paragraph{Design.} Block P (\nAwsP{} runs) repeats the two burst levels of Block R (100\,ms of delay for
+0.5\,s or 0.25\,s every 7\,s) on the same kind of cluster, with the same victims and load and four repeats,
+after \texttt{tcp\_child\_ehash\_entries} was set to 1024 on both nodes and every pod recreated. Next to
+the collector of Block R, a netlink (sock\_diag) poller read the smoothed RTT of every pod's established
+sockets every 100\,ms, the same field that \texttt{ss} reports. From its polls, each 1\,s row received arms
+at 100, 200, 500 and 1000\,ms (every first, second, fifth and tenth poll), so all intervals come from the
+same runs. Three hypotheses were registered on 5\,s windows, as in Block R, and Holm-corrected: eBPF's
+maximum RTT beats the sock\_diag maximum at 1\,s (P1, superiority); sock\_diag at 100\,ms is not worse
+than eBPF by more than 0.1 MRR (P2); and the best arm without eBPF, with 100\,ms polling, is not worse than
+the eBPF arm by more than 0.1 (P3). The same tests on 1\,s windows were registered as secondary.
+
+\begin{table}[t]
+\caption{Faster polling on delay bursts (Block P, \nAwsP{} runs, both burst levels pooled). Maximum RTT
+of each source, and the arms of P3. All sock\_diag intervals come from one 100\,ms poller.}
+\label{tab:fastpoll}
+\small
+\input{tables/fastpoll.tex}
+\end{table}
+
+\paragraph{Results.} All \nAwsP{} runs were valid (Table~\ref{tab:fastpoll}).
+\begin{itemize}
+\item \emph{In 5\,s windows, polling matched eBPF at every interval.} P1 failed: eBPF's maximum RTT
+  reached MRR 0.71 against 0.69 for sock\_diag at 1\,s (Holm $p=0.39$). P2 and P3 held ($p=0.005$ and
+  0.040): sock\_diag at 100\,ms reached 0.69, and the arm without eBPF 0.64 against 0.73. P3's mixed-model
+  interval ($-0.19$ to $+0.03$) reaches past the margin, so it rests partly on which victims are sampled.
+  Accuracy did not rise as the interval shrank (MRR 0.69--0.72).
+\item \emph{The earlier advantage depended on the poller.} In the same runs, eBPF still beat \texttt{ss}
+  at 1\,s (0.71 versus 0.56, exploratory one-sided $p=0.036$), as in Block R (0.76 versus 0.56). Yet
+  sock\_diag and \texttt{ss}, reading the same field of the same sockets once per second, ranked the
+  victim alike in only 34\% of runs. We did not find why; the phase of the \texttt{ss} sample relative to
+  the bursts did not predict its rank.
+\item \emph{In 1\,s windows, eBPF stayed ahead of every interval.} eBPF's maximum RTT reached MRR 0.53,
+  against 0.28 for sock\_diag at 1\,s (P1 holds, $p=1.1\times10^{-4}$) and 0.36 at 100\,ms; P2 and P3 failed.
+  Polling ten times as often barely helped, so at this resolution the gap is not a matter of the polling
+  interval. A probe that sees every segment captures something that snapshots of the smoothed RTT miss;
+  we did not identify what.
+\item \emph{Cost.} The 100\,ms poller used 0.32--0.44\% of a core on nodes with five and seven pods, or
+  0.063\,ms per pod per poll. Extrapolated linearly to 212 pods, it would need about 13\% of a core,
+  against 1.9\% for the CO-RE collector (\S\ref{sec:rq5}); polling at 1\,s would need about 1.3\%.
+\end{itemize}
+
+\finding{7}{The burst advantage of eBPF depends on the poller and on the resolution of the analysis. In
+5\,s windows, a netlink poller matched eBPF at every interval from 100\,ms to 1\,s, so the advantage over
+1\,s polling seen earlier held against \texttt{ss} but not against this poller. In 1\,s windows, eBPF
+localised bursts better than polling at every interval, including 100\,ms, which on a node with a few
+hundred pods would cost several times as much CPU as eBPF.}
+
 % ======================================================================
 \section{Discussion}
 
@@ -700,14 +760,16 @@ mainline kernel and require no programs to be loaded into it, although some dist
 disabled by default and require the \texttt{psi=1} boot parameter. eBPF remains the appropriate tool
 for questions that these interfaces cannot answer: identifying the culprit of contention rather than its
 victim~\cite{li2026schedblame,netflix2024noisy}, attributing latency to individual peers or requests,
-measuring off-CPU waits that PSI does not account for, and capturing events shorter than any affordable
-polling interval. Our confirmation experiment demonstrates the last of these directly: for sub-second
-delay bursts, eBPF outperformed even 1\,s polling. Operators who need to diagnose transient faults,
-such as brief congestion or periodic stalls, therefore have a concrete reason to deploy eBPF probes, which
-on a default kernel were also cheaper than the fast polling that would otherwise be needed, increasingly so
-on nodes with many pods. Operators who poll sockets should set \texttt{net.ipv4.tcp\_child\_ehash\_entries}
-before pods are created: in our test it made 1\,s polling cheaper than eBPF at 213 pods, though polling still
-localised transients less well. Operators concerned with sustained faults can rely on counters that cost almost nothing.
+measuring off-CPU waits that PSI does not account for, and observing transients at a finer resolution
+than polled data support. For sub-second delay bursts analysed in 1\,s windows, eBPF outperformed socket
+polling at every interval we tested, down to 100\,ms (\S\ref{sec:rq7}). In 5\,s windows, however, a
+netlink poller at 1\,s matched it, while \texttt{ss} at the same rate did not. Operators who need to
+localise transient faults, such as brief congestion or periodic stalls, within seconds therefore have a
+concrete reason to deploy eBPF probes, which on a default kernel were also cheaper than fast polling,
+increasingly so on nodes with many pods. Operators who analyse coarser windows can poll sockets through
+netlink instead, and should set \texttt{net.ipv4.tcp\_child\_ehash\_entries} before pods are created: in
+our test it made 1\,s polling cheaper than eBPF at 213 pods. Polling every 100\,ms would still cost several
+times as much as eBPF at that pod count. Operators concerned with sustained faults can rely on counters that cost almost nothing.
 
 \paragraph{Implications for research on telemetry.}
 Claims that a telemetry source improves RCA should be evaluated against the strongest baseline that does
@@ -745,7 +807,7 @@ first two cost experiments were written to time-stamped files before each experi
 with a third-party registry, so their timing cannot be verified independently. The replication plan was
 pushed to the public repository before its first run, and the cost-scaling test was registered on OSF
 (\url{https://doi.org/10.17605/OSF.IO/KRXQT}) before its node was launched, as was the plan of the
-traffic and hash-table test, which was pushed to the public repository. Finally, the bpftrace RTT probe
+traffic and hash-table test and of the faster-polling block, which were pushed to the public repository. Finally, the bpftrace RTT probe
 used on the virtual machine attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose
 signature is not a stable interface, which is a practical cost of eBPF that counters and \texttt{ss} do
 not share. The CO-RE collector used for the cost experiments and the replication avoids it by using the
@@ -755,7 +817,10 @@ experiment. The per-pod cost of polling differed by a factor of about five betwe
 of the sources did not, so they establish the order of costs, not portable absolute values. That order
 also depends on configuration and traffic: per-namespace TCP hash tables reversed it at 213 pods, and the
 per-event cost of eBPF was measured with synthetic keep-alive HTTP, whose mix of segments and wake-ups
-differs from a real application's.
+differs from a real application's. The faster-polling block (\S\ref{sec:rq7}) tested one fault type in
+one application, and its cost at many pods is extrapolated from nodes with five and seven pods. Two pollers
+reading the same RTT at the same rate ranked the victim differently, which we could not explain; results
+that compare eBPF with ``1\,s polling'' therefore depend on the poller.
 
 % ======================================================================
 \section{Related Work}
@@ -792,12 +857,14 @@ never improved the localisation of the faulty service; the advantages reported f
 measured against application metrics, which for these faults are a weak baseline. For steady delay, the
 polled mean RTT remained the best single signal on Online Boutique, but on native hardware the 5\,s
 polling arm fell behind eBPF once its noisy maximum was included. For delay bursts
-shorter than the polling interval, eBPF gave a large benefit that persisted against 1\,s polling, at a
-lower CPU cost than that polling on a default kernel, though polling became cheaper once each network
-namespace had its own TCP hash table, and replicated on the cluster, but it vanished in an application where
-no source separated the victim from its callers. eBPF's value for RCA therefore lies mainly in temporal
-resolution rather than in access to otherwise unavailable kernel state, and only where the victim's own
-signal stands out. Comparisons between telemetry sources are themselves fragile: max-over-metrics rankers
+shorter than the polling interval, eBPF gave a large benefit over 1\,s polling with \texttt{ss}, which
+replicated on the cluster but vanished in an application where no source separated the victim from its
+callers. A netlink poller reading the same RTT closed the gap in the 5\,s windows of the main study, at any
+interval from 100\,ms to 1\,s, but not in 1\,s windows, where eBPF stayed ahead of polling every 100\,ms.
+On a default kernel eBPF was also cheaper than 1\,s polling; with one TCP hash table per network namespace,
+1\,s polling became the cheaper of the two. eBPF's value for RCA therefore lies mainly in observing
+transients at fine resolution rather than in access to otherwise unavailable kernel state, and only where
+the victim's own signal stands out. Comparisons between telemetry sources are themselves fragile: max-over-metrics rankers
 penalise sources that contribute more metrics, the anomaly scorer can reverse the outcome, and for memory
 and I/O faults the ranker decided which source looked better. Future evaluations should report
 single-metric results under several scorers and rankers, and should concentrate on the settings in which

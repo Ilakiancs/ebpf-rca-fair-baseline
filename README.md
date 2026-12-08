@@ -18,16 +18,20 @@ and all arms are ranked by the same method.
 - **Steady delay.** Polled mean socket RTT was the best single delay signal for Online Boutique on the
   VM and on native hardware, but on native hardware the 5 s polling arm fell behind eBPF because its
   noisy maximum diluted the mean.
-- **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling. This was pre-registered
-  and replicated on the cluster with Online Boutique, but not with Sock Shop, where no source localised
-  delay bursts well, although the victim's RTT was sampled during every burst.
+- **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling with `ss`. This was
+  pre-registered and replicated on the cluster with Online Boutique, but not with Sock Shop, where no
+  source localised delay bursts well, although the victim's RTT was sampled during every burst. A later
+  pre-registered block limits it: in 5 s windows, a netlink (sock_diag) poller matched eBPF at every
+  interval from 100 ms to 1 s; in 1 s windows, eBPF beat polling at every interval, 100 ms included.
 - **Fragile comparisons.** Adding metrics to a max-over-metrics ranker can hide a perfect signal
   (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
   looks better.
 - **Cost.** A production-style 1 s netlink poller used 1.6–6.9 times the CPU of a CO-RE eBPF collector,
   more as pods are added. On an 8-vCPU x86 node its cost per pod grew at least 40 times faster than
   eBPF's (0.0055% of a core per pod), and from 200 idle pods it used a full core and could no longer
-  poll every second. Even at 5 s the poller cost more than eBPF at every pod count tested.
+  poll every second. Most of that cost came from the TCP hash table that all network namespaces share by
+  default: with `net.ipv4.tcp_child_ehash_entries` set, the cost per pod fell about 100-fold, below
+  eBPF's, whose cost grows instead with traffic. Polling every 100 ms cost 0.063 ms per pod per poll.
 
 ## Repository layout
 
@@ -36,8 +40,8 @@ and all arms are ranked by the same method.
 | `collector/` | `collector.py` (records every source every 5 s; VM), `collector2.py` (1 s rows; AWS), `kernel_probes.bt` (bpftrace probes), `core/` (CO-RE libbpf collector and netlink `sock_diag` poller), `overhead_load.py` (cost experiments) |
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
-| `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh`, `run_traffic.sh` |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`) |
+| `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `prep_fast.sh`, `run_scale.sh`, `run_traffic.sh` |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`, `traffic.py`), faster polling (`fastpoll.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |
@@ -57,6 +61,7 @@ and all arms are ranked by the same method.
 | Second application, Sock Shop (RQ6) | `results-aws-x/` | 48 |
 | Cost scaling with pod count, registered on [OSF](https://doi.org/10.17605/OSF.IO/KRXQT) (RQ5) | `results-aws-scale/` | 96 |
 | Cost against traffic, and shared versus per-namespace TCP hash tables, pre-registered (RQ5) | `results-aws-traffic/` | 108 |
+| Polling every 100 ms to 1 s against eBPF on delay bursts, pre-registered (RQ7) | `results-aws-fast/` | 32 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.
@@ -124,8 +129,8 @@ after `KEY` (default `ebpf-research`); see the comments at its top.
 scripts/aws/cluster.sh up 2 && scripts/aws/cluster.sh setup
 ```
 
-On the first node, as root, `BLOCK=R /pilot/scripts/aws/run_cluster.sh` runs one block (R, N, F or X;
-X needs `deploy-sockshop.sh` first). Then copy the results back and stop paying:
+On the first node, as root, `BLOCK=R /pilot/scripts/aws/run_cluster.sh` runs one block (R, N, F, X or P;
+X needs `deploy-sockshop.sh` first, P needs `prep_fast.sh`). Then copy the results back and stop paying:
 
 ```bash
 scripts/aws/cluster.sh fetch && scripts/aws/cluster.sh down
@@ -152,6 +157,16 @@ root, fetch `results-aws-traffic/`, and analyse it; the results and deviations a
 
 ```bash
 python3 analysis/traffic.py results-aws-traffic --tex paper/tables/traffic.tex
+```
+
+The faster-polling block (RQ7) runs on a two-node cluster as above. On the first node, as root, run
+`scripts/aws/prep_fast.sh` (per-namespace TCP hash tables, then every pod recreated) and then
+`BLOCK=P /pilot/scripts/aws/run_cluster.sh`; the collector starts the 100 ms sock_diag poller itself.
+Fetch, tear down and analyse; the results and deviations are in
+[`results-aws-fast/RESULTS.md`](results-aws-fast/RESULTS.md):
+
+```bash
+python3 analysis/fastpoll.py . --tex paper/tables/fastpoll.tex
 ```
 
 ## Citation

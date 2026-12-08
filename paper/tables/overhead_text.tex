@@ -158,5 +158,5 @@ configuration and traffic. On a default kernel, where all network namespaces sha
 production-style netlink poller at 1\,s used 1.6 to 6.9 times the CPU of a CO-RE eBPF collector, its cost per
 pod grew 20 (at 5\,s) to 90 (at 1\,s) times faster, and at 1\,s it saturated a core at a few hundred pods.
 With one table per namespace, its cost per pod per poll fell about 100-fold, below eBPF's at 213 pods. eBPF's
-cost grew instead with traffic, by 0.03\% of a core per thousand events per second. Polling still localised
-transients less well.}
+cost grew instead with traffic, by 0.03\% of a core per thousand events per second. Whether polling also
+localises transients as well as eBPF depends on the analysis (\S\ref{sec:rq7}).}
