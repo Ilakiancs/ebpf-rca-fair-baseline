@@ -1,0 +1,15 @@
+{
+  "mode": "counters",
+  "repeat": 2,
+  "qps": 0,
+  "pods": 13,
+  "node_busy_frac": 0.026540522438044205,
+  "ctxt_per_s": 13823.531857222439,
+  "cost": {
+    "mode": "counters",
+    "seconds": 60.0,
+    "user_s": 0.015391000000000016,
+    "sys_s": 0.010914,
+    "window_s": 60.0
+  }
+}

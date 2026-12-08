@@ -1,0 +1,17 @@
+{
+  "mode": "sockdiag5",
+  "repeat": 2,
+  "qps": 32000,
+  "pods": 14,
+  "node_busy_frac": 0.2834764807974723,
+  "ctxt_per_s": 82340.34217489898,
+  "cost": {
+    "mode": "sockdiag5",
+    "seconds": 60.0,
+    "user_s": 0.0014349999999999918,
+    "sys_s": 0.98,
+    "window_s": 60.076873779296875,
+    "polls": 13,
+    "pods": 14
+  }
+}

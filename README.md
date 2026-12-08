@@ -36,7 +36,7 @@ and all arms are ranked by the same method.
 | `collector/` | `collector.py` (records every source every 5 s; VM), `collector2.py` (1 s rows; AWS), `kernel_probes.bt` (bpftrace probes), `core/` (CO-RE libbpf collector and netlink `sock_diag` poller), `overhead_load.py` (cost experiments) |
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
-| `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh` |
+| `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh`, `run_traffic.sh` |
 | `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
@@ -56,6 +56,7 @@ and all arms are ranked by the same method.
 | Memory, I/O and culprit faults (RQ6) | `results-aws-new/` | 48 |
 | Second application, Sock Shop (RQ6) | `results-aws-x/` | 48 |
 | Cost scaling with pod count, registered on [OSF](https://doi.org/10.17605/OSF.IO/KRXQT) (RQ5) | `results-aws-scale/` | 96 |
+| Cost against traffic, and shared versus per-namespace TCP hash tables, pre-registered (RQ5) | `results-aws-traffic/` | 108 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.
@@ -143,6 +144,14 @@ TYPE=c6i.2xlarge K3S_SERVER_ARGS="--kubelet-arg=max-pods=500 --kube-controller-m
 
 ```bash
 python3 analysis/scaling.py results-aws-scale --tex paper/tables/scaling.tex && python3 analysis/scaling_explore.py results-aws-scale results-overhead2
+```
+
+The traffic and hash-table test uses a node of the same type. Run `scripts/aws/run_traffic.sh` on it as
+root, fetch `results-aws-traffic/`, and analyse it; the results and deviations are in
+[`results-aws-traffic/RESULTS.md`](results-aws-traffic/RESULTS.md):
+
+```bash
+python3 analysis/traffic.py results-aws-traffic --tex paper/tables/traffic.tex
 ```
 
 ## Citation

@@ -92,6 +92,9 @@ is wider.
     node-wide socket tables once per namespace, so that cost depends on the node rather than the pod.
   - **Not isolated.** We did not isolate which structure or hardware difference makes the dump 3–4.5 times
     slower here.
+  - **Later confirmed.** The pre-registered follow-up in `results-aws-traffic/` showed that the shared TCP
+    hash table is the cause: with `net.ipv4.tcp_child_ehash_entries=1024` the cost fell from 4.95 to
+    0.047 ms per pod per poll at 213 pods (see its `RESULTS.md`).
 - **Node utilisation (8 vCPU), relative to no collection.**
   - The 1 s pollers added 13–14 percentage points at +200 and +400 pods, about one of the eight cores.
   - `sockdiag5` added 6.0 points at +400.

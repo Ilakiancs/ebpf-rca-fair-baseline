@@ -1,0 +1,16 @@
+{
+  "mode": "ss5",
+  "repeat": 3,
+  "qps": 2000,
+  "pods": 14,
+  "node_busy_frac": 0.048545931758530184,
+  "ctxt_per_s": 20291.683155804898,
+  "cost": {
+    "mode": "ss5",
+    "seconds": 60.0,
+    "ss_calls": 168,
+    "user_s": 0.13511399999999998,
+    "sys_s": 1.003849,
+    "window_s": 60.0
+  }
+}

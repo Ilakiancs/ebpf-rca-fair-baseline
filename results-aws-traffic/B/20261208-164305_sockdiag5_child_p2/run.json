@@ -1,0 +1,18 @@
+{
+  "mode": "sockdiag5",
+  "cond": "child",
+  "phase": 2,
+  "child_ehash": 1024,
+  "pods": 213,
+  "node_busy_frac": 0.06505326734334368,
+  "ctxt_per_s": 36758.26496588667,
+  "cost": {
+    "mode": "sockdiag5",
+    "seconds": 60.0,
+    "user_s": 0.00333599999999995,
+    "sys_s": 0.120147,
+    "window_s": 60.01015377044678,
+    "polls": 13,
+    "pods": 213
+  }
+}

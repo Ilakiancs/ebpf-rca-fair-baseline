@@ -1,0 +1,10 @@
+node: c6i.2xlarge, 8 vCPU, 15 GiB
+kernel: 7.0.0-1021-aws
+k3s: k3s version v1.37.3+k3s1 (77c47460)
+max pods: 500
+online boutique: v0.10.7, 30 users
+fortio: fortio/fortio:latest 516a4d9369652
+tcp ehash at boot: [    0.348884] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+tcp_child_ehash_entries default: 0
+started: 2026-12-08T14:35:26Z
+finished: 2026-12-08T16:58:20Z

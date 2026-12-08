@@ -1,0 +1,13 @@
+{
+  "pods": 14,
+  "node_busy_frac": 0.11854173678895995,
+  "ctxt_per_s": 36566.206568617345,
+  "cost": {
+    "mode": "ss1",
+    "seconds": 60.0,
+    "ss_calls": 840,
+    "user_s": 0.695711,
+    "sys_s": 5.132663,
+    "window_s": 60.0
+  }
+}
