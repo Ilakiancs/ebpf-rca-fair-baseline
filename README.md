@@ -15,10 +15,12 @@ and all arms are ranked by the same method.
 
 - **CPU contention and packet loss.** A non-eBPF interface matched or beat eBPF in every setting: a
   single-node VM, a two-node x86 cluster, changing load, and a second application (Sock Shop).
-- **Steady delay.** Polled socket RTT beat eBPF on the VM but fell behind it on native hardware.
+- **Steady delay.** Polled mean socket RTT was the best single delay signal for Online Boutique on the
+  VM and on native hardware, but on native hardware the 5 s polling arm fell behind eBPF because its
+  noisy maximum diluted the mean.
 - **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling. This was pre-registered
   and replicated on the cluster with Online Boutique, but not with Sock Shop, where no source localised
-  network faults well.
+  delay bursts well, although the victim's RTT was sampled during every burst.
 - **Fragile comparisons.** Adding metrics to a max-over-metrics ranker can hide a perfect signal
   (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
   looks better.
@@ -35,7 +37,7 @@ and all arms are ranked by the same method.
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
 | `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `run_scale.sh` |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`) |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |

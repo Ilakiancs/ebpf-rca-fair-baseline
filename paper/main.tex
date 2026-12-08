@@ -55,11 +55,12 @@ robust-z-score ranker applied to every telemetry source. We report
 changing load, memory, I/O and culprit faults, and a second application. For CPU contention and packet
 loss, non-eBPF interfaces matched or exceeded eBPF in every setting: PSI tracked eBPF run-queue latency
 closely (median Spearman $\rho=\cpuR$), and kernel counters beat eBPF on loss in both
-applications. Steady delay was less clear: polled socket RTT beat eBPF-sampled RTT in the virtual
-machine but fell behind it on native hardware. eBPF's advantage appeared for transients. In
+applications. Steady delay was less clear: polled mean RTT was the best single delay signal for Online
+Boutique on both platforms, but on native hardware the 5\,s polling arm fell behind eBPF because its noisy
+maximum diluted the mean. eBPF's advantage appeared for transients. In
 pre-registered experiments it localised sub-second delay bursts better than the best non-eBPF telemetry,
 including 1\,s socket polling (top-1 accuracy 0.62--0.75 versus 0.25--0.44; $p<10^{-3}$), and this
-replicated on the cluster, but not in the second application, where no source localised network faults
+replicated on the cluster, but not in the second application, where no source localised delay bursts
 well. Such comparisons are also fragile: under max-over-metrics ranking, adding metrics reduced top-1
 accuracy from 1.00 to 0.08 while a perfect signal remained present (\emph{telemetry dilution}); the
 anomaly scorer could reverse which source appeared better; and for memory and I/O faults the verdict
@@ -138,8 +139,8 @@ does not need it}, and study the question through six research questions:
 \noindent Our results separate two roles of eBPF that are usually conflated. As a source of kernel
 \emph{state}, it added little: for CPU contention and loss, every eBPF signal had a non-eBPF counterpart
 that localised the victim as well or better, on a virtual machine and on native hardware, under changing
-load and in a second application. Steady delay was the exception: on native hardware, eBPF's in-kernel
-RTT was the steadier source. As a source of temporal \emph{resolution}, eBPF was decisive where the
+load and in a second application. Steady delay was a partial exception: the polled mean RTT remained
+the best single delay signal, but on native hardware the 5\,s polling arm as a whole fell behind eBPF. As a source of temporal \emph{resolution}, eBPF was decisive where the
 signal existed: for delay bursts shorter than the polling interval, it outperformed even 1\,s polling, at
 lower CPU cost. Where no source could separate the victim from its callers, as in our second
 application, resolution did not help. This paper makes the following contributions:
@@ -147,10 +148,11 @@ application, resolution did not help. This paper makes the following contributio
 \item A \emph{fair-baseline methodology} that evaluates telemetry sources as subsets of a single
   collected dataset under one fixed ranker, with run-validity checks and pre-registered hypotheses
   (\S\ref{sec:design}).
-\item Evidence from \the\numexpr\nCpu+\nNet+\nBurst\relax{} runs that, for CPU contention and steady
-  packet loss, eBPF provides no measurable localisation benefit over non-eBPF kernel interfaces, with a
-  mechanistic explanation for each equivalence (\S\ref{sec:rq1}, \S\ref{sec:rq2}). For steady delay,
-  polled RTT matched eBPF only on our virtual machine.
+\item Evidence from \the\numexpr\nCpu+\nNet\relax{} runs on a virtual machine, replicated on native
+  hardware, that for CPU contention and steady packet loss eBPF provides no measurable localisation
+  benefit over non-eBPF kernel interfaces, with a mechanistic explanation for each equivalence
+  (\S\ref{sec:rq1}, \S\ref{sec:rq2}). For steady delay, the polled mean RTT was the best single signal,
+  but the 5\,s polling arm matched eBPF only on our virtual machine.
 \item The identification of \emph{telemetry dilution} and scorer sensitivity as confounders that can
   reverse conclusions about telemetry sources (\S\ref{sec:rq3}).
 \item A pre-registered confirmation that eBPF's per-event resolution does matter for sub-second
@@ -399,13 +401,14 @@ runs, the frontend in 12 of them; ranked by \texttt{ss} mean RTT, which weights 
 occurred in 8 of 24 runs.
 
 At the arm level, the counter arm beat the eBPF arm on loss by 0.20 MRR ($p=0.0045$), and all four
-victims favoured it. A mixed model with a random intercept per victim gave $+0.17$ [0.04, 0.29]. With any
+victims favoured it. A mixed model with a random intercept per victim gave $+0.20$ [0.06, 0.35]. With any
 one victim left out, however, $p$ rose to 0.06, so this arm-level difference is suggestive rather than
 established. For delay, no difference was detectable by any of these analyses.
 
 \finding{2}{For steady packet loss, the per-namespace retransmit counter is a perfect signal and matches
 or exceeds eBPF. For steady delay, polled socket RTT localised the victim better than per-segment eBPF RTT on
-our virtual machine, but this did not replicate at the arm level on native hardware (\S\ref{sec:rq6}).}
+our virtual machine. On native hardware this held for the polled mean RTT on Online Boutique, but not
+for the 5\,s polling arm as a whole (\S\ref{sec:rq6}).}
 
 \subsection{RQ3: Telemetry Dilution and Scorer Sensitivity}
 \label{sec:rq3}
@@ -483,8 +486,9 @@ the six RCAEval methods. For the steady faults, no ranker found the eBPF arm sig
 The burst advantage of eBPF over the best arm without it, including 1\,s polling, held under our ranker,
 BARO and N-Sigma ($p\leq3\times10^{-4}$), and in wins under $\epsilon$-Diagnosis (22 to 5). It did not
 appear under the causal methods RCD, CIRCA and PC-PageRank. Their \ACone on bursts was low for both arms
-($\leq0.31$, against a chance level of 0.09), so with about 36 samples per run they did not use either
-source's signal well. The claim that eBPF adds nothing for steady faults is thus robust to the choice of
+($\leq0.31$, against a chance level of 0.09), and it stayed as low on the raw 1\,s rows of our
+replication, with about five times as many samples (\S\ref{sec:rq6}), so they did not use either source's
+signal well. The claim that eBPF adds nothing for steady faults is thus robust to the choice of
 ranker. The burst advantage holds for rankers that score per-service deviations, but our data cannot
 show it for causal discovery.
 
@@ -579,7 +583,8 @@ the main study, aligned to the injection time. Faults were injected on the victi
 \item \emph{Block R} (\nAwsR{} runs) repeats the main faults: noisy neighbours (1$\times$50\%, 3$\times$100\%),
   50\,ms delay, 5\% loss, and 100\,ms delay bursts of 0.5\,s and 0.25\,s every 7\,s. Its five contrasts
   (R1--R5) form the primary family, Holm-corrected.
-\item \emph{Block N} (\nAwsN{} valid runs) repeats Block R while the load generator changes between one
+\item \emph{Block N} (\nAwsN{} valid runs; one run with a real container restart was excluded and
+  rerun) repeats Block R while the load generator changes between one
   and three replicas of 30 users at random every 60--180\,s.
 \item \emph{Block F} (\nAwsF{} runs) adds memory pressure (\texttt{memory.high} 16\,MiB above current use), I/O
   throttling (a 5\,MB/s write limit) and a CPU-hungry \emph{culprit} pod pinned to the victim's CPU. For
@@ -595,7 +600,7 @@ Blocks N, F and X are secondary and reported uncorrected.
 \begin{table*}[t]
 \caption{Replication on a two-node x86 cluster (5\,s windows, scorer v3). $\not<$: non-inferiority with
 a margin of 0.1 MRR; $>$: one-sided superiority. $p$ is Holm-adjusted for R1--R5 and uncorrected
-otherwise. The mixed model has a random intercept per victim.}
+otherwise. The mixed model (REML) has a random intercept per victim.}
 \label{tab:aws}
 \small
 \input{tables/aws.tex}
@@ -609,22 +614,30 @@ otherwise. The mixed model has a random intercept per victim.}
   eBPF, including 1\,s polling, in Blocks R and N (MRR 0.81 versus 0.53 in R, 0.84 versus 0.43 in N). The metric-level contrast
   R5 also held, but its mixed-model interval includes zero, so it rests partly on which victims are
   sampled.
-\item \emph{The delay result does not replicate.} R3 failed: 5\,s socket polling reached MRR 0.61 against
-  eBPF's 0.67, so it was not shown to be non-inferior. Under changing load (N3) it fell clearly behind
-  (0.54 versus 0.81). In R, the 1\,s polled RTT mean alone still ranked the victim first in all 12 delay
-  runs. The polled signal is present, but the 5\,s arm as a whole, with its maximum and mean together, did
-  not match eBPF on this hardware. Finding~2's claim about delay therefore holds only on our virtual
-  machine and only at the metric level.
+\item \emph{The arm-level delay result does not replicate.} R3 failed: the 5\,s polling arm reached MRR
+  0.61 against eBPF's 0.67, so it was not shown to be non-inferior. Under changing load (N3) it fell
+  clearly behind (0.54 versus 0.81). The polled signal itself was not weaker. On its own, the polled mean
+  RTT ranked the victim first in all 12 delay runs of Block R when polled every 1\,s (MRR 1.00) and in 8 of
+  12 when polled every 5\,s (0.82), against 0.64 for eBPF's mean srtt; in Block N the figures were 1.00
+  and 0.94 against 0.88. The 5\,s arm fell behind because its maximum RTT, a weak signal here (MRR 0.54
+  alone), competed with the mean under max-over-metrics ranking: the dilution of \S\ref{sec:rq3}.
+  Finding~2 therefore holds at the metric level on both platforms for Online Boutique, but not at the
+  arm level on native hardware. On Sock Shop, no RTT metric localised steady delay well (MRR at most 0.60).
 \item \emph{New fault classes need no eBPF.} For memory pressure, I/O throttling and a culprit pod, the
   extended counter arm placed the victim first in all 48 runs, as did the extended eBPF arm. The plain
   eBPF arm reached only 0.66 MRR on I/O. It needed the added off-CPU metrics to match counters that
-  PSI already provides. The culprit's own CPU use was visible in its cgroup statistics in 16 of 16 runs.
+  PSI already provides. For the culprit pod, both arms were scored on the victim, not on the culprit.
+  The culprit's own CPU use was visible in its cgroup statistics in 16 of 16 runs, but it was the only
+  busy pod on that CPU. On a busy node, cgroup statistics cannot show which pod delayed which; that
+  requires scheduler attribution~\cite{li2026schedblame,netflix2024noisy}, which we did not evaluate.
 \end{itemize}
 
 \paragraph{Other rankers.} As planned, we also ran five RCAEval methods (BARO, N-Sigma,
 $\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of all four blocks. RCD, which needs a
 separately patched library, was not run. Most methods performed poorly at 1\,s. BARO, for example,
-placed the victim first in 0.12--0.38 of runs in every condition of Blocks R and N, whatever the arm. The
+placed the victim first in 0.12--0.38 of runs in every condition of Blocks R and N, whatever the arm.
+The causal methods did not improve with the extra samples: on bursts, CIRCA and PC-PageRank placed the
+victim first in at most 0.33 of runs for any arm, no better than at 5\,s on the virtual machine. The
 contrasts came out as follows:
 \begin{itemize}
 \item \emph{Steady CPU and loss faults.} No method found eBPF significantly better, in any block.
@@ -647,22 +660,24 @@ matched eBPF for noisy neighbours (MRR 1.00 each) and were far ahead for loss (0
 Delay failed again (X3). The burst advantage did \emph{not} carry over: the eBPF arm reached MRR 0.61
 against 0.58 for the best arm without eBPF ($p=0.50$), and the metric-level contrast also failed (X5).
 \begin{itemize}
-\item \emph{No source localised network faults well on Sock Shop.} The best arm placed the burst victim
-  first in only 0.25 of runs.
+\item \emph{No source localised delay bursts well on Sock Shop.} The best arm placed the burst victim
+  first in only 3 of 12 runs. Counters still localised steady loss (MRR 0.94).
 \item \emph{Other services' RTT rose as well.} Delay on a victim raised the RTT seen by its callers
   (front-end, orders) and by its own database. Ranked by eBPF srtt maximum, the top service in the
   12 burst runs was front-end, carts, orders or catalogue-db, three runs each. This is the
   caller-propagation effect of \S\ref{sec:rq2}, and here it affected every RTT source alike.
-\item \emph{Traffic was lighter.} With 10 users, Sock Shop's load is much lighter than Online
-  Boutique's, so per-segment RTT had fewer samples.
+\item \emph{Sampling was not the limit.} In every burst run of both applications, the victim had eBPF
+  RTT samples in every second that overlapped a burst. Sock Shop's victims also carried more traffic than
+  Online Boutique's (median 246 versus 15--29\,kB/s before injection), despite its lighter load of 10 users.
 \end{itemize}
 eBPF's resolution helps only if the victim's own RTT stands out from its neighbours', and in Sock
 Shop it did not.
 
 \finding{6}{On native x86 hardware, under changing load, in a second application and for memory, I/O
-and culprit faults, counters matched or beat eBPF for CPU contention and loss. For steady delay, 5\,s
-socket polling fell behind eBPF. eBPF's advantage on sub-second bursts replicated on Online Boutique but
-not on Sock Shop, where no source localised network faults well. For memory and I/O, rankers without a
+and culprit faults, counters matched or beat eBPF for CPU contention and loss. For steady delay, the
+5\,s polling arm fell behind eBPF, although the polled mean RTT alone remained the best signal on Online
+Boutique. eBPF's advantage on sub-second bursts replicated on Online Boutique but not on Sock Shop, where
+no source localised delay bursts well. For memory and I/O, rankers without a
 noise floor favoured eBPF's off-CPU metrics.}
 
 % ======================================================================
@@ -671,8 +686,9 @@ noise floor favoured eBPF's off-CPU metrics.}
 \paragraph{Implications for practitioners.}
 For localising CPU contention and packet loss to a pod, PSI, cgroup statistics and per-namespace TCP
 counters were sufficient in every setting we tested, including native hardware, changing load and a
-second application. For steady delay, polled \texttt{ss} RTT was sufficient on our virtual machine but not
-on native hardware, where eBPF's in-kernel RTT was the steadier source. These interfaces are part of the
+second application. For steady delay, the polled \texttt{ss} mean RTT localised the victim on Online
+Boutique on both platforms, provided it was not combined with the noisier maximum under a
+max-over-metrics ranker. These interfaces are part of the
 mainline kernel and require no programs to be loaded into it, although some distributions build PSI
 disabled by default and require the \texttt{psi=1} boot parameter. eBPF remains the appropriate tool
 for questions that these interfaces cannot answer: identifying the culprit of contention rather than its
@@ -703,7 +719,8 @@ are mechanistic (PSI and run-queue probes measure the same waiting time; the \te
 tracepoint count the same retransmissions) and the burst advantage on Online Boutique. It also overturned
 the arm-level delay result, and the burst advantage did not carry over to the second application. Two small cloud instances are still far from a production cluster: we did not test tens of nodes,
 service meshes, or real incidents. Besides our ranker, we tested six RCAEval methods, three of them causal
-(\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data, so the comparison does not
+(\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data and on the replication's raw
+1\,s rows, so the comparison does not
 settle how causal discovery would use eBPF's resolution. We did not test learned, multi-modal RCA
 methods.
 
@@ -719,9 +736,11 @@ and runs on the same victim are not fully independent. The pre-registrations of 
 first two cost experiments were written to time-stamped files before each experiment, but were not lodged
 with a third-party registry, so their timing cannot be verified independently. The replication plan was
 pushed to the public repository before its first run, and the cost-scaling test was registered on OSF
-(\url{https://doi.org/10.17605/OSF.IO/KRXQT}) before its node was launched. Finally, the RTT probe
-attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose signature is not a stable
-interface, which is a practical cost of eBPF that counters and \texttt{ss} do not share. Our cost
+(\url{https://doi.org/10.17605/OSF.IO/KRXQT}) before its node was launched. Finally, the bpftrace RTT probe
+used on the virtual machine attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose
+signature is not a stable interface, which is a practical cost of eBPF that counters and \texttt{ss} do
+not share. The CO-RE collector used for the cost experiments and the replication avoids it by using the
+\texttt{tcp\_probe} tracepoint, which fires at the start of the same function. Our cost
 measurements (\S\ref{sec:rq5}) cover CPU time on two machines, one of whose load varied during the
 experiment. The per-pod cost of polling differed by a factor of about five between them while the order
 of the sources did not, so they establish the order of costs, not portable absolute values.
@@ -758,8 +777,9 @@ We compared eBPF with the strongest kernel telemetry that does not require it, u
 ranker for every source, first on a virtual machine and then, pre-registered, on native x86 hardware with
 changing load, further fault classes and a second application. For CPU contention and packet loss, eBPF
 never improved the localisation of the faulty service; the advantages reported for it elsewhere are
-measured against application metrics, which for these faults are a weak baseline. Steady delay was the
-one steady fault where eBPF's in-kernel RTT outperformed polling on native hardware. For delay bursts
+measured against application metrics, which for these faults are a weak baseline. For steady delay, the
+polled mean RTT remained the best single signal on Online Boutique, but on native hardware the 5\,s
+polling arm fell behind eBPF once its noisy maximum was included. For delay bursts
 shorter than the polling interval, eBPF gave a large benefit that persisted against 1\,s polling, at a
 lower CPU cost than that polling and one that barely grew with the number of pods, and replicated on the cluster, but it vanished in an application where
 no source separated the victim from its callers. eBPF's value for RCA therefore lies mainly in temporal

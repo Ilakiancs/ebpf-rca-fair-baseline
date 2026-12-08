@@ -32,9 +32,9 @@ RR is the mean reciprocal rank of the victim.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | neighbour: K not worse than E | 24 | 1.00 | 0.96 | +0.04 | 5.5e-6 | +0.04 [−0.04, 0.12] | 2.4e-5 | **holds** |
 | R2 | loss: K not worse than E | 12 | 0.81 | 0.48 | +0.33 | 0.0010 | +0.33 [0.09, 0.58] | 0.0020 | **holds** |
-| R3 | delay: S not worse than E | 12 | 0.61 | 0.67 | −0.06 | 0.25 | 0.00 [−0.10, 0.10] | 0.45 | **fails** |
-| R4 | bursts: E better than A0+K+S+S1 | 24 | 0.81 | 0.53 | +0.28 | 0.0027 | +0.23 [0.08, 0.38] | 0.012 | **holds** |
-| R5 | bursts: `ebpf_srtt_max_us` better than `ss1_rtt_max_ms` | 24 | 0.76 | 0.56 | +0.20 | 0.034 | +0.14 [−0.06, 0.33] | 0.16 | **holds** (not robust to victim) |
+| R3 | delay: S not worse than E | 12 | 0.61 | 0.67 | −0.06 | 0.25 | −0.06 [−0.22, 0.09] | 0.45 | **fails** |
+| R4 | bursts: E better than A0+K+S+S1 | 24 | 0.81 | 0.53 | +0.28 | 0.0027 | +0.28 [0.08, 0.47] | 0.012 | **holds** |
+| R5 | bursts: `ebpf_srtt_max_us` better than `ss1_rtt_max_ms` | 24 | 0.76 | 0.56 | +0.20 | 0.034 | +0.20 [−0.02, 0.42] | 0.16 | **holds** (not robust to victim) |
 
 Reading, as fixed in the plan ("Interpretation, fixed in advance"):
 
@@ -57,7 +57,7 @@ The load generator ran 1 to 3 replicas (30 users each), changed at random every 
 
 | | Contrast | n | RR a | RR b | Diff. | p | Mixed model [95% CI] |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| N1 | neighbour: K vs E | 16 | 1.00 | 0.97 | +0.03 | 4.8e-5 | 0.00 [−0.09, 0.09] |
+| N1 | neighbour: K vs E | 16 | 1.00 | 0.97 | +0.03 | 4.8e-5 | +0.03 [−0.03, 0.09] |
 | N2 | loss: K vs E | 8 | 0.82 | 0.61 | +0.20 | 0.0039 | +0.20 [−0.05, 0.45] |
 | N3 | delay: S vs E | 8 | 0.54 | 0.81 | −0.27 | 0.79 | −0.27 [−0.51, −0.03] |
 | N4 | bursts: E vs no-eBPF fast | 16 | 0.84 | 0.43 | +0.41 | 0.0019 | +0.41 [0.22, 0.61] |
@@ -91,19 +91,22 @@ The load generator ran 1 to 3 replicas (30 users each), changed at random every 
 | X1 | neighbour 3×100: K vs E | 12 | 1.00 | 1.00 | 0.00 | 2.4e-4 | 0.00 [0.00, 0.00] | holds |
 | X2 | loss 5%: K vs E | 12 | 0.94 | 0.30 | +0.65 | 2.4e-4 | +0.65 [0.48, 0.82] | holds |
 | X3 | delay 50 ms: S vs E | 12 | 0.54 | 0.60 | −0.06 | 0.12 | −0.06 [−0.24, 0.13] | **fails** |
-| X4 | bursts 100×0.5: E vs no-eBPF fast | 12 | 0.61 | 0.58 | +0.03 | 0.50 | 0.00 [−0.11, 0.11] | **fails** |
-| X5 | bursts: eBPF srtt max vs ss1 max | 12 | 0.61 | 0.51 | +0.10 | 0.13 | 0.00 | **fails** |
+| X4 | bursts 100×0.5: E vs no-eBPF fast | 12 | 0.61 | 0.58 | +0.03 | 0.50 | +0.03 [−0.03, 0.10] | **fails** |
+| X5 | bursts: eBPF srtt max vs ss1 max | 12 | 0.61 | 0.51 | +0.10 | 0.13 | +0.10 [−0.01, 0.20] | **fails** |
 
 - **Steady faults.** CPU contention and loss carry over to Sock Shop. For loss the counters are far ahead
   of eBPF (0.94 against 0.30).
 - **Delay.** It fails again, as in R and N.
 - **Bursts.** The eBPF advantage does **not** carry over. Under the plan's reading, this marks a claim
   that does not carry over to a second application.
-- **Why bursts fail on Sock Shop.** No source localises network faults well here. The best arm's AC@1
-  for bursts is 0.25, and for steady delay 0.33 (A0). Delay on a victim also raises the RTT seen by its callers
+- **Why bursts fail on Sock Shop.** No source localises delay well here (loss is fine: counters reach
+  0.94). The best arm's AC@1 for bursts is 0.25, and for steady delay 0.33 (A0). Delay on a victim also raises the RTT seen by its callers
   (front-end, orders) and by its own database (for example catalogue-db). Ranked by `ebpf_srtt_max_us`,
-  the top service in the 12 burst runs was front-end, carts, orders or catalogue-db, 3 runs each. With
-  10 users, traffic is also much lighter than in Online Boutique, so per-segment RTT has fewer samples.
+  the top service in the 12 burst runs was front-end, carts, orders or catalogue-db, 3 runs each.
+  Too few RTT samples is not the reason (`analysis/aws_burst_samples.py`, `burst_samples.csv`, added
+  after review): in every burst run of R, N and X the victim had an eBPF srtt value in every 1 s row that
+  overlapped a burst, and Sock Shop's victims carried more traffic than Online Boutique's despite only
+  10 users (median 246 against 15–29 kB/s before injection).
 - **At 1 s windows.** The results are the same: X1 and X2 hold, X3–X5 fail.
 - **Rankers.** For steady faults, no RCAEval method found eBPF better: BARO and N-Sigma favoured K for
   neighbour, CIRCA favoured K for loss. For delay and bursts, only ε-Diagnosis favoured E (p = 0.031
@@ -133,8 +136,10 @@ Per-arm RR at 5 s windows (`aws_arms.csv`):
 
 - In Block R, the combined arm without eBPF (A0+K+S+S1) reached 0.83 on steady delay, above eBPF's 0.67.
   - Under changing load (N) it fell to 0.59, against eBPF's 0.81.
-  - The delay result therefore depends on load stability. eBPF's in-kernel RTT is the steadier source
-    there.
+  - At the metric level, however, the polled mean stayed ahead under changing load too
+    (`analysis/aws_delay_metrics.py`, `delay_metrics.csv`, added after review): MRR 1.00 for
+    `ss1_rtt_mean_ms` and 0.94 for `ss_rtt_mean_ms`, against 0.88 for `ebpf_srtt_mean_us`. The arms fall
+    behind because their maximum metrics (0.44–0.55 alone) dilute the mean.
 - In Block R, `ss1_rtt_mean_ms` alone ranked the delay victim first in all 12 runs, and
   `ss_rtt_mean_ms` alone came out above `ebpf_srtt_mean`. The polled RTT metric carries the
   steady-delay signal. R3's shortfall comes from the S arm as a whole, where the other socket metrics
@@ -148,6 +153,10 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
 
 - **Overall accuracy.** Most methods are weak at 1 s. BARO's AC@1 is 0.12–0.38 in every condition of
   Blocks R and N, whatever the arm.
+  - The causal methods did not gain from the 1 s rows (about five times as many samples as the VM's 5 s
+    windows). On bursts, CIRCA and PC-PageRank placed the victim first in at most 0.33 of runs for any
+    arm in R, N and X, against at most 0.31 on the VM. Across all conditions their mean AC@1 was 0.40
+    (CIRCA) and 0.13 (PC-PageRank). Computed from the `baselines.csv` files after review.
 - **Steady CPU, loss and culprit (R1, R2, N1, N2, F3).** No method found eBPF significantly better.
 - **Delay (R3).** Mixed. BARO favoured S (p = 0.035) and ε-Diagnosis favoured E (p = 0.018).
 - **Bursts (R4, N4).** N-Sigma and ε-Diagnosis favoured E over A0+K+S+S1 in both blocks (p ≤ 0.008).
@@ -185,3 +194,14 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
      - image digests are in `results-aws-x/sockshop-version.txt`;
      - `scripts/aws/deploy-sockshop.sh` (commit 8d57bee) applies the same fix.
    - Block X then started again from its first run. No test or analysis changed.
+3. **Mixed-model optimiser corrected after the results (2026-12-08).**
+   - The registered model, RR difference ~ 1 + (1 | victim) fitted by REML, is unchanged. The
+     optimiser in `analysis/victims.py` changed from L-BFGS to Powell's method.
+   - With L-BFGS, statsmodels returned wrong intercepts whenever the victim variance was estimated at
+     zero, for example 0.00 for R3, whose paired mean is −0.06. It returned no interval for X5. The
+     warnings were suppressed, so this went unnoticed. With Powell's method, every estimate equals the
+     paired mean, as it must in this balanced design.
+   - Corrected rows are R3, R4, R5, N1, X4 and X5 above. No registered test uses the mixed model, so
+     no outcome changed. R5's interval still includes 0.
+   - The same fix changed one figure in the VM study, the loss contrast, from +0.17 [0.04, 0.29] to
+     +0.20 [0.06, 0.35].

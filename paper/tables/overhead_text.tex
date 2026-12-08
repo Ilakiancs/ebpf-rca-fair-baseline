@@ -87,9 +87,11 @@ cost per pod of the sock\_diag poller was larger than that of the CO-RE collecto
 \end{itemize}
 The per-pod cost of polling was about five times the estimate from the virtual machine; for eBPF it was
 1.4 times. Almost all of the poller's time was kernel time, about 5\,ms per namespace per poll at every
-pod count (1.1--1.6\,ms on the virtual machine), even though idle pods hold no sockets. This suggests
-that each dump walks node-wide socket tables rather than only the namespace's own sockets; we did not
-isolate the cause. Relative to no collection, the 1\,s pollers added about 13 percentage points of node
+pod count (1.1--1.6\,ms on the virtual machine), even though idle pods hold no sockets. This is
+consistent with each dump scanning a node-wide table: unless \texttt{net.ipv4.tcp\_child\_ehash\_entries}
+is set, network namespaces share the host's TCP hash table, whose size grows with
+memory~\cite{linuxipsysctl}, and a dump for one namespace walks it and filters by namespace. We did not
+verify this on our nodes. Relative to no collection, the 1\,s pollers added about 13 percentage points of node
 utilisation at 200 or more idle pods (one of eight cores), and the eBPF collectors at most 0.9.
 Median frontend latency changed by at most 0.6\,ms in any configuration.
 
@@ -102,9 +104,13 @@ saturate one core from $n=200$, so their linear slopes are underestimates.}
 \resizebox{\columnwidth}{!}{\input{tables/scaling.tex}}
 \end{table}
 
-Two caveats remain. BPF run time excludes the cost of dispatching to the programs, so the eBPF figures
+Three caveats remain. BPF run time excludes the cost of dispatching to the programs, so the eBPF figures
 are lower bounds. Idle pods add namespaces and cgroups but no traffic, so they measure the fixed per-pod
-cost, and the absolute values differed between our two machines. Within these limits, the extra
+cost, and the absolute values differed between our two machines. Finally, the scaling test varied the
+number of namespaces at a fixed load of 30 users. eBPF's cost grows instead with the event rate, since
+its programs run on every received segment and context switch. In the first cost experiment the bpftrace
+probes spent about 0.9\,\textmu{}s of BPF time per event, so at 100k events per second they would use
+at least 9\% of a core; a traffic sweep would be needed to place the crossover on that axis. Within these limits, the extra
 resolution needed for transients is not free for polling: matching eBPF's view of transients by polling
 faster costs more CPU than the eBPF probes that already outperform it, and the gap widens with the number
 of pods until the poller can no longer keep its interval.
