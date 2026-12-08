@@ -1,0 +1,6 @@
+{"fault": "bdelay", "service": "currencyservice", "level": "100x0.5", "repeat": 2,
+ "inject_time": 1796759215.132537999, "end_time": 1796759306.565577187, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "P", "node": "ip-172-31-4-247", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null,
+ "fast_poll_s": 0.1, "child_ehash": 1024}

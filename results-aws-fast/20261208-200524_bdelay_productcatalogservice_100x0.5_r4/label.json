@@ -1,0 +1,6 @@
+{"fault": "bdelay", "service": "productcatalogservice", "level": "100x0.5", "repeat": 4,
+ "inject_time": 1796760419.001737445, "end_time": 1796760510.644750002, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "P", "node": "ip-172-31-3-41", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null,
+ "fast_poll_s": 0.1, "child_ehash": 1024}

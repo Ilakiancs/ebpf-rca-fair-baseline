@@ -1,0 +1,15 @@
+tcp_child_ehash_entries=1024 on 2 nodes, set at 2026-12-08T19:28:30Z; all pods in default recreated
+node 172.31.3.41: 7.0.0-1021-aws 4 [    0.293264] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear) 
+node 172.31.4.247: 7.0.0-1021-aws 4 [    0.306302] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear) 
+adservice               ip-172-31-4-247   2026-12-08T19:28:32Z
+cartservice             ip-172-31-4-247   2026-12-08T19:28:32Z
+checkoutservice         ip-172-31-3-41    2026-12-08T19:28:32Z
+currencyservice         ip-172-31-4-247   2026-12-08T19:28:32Z
+emailservice            ip-172-31-4-247   2026-12-08T19:28:32Z
+frontend                ip-172-31-3-41    2026-12-08T19:28:33Z
+loadgenerator           ip-172-31-4-247   2026-12-08T19:28:33Z
+paymentservice          ip-172-31-4-247   2026-12-08T19:28:33Z
+productcatalogservice   ip-172-31-3-41    2026-12-08T19:28:33Z
+recommendationservice   ip-172-31-3-41    2026-12-08T19:28:34Z
+redis-cart              ip-172-31-3-41    2026-12-08T19:28:34Z
+shippingservice         ip-172-31-4-247   2026-12-08T19:28:34Z

@@ -47,6 +47,10 @@ Reading, as fixed in the plan ("Interpretation, fixed in advance"):
 - **R5's result depends on the victim mix.** Its mixed-model interval includes 0 and
   leave-one-victim-out reaches p = 0.16. It holds as tested, but it depends on which victims are in
   the set.
+- **Later limited.** A pre-registered block on the same kind of cluster (`results-aws-fast/`) repeated
+  the burst runs with a sock_diag poller. In 5 s windows, eBPF again beat `ss` at 1 s (0.71 against 0.56),
+  but not sock_diag at 1 s (0.69), and polling every 100 ms was non-inferior. In 1 s windows, eBPF beat
+  polling at every interval.
 
 ## Secondary (uncorrected)
 

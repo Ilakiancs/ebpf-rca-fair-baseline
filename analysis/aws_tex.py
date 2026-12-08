@@ -63,7 +63,7 @@ print(open(out).read())
 
 # Valid run counts per block, for the text.
 counts = {}
-for name, folder in (("R", "results-aws"), ("N", "results-aws-ns"), ("F", "results-aws-new"), ("X", "results-aws-x")):
+for name, folder in (("R", "results-aws"), ("N", "results-aws-ns"), ("F", "results-aws-new"), ("X", "results-aws-x"), ("P", "results-aws-fast")):
     labels = [json.load(open(f)) for f in glob.glob(os.path.join(root, folder, "2026*", "label.json"))]
     counts[name] = sum(1 for lb in labels if lb.get("valid"))
 with open(os.path.join(root, "paper", "tables", "aws_numbers.tex"), "w") as fh:

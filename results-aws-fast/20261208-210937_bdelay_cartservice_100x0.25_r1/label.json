@@ -1,0 +1,6 @@
+{"fault": "bdelay", "service": "cartservice", "level": "100x0.25", "repeat": 1,
+ "inject_time": 1796764271.611699056, "end_time": 1796764363.051731424, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "P", "node": "ip-172-31-4-247", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null,
+ "fast_poll_s": 0.1, "child_ehash": 1024}
