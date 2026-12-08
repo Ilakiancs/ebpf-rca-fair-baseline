@@ -148,8 +148,16 @@ Per-arm RR at 5 s windows (`aws_arms.csv`):
 ### RCAEval rankers (1 s rows)
 
 Produced by `analysis/baselines.py <block> --aws` (BARO, N-Sigma, ε-Diagnosis, CIRCA, PC-PageRank;
-RCAEval 1.12.3), then `analysis/aws_generality.py`, which writes `aws_generality.csv`. RCD needs a
-separately patched causal-learn and was not run. All p-values are two-sided Wilcoxon, uncorrected.
+RCAEval 1.12.3), then `analysis/aws_generality.py`, which writes `aws_generality.csv`. All p-values
+are two-sided Wilcoxon, uncorrected.
+
+Added 2026-12-08, after review: RCD, which needs causal-learn 0.1.2.3 with the four patched files
+RCAEval ships in `lib/causallearn/` (taken from RCAEval commit 3c3e25f), run separately with
+`baselines.py <block> --aws --methods rcd` on the same six arms. All 1,728 RCD calls succeeded. The
+same audit found that the Block N run redone after the excluded restart
+(`20261207-103509_neighbor_cartservice_3x100_r1`) had never been given to the other five methods; they
+were run on it then, so N1 now has n = 16 under every method. No conclusion changed: N1 under BARO
+went from p = 0.0044 to 0.0084, still favouring K.
 
 - **Overall accuracy.** Most methods are weak at 1 s. BARO's AC@1 is 0.12–0.38 in every condition of
   Blocks R and N, whatever the arm.
@@ -157,11 +165,15 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
     windows). On bursts, CIRCA and PC-PageRank placed the victim first in at most 0.33 of runs for any
     arm in R, N and X, against at most 0.31 on the VM. Across all conditions their mean AC@1 was 0.40
     (CIRCA) and 0.13 (PC-PageRank). Computed from the `baselines.csv` files after review.
+  - RCD did gain. Its mean AC@1 over all conditions and arms was 0.51, and it placed the victim
+    first in every noisy-neighbour run of R and N with both K and E (in X: 1.00 with K, 0.83 with E). On bursts its best arm reached 0.50.
 - **Steady CPU, loss and culprit (R1, R2, N1, N2, F3).** No method found eBPF significantly better.
 - **Delay (R3, N3).** Mixed. BARO favoured S in R and N (p = 0.035 and 0.031), and ε-Diagnosis favoured
   E in both (p = 0.018 and 0.031; N has 8 runs). Block N was left out of this line until the audit of
   2026-12-08.
-- **Bursts (R4, N4).** N-Sigma and ε-Diagnosis favoured E over A0+K+S+S1 in both blocks (p ≤ 0.008).
+- **Bursts (R4, N4).** N-Sigma, ε-Diagnosis and RCD favoured E over A0+K+S+S1 in both blocks
+  (p ≤ 0.019; RCD: AC@1 0.42 against 0.00 in R, p = 0.0001; 0.19 against 0.00 in N, p = 0.019). On
+  Sock Shop (X4) RCD showed no difference.
   BARO favoured the arm without eBPF in R (p = 0.0004).
 - **Memory and I/O (F1, F2).** E+ was clearly better than K+ under BARO, N-Sigma and, for I/O, CIRCA:
   AC@1 0.88–1.00 against 0.19–0.44, p ≤ 0.005.
@@ -170,7 +182,9 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
     In 22 of them it belonged to another service.
   - Without a noise floor, small deviations of such columns get large scores. This is the dilution
     effect of the main study.
-  - The F1/F2 equivalence therefore holds under our ranker (scorer v3) but is not robust to the ranker.
+  - RCD agreed with our ranker: AC@1 1.00 for both arms on memory, 0.94 (K+) and 1.00 (E+) on I/O.
+  - The F1/F2 equivalence therefore holds under our ranker (scorer v3) and RCD, but not under the
+    methods that score raw deviations.
 
 ## Deviations from the plan
 

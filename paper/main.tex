@@ -486,12 +486,12 @@ the six RCAEval methods. For the steady faults, no ranker found the eBPF arm sig
 \end{itemize}
 The burst advantage of eBPF over the best arm without it, including 1\,s polling, held under our ranker,
 BARO and N-Sigma ($p\leq3\times10^{-4}$), and in wins under $\epsilon$-Diagnosis (22 to 5). It did not
-appear under the causal methods RCD, CIRCA and PC-PageRank. Their \ACone on bursts was low for both arms
-($\leq0.31$, against a chance level of 0.09), and it stayed as low on the raw 1\,s rows of our
-replication, with about five times as many samples (\S\ref{sec:rq6}), so they did not use either source's
-signal well. The claim that eBPF adds nothing for steady faults is thus robust to the choice of
-ranker. The burst advantage holds for rankers that score per-service deviations, but our data cannot
-show it for causal discovery.
+appear under the causal methods RCD, CIRCA and PC-PageRank, whose \ACone on bursts was low for both
+arms ($\leq0.31$, against a chance level of 0.09). On the raw 1\,s rows of our replication, with about
+five times as many samples, CIRCA and PC-PageRank stayed as low, but RCD favoured the eBPF arm on Online
+Boutique (\S\ref{sec:rq6}). The claim that eBPF adds nothing for steady faults is thus robust to the
+choice of ranker. The burst advantage holds for rankers that score per-service deviations, and for one
+of three causal methods once it had 1\,s samples.
 
 \finding{3}{Arm-level comparisons of telemetry sources are confounded by the ranker. Max-over-metrics
 ranking penalises sources that contribute more metrics (telemetry dilution); per-source normalisation
@@ -634,27 +634,29 @@ otherwise. The mixed model (REML) has a random intercept per victim.}
 \end{itemize}
 
 \paragraph{Other rankers.} As planned, we also ran five RCAEval methods (BARO, N-Sigma,
-$\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of all four blocks. RCD, which needs a
-separately patched library, was not run. Most methods performed poorly at 1\,s. BARO, for example,
+$\epsilon$-Diagnosis, CIRCA, PC-PageRank) on the raw 1\,s rows of all four blocks, and later added RCD,
+which needs a separately patched library. Most methods performed poorly at 1\,s. BARO, for example,
 placed the victim first in 0.12--0.38 of runs in every condition of Blocks R and N, whatever the arm.
-The causal methods did not improve with the extra samples: on bursts, CIRCA and PC-PageRank placed the
-victim first in at most 0.33 of runs for any arm, no better than at 5\,s on the virtual machine. The
+CIRCA and PC-PageRank did not improve with the extra samples: on bursts they placed the victim first in
+at most 0.33 of runs for any arm, no better than at 5\,s on the virtual machine. RCD did better: it
+placed the victim first in every noisy-neighbour run of Blocks R and N, with counters and with eBPF. The
 contrasts came out as follows:
 \begin{itemize}
 \item \emph{Steady CPU and loss faults.} No method found eBPF significantly better, in any block.
 \item \emph{Delay.} Mixed: BARO favoured 5\,s polling in Blocks R and N, and $\epsilon$-Diagnosis
   favoured eBPF in Blocks R, N and X ($p\leq0.035$); the other methods showed no difference.
-\item \emph{Bursts.} N-Sigma and $\epsilon$-Diagnosis favoured the eBPF arm over the best arm without it
-  in Blocks R and N ($p\leq0.008$). BARO favoured the arm without eBPF in Block R. On Sock Shop, only
+\item \emph{Bursts.} N-Sigma, $\epsilon$-Diagnosis and RCD favoured the eBPF arm over the best arm
+  without it in Blocks R and N ($p\leq0.019$; RCD's \ACone 0.42 versus 0.00 in R). BARO favoured the arm without eBPF in Block R. On Sock Shop, only
   $\epsilon$-Diagnosis favoured eBPF ($p=0.023$).
 \item \emph{Memory and I/O.} Here the methods disagreed with our ranker. Under BARO and N-Sigma, and
   under CIRCA for I/O, the extended eBPF arm was clearly better than the extended counter arm (\ACone
   0.88--1.00 versus 0.19--0.44; $p\leq0.005$). In the counter arm, these methods were drawn to
   near-constant PSI \texttt{cpu.full} columns of other services, whose small deviations get large scores
-  without a noise floor. This is the dilution of \S\ref{sec:rq3} in another form.
+  without a noise floor. This is the dilution of \S\ref{sec:rq3} in another form. RCD, like our
+  ranker, placed the victim first in nearly every run with either arm (0.94--1.00).
 \end{itemize}
-The memory and I/O equivalence of Block F therefore depends on a ranker that handles near-constant
-baselines.
+The memory and I/O equivalence of Block F therefore depends on the ranker: it held under ours and under
+RCD, but not under the methods that score raw deviations of near-constant columns.
 
 \paragraph{A second application.} On Sock Shop (Block X), the steady-fault results carried over. Counters
 matched eBPF for noisy neighbours (MRR 1.00 each) and were far ahead for loss (0.94 versus 0.30).
@@ -720,8 +722,8 @@ are mechanistic (PSI and run-queue probes measure the same waiting time; the \te
 tracepoint count the same retransmissions) and the burst advantage on Online Boutique. It also overturned
 the arm-level delay result, and the burst advantage did not carry over to the second application. Two small cloud instances are still far from a production cluster: we did not test tens of nodes,
 service meshes, or real incidents. Besides our ranker, we tested six RCAEval methods, three of them causal
-(\S\ref{sec:rq3}). The causal methods performed poorly on our 5\,s data and on the replication's raw
-1\,s rows, so the comparison does not
+(\S\ref{sec:rq3}). All three performed poorly on our 5\,s data. On the replication's raw 1\,s rows,
+RCD improved and favoured eBPF on bursts, while CIRCA and PC-PageRank did not, so three methods do not
 settle how causal discovery would use eBPF's resolution. We did not test learned, multi-modal RCA
 methods.
 
