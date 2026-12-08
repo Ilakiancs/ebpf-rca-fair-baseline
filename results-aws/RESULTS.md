@@ -158,7 +158,9 @@ separately patched causal-learn and was not run. All p-values are two-sided Wilc
     arm in R, N and X, against at most 0.31 on the VM. Across all conditions their mean AC@1 was 0.40
     (CIRCA) and 0.13 (PC-PageRank). Computed from the `baselines.csv` files after review.
 - **Steady CPU, loss and culprit (R1, R2, N1, N2, F3).** No method found eBPF significantly better.
-- **Delay (R3).** Mixed. BARO favoured S (p = 0.035) and ε-Diagnosis favoured E (p = 0.018).
+- **Delay (R3, N3).** Mixed. BARO favoured S in R and N (p = 0.035 and 0.031), and ε-Diagnosis favoured
+  E in both (p = 0.018 and 0.031; N has 8 runs). Block N was left out of this line until the audit of
+  2026-12-08.
 - **Bursts (R4, N4).** N-Sigma and ε-Diagnosis favoured E over A0+K+S+S1 in both blocks (p ≤ 0.008).
   BARO favoured the arm without eBPF in R (p = 0.0004).
 - **Memory and I/O (F1, F2).** E+ was clearly better than K+ under BARO, N-Sigma and, for I/O, CIRCA:

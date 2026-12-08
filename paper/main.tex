@@ -460,7 +460,8 @@ one competitor rather than one per metric. Both recovered part of the counter ar
 \item at 5\% loss, from 0.58 to 0.83.
 \end{itemize}
 Neither rescued the eBPF arm, which stayed at 0.00--0.17 under 1\% loss, or the arm with every source,
-which stayed at or below 0.17. For the other faults, \ACone changed by at most one run per condition. The eBPF arm's competing
+which stayed at or below 0.17. For the other faults, \ACone changed by at most one run per condition, with one exception: the
+application-plus-counter arm at 50\,ms delay rose from 0.08 to 0.33 and 0.25. The eBPF arm's competing
 signals are not only noise. The frontend's RTT maximum genuinely rises when it calls a lossy victim, and
 unrelated services show run-queue spikes. Standardising across services cannot demote a signal that is
 genuinely largest on another service. Dilution is therefore partly a property of max-based ranking, and
@@ -641,8 +642,8 @@ victim first in at most 0.33 of runs for any arm, no better than at 5\,s on the 
 contrasts came out as follows:
 \begin{itemize}
 \item \emph{Steady CPU and loss faults.} No method found eBPF significantly better, in any block.
-\item \emph{Delay.} Mixed: BARO favoured 5\,s polling in Block R, and $\epsilon$-Diagnosis favoured eBPF
-  in Blocks R and X ($p\leq0.035$); the other methods showed no difference.
+\item \emph{Delay.} Mixed: BARO favoured 5\,s polling in Blocks R and N, and $\epsilon$-Diagnosis
+  favoured eBPF in Blocks R, N and X ($p\leq0.035$); the other methods showed no difference.
 \item \emph{Bursts.} N-Sigma and $\epsilon$-Diagnosis favoured the eBPF arm over the best arm without it
   in Blocks R and N ($p\leq0.008$). BARO favoured the arm without eBPF in Block R. On Sock Shop, only
   $\epsilon$-Diagnosis favoured eBPF ($p=0.023$).
