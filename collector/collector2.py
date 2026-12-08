@@ -18,8 +18,17 @@ Same metric names as collector.py for every metric that existed there, plus (for
                       blocked: uninterruptible, stopped or frozen), offcpu_blocked_max_us (longest
                       such interval), reclaim_per_s (seconds per second spent in memory reclaim)
 
+Fast polling (Block P, results-aws-fast/PREREG.md), only with --fast-poll: the sock_diag poller
+(core/build/sockdiag) runs alongside and dumps every pod's sockets every FAST_POLL s (0.1). Each tick
+gets, for every polling interval k in FAST_ARMS that is a multiple of FAST_POLL, the polls whose index
+is a multiple of k / FAST_POLL, so every arm keeps the blind spots of polling at k:
+  sd<k ms>_rtt_mean_ms  mean over those polls of the mean smoothed RTT of the pod's sockets
+  sd<k ms>_rtt_max_ms   max over those polls of the largest smoothed RTT
+(no row when no poll in the tick saw a socket, as for ss). With --cost-out, the poller's CPU time and
+poll count are written there as JSON when the collector stops.
+
 Output CSV: time, service, pod, metric, value  (the format of collector.py)
-Usage: collector2.py --out FILE [--tick 1] [--duration S]
+Usage: collector2.py --out FILE [--tick 1] [--duration S] [--fast-poll 0.1 --cost-out FILE]
 """
 import argparse
 import csv
@@ -28,6 +37,7 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +45,77 @@ sys.path.insert(0, HERE)
 import collector as col  # noqa: E402
 
 CORE = os.path.join(HERE, "core", "build", "core_collector")
+SOCKDIAG = os.path.join(HERE, "core", "build", "sockdiag")
 SS5_EVERY = 5  # ticks
+FAST_ARMS = (0.1, 0.2, 0.5, 1.0)  # polling intervals derived from the fast poller (s)
+
+
+class FastPoller:
+    """Runs the sock_diag poller every `interval` s over the given pods and keeps its polls."""
+
+    def __init__(self, interval, uid_pids):
+        self.interval = interval
+        self.pid2uid = {str(p): u for u, p in uid_pids.items()}
+        self.proc = subprocess.Popen([SOCKDIAG, str(interval), "0", *self.pid2uid], stdout=subprocess.PIPE,
+                                     stderr=sys.stderr, text=True)
+        for line in self.proc.stdout:
+            if line.startswith('{"ready"'):
+                break
+        self.lock = threading.Lock()
+        self.polls, self.count = [], 0
+        threading.Thread(target=self._read, daemon=True).start()
+
+    def _read(self):
+        for line in self.proc.stdout:
+            if not line.startswith('{"t"'):
+                continue
+            msg = json.loads(line)
+            with self.lock:
+                self.polls.append((self.count, msg["pods"]))
+                self.count += 1
+
+    def take(self):
+        """Metrics per pod uid from the polls since the last call."""
+        with self.lock:
+            polls, self.polls = self.polls, []
+        out = {}
+        for k in FAST_ARMS:
+            step = round(k / self.interval)
+            if step < 1 or abs(step * self.interval - k) > 1e-9:
+                continue
+            name = f"sd{round(k * 1000)}"
+            acc = {}
+            for idx, pods in polls:
+                if idx % step:
+                    continue
+                for pid, (n, mean, mx) in pods.items():
+                    uid = self.pid2uid.get(pid)
+                    if uid and n > 0:
+                        a = acc.setdefault(uid, [0.0, 0, 0.0])
+                        a[0] += mean
+                        a[1] += 1
+                        a[2] = max(a[2], mx)
+            for uid, (sm, c, mx) in acc.items():
+                out.setdefault(uid, {}).update({f"{name}_rtt_mean_ms": sm / c, f"{name}_rtt_max_ms": mx})
+        return out
+
+    def stop(self, cost_out):
+        ticks = os.sysconf("SC_CLK_TCK")
+        try:
+            with open(f"/proc/{self.proc.pid}/stat") as f:
+                fields = f.read().rsplit(")", 1)[1].split()
+            user_s, sys_s = int(fields[11]) / ticks, int(fields[12]) / ticks
+        except OSError:
+            user_s = sys_s = None
+        self.proc.terminate()
+        try:
+            self.proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+        if cost_out:
+            with open(cost_out, "w") as f:
+                json.dump({"interval_s": self.interval, "pods": len(self.pid2uid), "polls": self.count,
+                           "user_s": user_s, "sys_s": sys_s}, f)
 
 
 def extra_counters(cg_dir):
@@ -125,6 +205,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--tick", type=float, default=1.0)
     ap.add_argument("--duration", type=float, default=0)
+    ap.add_argument("--fast-poll", type=float, default=0, help="sock_diag polling interval in s (0: off)")
+    ap.add_argument("--cost-out", help="where to write the fast poller's CPU time (JSON)")
     args = ap.parse_args()
     core = subprocess.Popen([CORE, "-x", str(args.tick)], stdout=subprocess.PIPE, stderr=sys.stderr, text=True)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
@@ -146,6 +228,18 @@ def run(args, core):
     pod_cgs = {u: c for u, c in col.find_pod_cgroups().items() if u in pods}
     cg2uid = cgroup_map(pod_cgs)
     prev = {u: {**col.cgroup_counters(c), **extra_counters(c)} for u, c in pod_cgs.items()}
+    fast = None
+    if args.fast_poll:
+        fast = FastPoller(args.fast_poll, {u: c["pid"] for u, c in prev.items() if c.get("pid")})
+        fast.take()  # drop polls from before the first tick
+    try:
+        loop(args, core, pods, pod_cgs, cg2uid, prev, fast)
+    finally:
+        if fast:
+            fast.stop(args.cost_out)
+
+
+def loop(args, core, pods, pod_cgs, cg2uid, prev, fast):
     prev_time = start = time.time()
     ticks = 0
     with open(args.out, "w", newline="") as f:
@@ -170,6 +264,7 @@ def run(args, core):
                     pass
             ns2uid = {c["netns"]: u for u, c in curs.items() if c.get("netns")}
             ebpf = ebpf_metrics(msg, cg2uid, ns2uid, dt)
+            sd = fast.take() if fast else {}
             for uid, cur in curs.items():
                 p = prev.get(uid, {})
                 m = col.rates(p, cur, dt)
@@ -180,6 +275,7 @@ def run(args, core):
                     m["ss_rtt_mean_ms"] = m["ss_rtt_max_ms"] = None
                 m.update(EBPF_ZERO)
                 m.update(ebpf.get(uid, {}))
+                m.update(sd.get(uid, {}))
                 prev[uid] = cur
                 name, service = pods[uid]
                 for metric, value in m.items():

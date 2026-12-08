@@ -12,6 +12,9 @@
 #            times), 4 services x 2 repeats
 #   BLOCK=F  new faults (memory pressure, I/O saturation, noisy neighbour pod), 4 services x 4 repeats
 #   BLOCK=X  second application (Sock Shop, deploy-sockshop.sh first): 4 faults, 4 services x 3 repeats
+#   BLOCK=P  sub-second socket polling against eBPF on delay bursts (results-aws-fast/PREREG.md):
+#            per-namespace TCP hash tables (prep_fast.sh first), sock_diag polled every 100 ms,
+#            2 burst levels, 4 services x 4 repeats
 # Smoke test: BLOCK=R SERVICES=currencyservice REPEATS=1 LEVELS="neighbor:3x100" OUT=/pilot/results-smoke
 #
 # Resumable as run_pilot.sh: a run is skipped if a valid run of the same fault, service, level and
@@ -26,6 +29,8 @@ case "$BLOCK" in
      REPEATS="${REPEATS:-2}"; OUT="${OUT:-/pilot/results-aws-ns}"; SHAPE="${SHAPE:-1}" ;;
   F) LEVELS="${LEVELS:-mem:16 io:5 culprit:2}"
      REPEATS="${REPEATS:-4}"; OUT="${OUT:-/pilot/results-aws-new}"; SHAPE="${SHAPE:-0}" ;;
+  P) LEVELS="${LEVELS:-bdelay:100x0.5 bdelay:100x0.25}"
+     REPEATS="${REPEATS:-4}"; OUT="${OUT:-/pilot/results-aws-fast}"; SHAPE="${SHAPE:-0}" ;;
   X) LEVELS="${LEVELS:-neighbor:3x100 delay:50 loss:5 bdelay:100x0.5}"
      SERVICES="${SERVICES:-catalogue carts user payment}"
      REPEATS="${REPEATS:-3}"; OUT="${OUT:-/pilot/results-aws-x}"; SHAPE="${SHAPE:-0}" ;;
@@ -43,6 +48,16 @@ mkdir -p "$OUT"
 
 mapfile -t NODE_IPS < <($K get nodes -o jsonpath='{range .items[*]}{.status.addresses[?(@.type=="InternalIP")].address}{"\n"}{end}')
 node_ip() { $K get node "$1" -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}'; }
+
+FAST_POLL=""; CHILD_EHASH=0
+if [ "$BLOCK" = P ]; then
+  FAST_POLL=0.1
+  for ip in "${NODE_IPS[@]}"; do  # prep_fast.sh sets the tables and recreates the pods
+    v=$($SSH "root@$ip" sysctl -n net.ipv4.tcp_child_ehash_entries)
+    [ "$v" -gt 0 ] || { echo "node $ip: tcp_child_ehash_entries=$v; run prep_fast.sh first" >&2; exit 1; }
+    CHILD_EHASH=$v
+  done
+fi
 
 # Restart count and node of every application pod. The load generator is left out: Block N scales it
 # on purpose, and its pods coming and going are not a fault in the application.
@@ -124,7 +139,9 @@ while read -r fault svc level rep <&3; do
   # script dies. Wait until every node has written its first row before the baseline starts.
   pids=()
   for ip in "${NODE_IPS[@]}"; do
-    $SSH "root@$ip" "python3 /pilot/collector/collector2.py --out /tmp/run_$id.csv --duration $dur" \
+    fast_args=""
+    [ -n "$FAST_POLL" ] && fast_args="--fast-poll $FAST_POLL --cost-out /tmp/run_$id.cost.json"
+    $SSH "root@$ip" "python3 /pilot/collector/collector2.py --out /tmp/run_$id.csv --duration $dur $fast_args" \
       2> "$dir/collector_$ip.log" &
     pids+=($!)
   done
@@ -153,7 +170,10 @@ while read -r fault svc level rep <&3; do
     else
       $SSH "root@$ip" "tail -n +2 /tmp/run_$id.csv" >> "$dir/metrics.csv"
     fi
-    $SSH "root@$ip" "rm -f /tmp/run_$id.csv"
+    if [ -n "$FAST_POLL" ]; then
+      $SSH "root@$ip" "cat /tmp/run_$id.cost.json" > "$dir/poller_$ip.json" || true
+    fi
+    $SSH "root@$ip" "rm -f /tmp/run_$id.csv /tmp/run_$id.cost.json"
   done
 
   restarts_after=$(restarts)
@@ -175,7 +195,8 @@ while read -r fault svc level rep <&3; do
  "inject_time": $inject_time, "end_time": $end_time, "baseline_s": $BASELINE,
  "valid": $valid, "invalid_reason": "$reason",
  "block": "$BLOCK", "node": "$vnode", "nodes": ${#NODE_IPS[@]}, "tick_s": 1, "shaped_load": $([ "$SHAPE" = 1 ] && echo true || echo false),
- "culprit": $([ "$fault" = culprit ] && echo '"noisy"' || echo null)}
+ "culprit": $([ "$fault" = culprit ] && echo '"noisy"' || echo null),
+ "fast_poll_s": ${FAST_POLL:-null}, "child_ehash": $CHILD_EHASH}
 EOF
   sleep "$COOLDOWN"
 done 3< "$plan"
