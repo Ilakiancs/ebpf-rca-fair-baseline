@@ -1,0 +1,126 @@
+by,level,source,n,ac1,mrr
+level,100x0.25,ebpf_srtt_max_us,40,0.525,0.6390873015873015
+level,100x0.25,ss1_rtt_max_ms,40,0.225,0.3867766955266955
+level,100x0.25,ssr1_rtt_max_ms,40,0.3,0.4488997113997114
+level,100x0.25,sd100_rtt_max_ms,40,0.4,0.5348322510822511
+level,100x0.25,sd200_rtt_max_ms,40,0.4,0.5460921717171716
+level,100x0.25,sd500_rtt_max_ms,40,0.3,0.4706060606060607
+level,100x0.25,sd1000_rtt_max_ms,40,0.1,0.3309136002886003
+level,100x0.25,sda100_rtt_max_ms,40,0.4,0.5448511904761905
+level,100x0.25,sda200_rtt_max_ms,40,0.4,0.5521825396825397
+level,100x0.25,sda500_rtt_max_ms,40,0.4,0.5385615079365079
+level,100x0.25,sda1000_rtt_max_ms,40,0.2,0.40291756854256855
+level,100x0.25,sdr100_rtt_max_ms,40,0.4,0.5495039682539683
+level,100x0.25,sdr1000_rtt_max_ms,40,0.175,0.38633026695526695
+level,100x0.25,E eBPF,40,0.625,0.7273908730158729
+level,100x0.25,S1 socket polling 1s,40,0.25,0.4392469336219336
+level,100x0.25,"A0+K+S+SD100 (no eBPF, 100 ms polling)",40,0.425,0.5567388167388168
+level,100x0.25,"A0+K+S+SDA100 (no eBPF, active 100 ms polling)",40,0.375,0.5177895021645021
+level,100x0.25,SD100 sock_diag 100 ms,40,0.475,0.6058044733044733
+level,100x0.25,SD200 sock_diag 200 ms,40,0.45,0.5916982323232324
+level,100x0.25,SD500 sock_diag 500 ms,40,0.375,0.5440584415584416
+level,100x0.25,SD1000 sock_diag 1000 ms,40,0.1,0.34794823232323224
+level,100x0.25,SDA100 active sock_diag 100 ms,40,0.45,0.6044850288600289
+level,100x0.25,SDA200 active sock_diag 200 ms,40,0.55,0.6579761904761904
+level,100x0.25,SDA500 active sock_diag 500 ms,40,0.425,0.5868858225108224
+level,100x0.25,SDA1000 active sock_diag 1000 ms,40,0.225,0.412136544011544
+level,100x0.5,ebpf_srtt_max_us,40,0.725,0.8223232323232322
+level,100x0.5,ss1_rtt_max_ms,40,0.6,0.7113897907647908
+level,100x0.5,ssr1_rtt_max_ms,40,0.65,0.7359054834054833
+level,100x0.5,sd100_rtt_max_ms,40,0.65,0.7769444444444444
+level,100x0.5,sd200_rtt_max_ms,40,0.6,0.7486805555555556
+level,100x0.5,sd500_rtt_max_ms,40,0.7,0.7840873015873016
+level,100x0.5,sd1000_rtt_max_ms,40,0.6,0.6973421717171717
+level,100x0.5,sda100_rtt_max_ms,40,0.675,0.7776704545454546
+level,100x0.5,sda200_rtt_max_ms,40,0.65,0.7612310606060605
+level,100x0.5,sda500_rtt_max_ms,40,0.625,0.7481673881673881
+level,100x0.5,sda1000_rtt_max_ms,40,0.475,0.6194660894660895
+level,100x0.5,sdr100_rtt_max_ms,40,0.75,0.8176199494949493
+level,100x0.5,sdr1000_rtt_max_ms,40,0.5,0.6328183621933622
+level,100x0.5,E eBPF,40,0.675,0.7964691558441559
+level,100x0.5,S1 socket polling 1s,40,0.65,0.7634027777777778
+level,100x0.5,"A0+K+S+SD100 (no eBPF, 100 ms polling)",40,0.7,0.8135227272727275
+level,100x0.5,"A0+K+S+SDA100 (no eBPF, active 100 ms polling)",40,0.7,0.8191666666666666
+level,100x0.5,SD100 sock_diag 100 ms,40,0.675,0.8085227272727273
+level,100x0.5,SD200 sock_diag 200 ms,40,0.65,0.8001893939393939
+level,100x0.5,SD500 sock_diag 500 ms,40,0.725,0.8281944444444445
+level,100x0.5,SD1000 sock_diag 1000 ms,40,0.6,0.7116477272727273
+level,100x0.5,SDA100 active sock_diag 100 ms,40,0.7,0.8045941558441558
+level,100x0.5,SDA200 active sock_diag 200 ms,40,0.65,0.7801893939393939
+level,100x0.5,SDA500 active sock_diag 500 ms,40,0.625,0.7430366161616162
+level,100x0.5,SDA1000 active sock_diag 1000 ms,40,0.6,0.6944742063492063
+group,Block P victims,ebpf_srtt_max_us,40,0.7,0.8354166666666668
+group,Block P victims,ss1_rtt_max_ms,40,0.4,0.5771726190476191
+group,Block P victims,ssr1_rtt_max_ms,40,0.45,0.6004067460317459
+group,Block P victims,sd100_rtt_max_ms,40,0.575,0.7523214285714286
+group,Block P victims,sd200_rtt_max_ms,40,0.5,0.7208333333333333
+group,Block P victims,sd500_rtt_max_ms,40,0.55,0.7258333333333333
+group,Block P victims,sd1000_rtt_max_ms,40,0.3,0.5203075396825396
+group,Block P victims,sda100_rtt_max_ms,40,0.575,0.7410714285714286
+group,Block P victims,sda200_rtt_max_ms,40,0.55,0.7300000000000001
+group,Block P victims,sda500_rtt_max_ms,40,0.6,0.7544047619047618
+group,Block P victims,sda1000_rtt_max_ms,40,0.3,0.5247123015873015
+group,Block P victims,sdr100_rtt_max_ms,40,0.6,0.7508333333333332
+group,Block P victims,sdr1000_rtt_max_ms,40,0.275,0.5026289682539683
+group,Block P victims,E eBPF,40,0.75,0.8583333333333332
+group,Block P victims,S1 socket polling 1s,40,0.425,0.6097916666666666
+group,Block P victims,"A0+K+S+SD100 (no eBPF, 100 ms polling)",40,0.575,0.7465277777777778
+group,Block P victims,"A0+K+S+SDA100 (no eBPF, active 100 ms polling)",40,0.6,0.7409623015873017
+group,Block P victims,SD100 sock_diag 100 ms,40,0.65,0.7973214285714285
+group,Block P victims,SD200 sock_diag 200 ms,40,0.55,0.7370833333333333
+group,Block P victims,SD500 sock_diag 500 ms,40,0.625,0.7696428571428571
+group,Block P victims,SD1000 sock_diag 1000 ms,40,0.275,0.4854166666666666
+group,Block P victims,SDA100 active sock_diag 100 ms,40,0.625,0.7571825396825397
+group,Block P victims,SDA200 active sock_diag 200 ms,40,0.675,0.80625
+group,Block P victims,SDA500 active sock_diag 500 ms,40,0.625,0.7746825396825396
+group,Block P victims,SDA1000 active sock_diag 1000 ms,40,0.325,0.5080979437229437
+group,new victims,ebpf_srtt_max_us,40,0.55,0.6259938672438672
+group,new victims,ss1_rtt_max_ms,40,0.425,0.5209938672438673
+group,new victims,ssr1_rtt_max_ms,40,0.5,0.5843984487734488
+group,new victims,sd100_rtt_max_ms,40,0.475,0.5594552669552669
+group,new victims,sd200_rtt_max_ms,40,0.5,0.573939393939394
+group,new victims,sd500_rtt_max_ms,40,0.45,0.5288600288600289
+group,new victims,sd1000_rtt_max_ms,40,0.4,0.5079482323232323
+group,new victims,sda100_rtt_max_ms,40,0.5,0.5814502164502164
+group,new victims,sda200_rtt_max_ms,40,0.5,0.5834136002886003
+group,new victims,sda500_rtt_max_ms,40,0.425,0.5323241341991342
+group,new victims,sda1000_rtt_max_ms,40,0.375,0.4976713564213564
+group,new victims,sdr100_rtt_max_ms,40,0.55,0.6162905844155844
+group,new victims,sdr1000_rtt_max_ms,40,0.4,0.5165196608946608
+group,new victims,E eBPF,40,0.55,0.6655266955266955
+group,new victims,S1 socket polling 1s,40,0.475,0.5928580447330447
+group,new victims,"A0+K+S+SD100 (no eBPF, 100 ms polling)",40,0.55,0.6237337662337662
+group,new victims,"A0+K+S+SDA100 (no eBPF, active 100 ms polling)",40,0.475,0.5959938672438673
+group,new victims,SD100 sock_diag 100 ms,40,0.5,0.617005772005772
+group,new victims,SD200 sock_diag 200 ms,40,0.55,0.654804292929293
+group,new victims,SD500 sock_diag 500 ms,40,0.475,0.6026100288600288
+group,new victims,SD1000 sock_diag 1000 ms,40,0.425,0.5741792929292929
+group,new victims,SDA100 active sock_diag 100 ms,40,0.525,0.651896645021645
+group,new victims,SDA200 active sock_diag 200 ms,40,0.525,0.6319155844155844
+group,new victims,SDA500 active sock_diag 500 ms,40,0.425,0.555239898989899
+group,new victims,SDA1000 active sock_diag 1000 ms,40,0.5,0.5985128066378066
+pooled,pooled,ebpf_srtt_max_us,80,0.625,0.7307052669552669
+pooled,pooled,ss1_rtt_max_ms,80,0.4125,0.5490832431457431
+pooled,pooled,ssr1_rtt_max_ms,80,0.475,0.5924025974025975
+pooled,pooled,sd100_rtt_max_ms,80,0.525,0.6558883477633477
+pooled,pooled,sd200_rtt_max_ms,80,0.5,0.6473863636363636
+pooled,pooled,sd500_rtt_max_ms,80,0.5,0.6273466810966811
+pooled,pooled,sd1000_rtt_max_ms,80,0.35,0.5141278860028861
+pooled,pooled,sda100_rtt_max_ms,80,0.5375,0.6612608225108225
+pooled,pooled,sda200_rtt_max_ms,80,0.525,0.6567068001443002
+pooled,pooled,sda500_rtt_max_ms,80,0.5125,0.6433644480519479
+pooled,pooled,sda1000_rtt_max_ms,80,0.3375,0.511191829004329
+pooled,pooled,sdr100_rtt_max_ms,80,0.575,0.6835619588744589
+pooled,pooled,sdr1000_rtt_max_ms,80,0.3375,0.5095743145743146
+pooled,pooled,E eBPF,80,0.65,0.7619300144300144
+pooled,pooled,S1 socket polling 1s,80,0.45,0.6013248556998557
+pooled,pooled,"A0+K+S+SD100 (no eBPF, 100 ms polling)",80,0.5625,0.685130772005772
+pooled,pooled,"A0+K+S+SDA100 (no eBPF, active 100 ms polling)",80,0.5375,0.6684780844155844
+pooled,pooled,SD100 sock_diag 100 ms,80,0.575,0.7071636002886003
+pooled,pooled,SD200 sock_diag 200 ms,80,0.55,0.6959438131313131
+pooled,pooled,SD500 sock_diag 500 ms,80,0.55,0.686126443001443
+pooled,pooled,SD1000 sock_diag 1000 ms,80,0.35,0.5297979797979797
+pooled,pooled,SDA100 active sock_diag 100 ms,80,0.575,0.7045395923520924
+pooled,pooled,SDA200 active sock_diag 200 ms,80,0.6,0.7190827922077923
+pooled,pooled,SDA500 active sock_diag 500 ms,80,0.525,0.6649612193362193
+pooled,pooled,SDA1000 active sock_diag 1000 ms,80,0.4125,0.5533053751803753

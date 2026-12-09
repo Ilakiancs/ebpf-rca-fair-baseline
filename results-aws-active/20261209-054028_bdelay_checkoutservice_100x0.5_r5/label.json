@@ -1,0 +1,6 @@
+{"fault": "bdelay", "service": "checkoutservice", "level": "100x0.5", "repeat": 5,
+ "inject_time": 1796794922.396907996, "end_time": 1796795014.019283368, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "Q", "node": "ip-172-31-25-106", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null,
+ "fast_poll_s": 0.1, "child_ehash": 1024}

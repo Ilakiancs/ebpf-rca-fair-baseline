@@ -50,7 +50,9 @@ Reading, as fixed in the plan ("Interpretation, fixed in advance"):
 - **Later limited.** A pre-registered block on the same kind of cluster (`results-aws-fast/`) repeated
   the burst runs with a sock_diag poller. In 5 s windows, eBPF again beat `ss` at 1 s (0.71 against 0.56),
   but not sock_diag at 1 s (0.69), and polling every 100 ms was non-inferior. In 1 s windows, eBPF beat
-  polling at every interval.
+  polling at every interval. A further pre-registered block (`results-aws-active/`, eight victims) found
+  that a poller reading only sockets with new data every 100 ms matched eBPF in 1 s windows (0.48 against
+  0.46), while once per second it did not (0.32).
 
 ## Secondary (uncorrected)
 

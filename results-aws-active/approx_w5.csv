@@ -1,0 +1,3 @@
+approx,real,n,mrr_approx,mrr_real,same_rank
+sdr100_rtt_max_ms,sda100_rtt_max_ms,80,0.6835619588744589,0.6612608225108225,0.725
+sdr1000_rtt_max_ms,sda1000_rtt_max_ms,80,0.5095743145743146,0.511191829004329,0.7625

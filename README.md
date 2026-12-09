@@ -20,10 +20,11 @@ and all arms are ranked by the same method.
   noisy maximum diluted the mean.
 - **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling with `ss`. This was
   pre-registered and replicated on the cluster with Online Boutique, but not with Sock Shop, where no
-  source localised delay bursts well, although the victim's RTT was sampled during every burst. A later
-  pre-registered block limits it: in 5 s windows, eBPF did not beat a netlink (sock_diag) poller at 1 s,
-  and polling every 100 ms was non-inferior; in 1 s windows, eBPF beat polling at every interval, 100 ms
-  included, about half of it because the poller reports stale RTTs of idle connections (exploratory).
+  source localised delay bursts well, although the victim's RTT was sampled during every burst. Two later
+  pre-registered blocks limit it: in 5 s windows, eBPF did not beat a netlink (sock_diag) poller at 1 s,
+  and polling every 100 ms was non-inferior. In 1 s windows, eBPF beat polling of all sockets at every
+  interval, but a poller that read only sockets with new data every 100 ms matched it (not at 1 s). That
+  poller would cost several times as much CPU as eBPF at a few hundred pods.
 - **Fragile comparisons.** Adding metrics to a max-over-metrics ranker can hide a perfect signal
   (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
   looks better.
@@ -32,7 +33,8 @@ and all arms are ranked by the same method.
   eBPF's (0.0055% of a core per pod), and from 200 idle pods it used a full core and could no longer
   poll every second. Most of that cost came from the TCP hash table that all network namespaces share by
   default: with `net.ipv4.tcp_child_ehash_entries` set, the cost per pod fell about 100-fold, below
-  eBPF's, whose cost grows instead with traffic. Polling every 100 ms cost 0.063 ms per pod per poll.
+  eBPF's, whose cost grows instead with traffic. Polling every 100 ms cost 0.05–0.06 ms per pod per poll,
+  with or without skipping idle sockets.
 
 ## Repository layout
 
@@ -42,7 +44,7 @@ and all arms are ranked by the same method.
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
 | `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `prep_fast.sh`, `run_scale.sh`, `run_traffic.sh` |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`, `traffic.py`), faster polling (`fastpoll.py`, `fastpoll_explore.py`) |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`, `traffic.py`), faster polling (`fastpoll.py`, `fastpoll_explore.py`, `activepoll.py`, `activepoll_explore.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |
@@ -63,6 +65,7 @@ and all arms are ranked by the same method.
 | Cost scaling with pod count, registered on [OSF](https://doi.org/10.17605/OSF.IO/KRXQT) (RQ5) | `results-aws-scale/` | 96 |
 | Cost against traffic, and shared versus per-namespace TCP hash tables, pre-registered (RQ5) | `results-aws-traffic/` | 108 |
 | Polling every 100 ms to 1 s against eBPF on delay bursts, pre-registered (RQ7) | `results-aws-fast/` | 32 |
+| Active-only polling (sockets with new data) against eBPF, eight victims, pre-registered (RQ7) | `results-aws-active/` | 80 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.
@@ -130,7 +133,7 @@ after `KEY` (default `ebpf-research`); see the comments at its top.
 scripts/aws/cluster.sh up 2 && scripts/aws/cluster.sh setup
 ```
 
-On the first node, as root, `BLOCK=R /pilot/scripts/aws/run_cluster.sh` runs one block (R, N, F, X or P;
+On the first node, as root, `BLOCK=R /pilot/scripts/aws/run_cluster.sh` runs one block (R, N, F, X, P or Q;
 X needs `deploy-sockshop.sh` first, P needs `prep_fast.sh`). Then copy the results back and stop paying:
 
 ```bash
@@ -169,6 +172,16 @@ Fetch, tear down and analyse; the results and deviations are in
 ```bash
 python3 analysis/fastpoll.py . --tex paper/tables/fastpoll.tex
 python3 analysis/fastpoll_explore.py . > results-aws-fast/explore.txt
+```
+
+The active-only polling block (RQ7, Block Q) runs the same way, with `OUT=/pilot/results-aws-active` for
+`prep_fast.sh`, `VICTIMS` set to the eight victims for `place.sh`, and `BLOCK=Q` for the runner. The
+results and deviations are in [`results-aws-active/RESULTS.md`](results-aws-active/RESULTS.md):
+
+```bash
+python3 analysis/activepoll.py . --tex paper/tables/activepoll.tex
+python3 analysis/baselines.py results-aws-active --aws --window 1 --arms E,SD100,SDA100
+python3 analysis/activepoll_explore.py .
 ```
 
 ## Citation

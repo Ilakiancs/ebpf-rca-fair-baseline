@@ -1,0 +1,43 @@
+Exploratory, not pre-registered; p-values uncorrected.
+
+A. Leave-one-victim-out, 1 s windows: p with each victim dropped
+                             A1        A2       B1
+adservice              2.13e-10    0.0167    0.113
+cartservice            2.43e-11    0.0387     0.24
+checkoutservice        1.87e-10     0.017   0.0404
+currencyservice        2.03e-10    0.0127     0.11
+paymentservice         4.07e-10  5.75e-05  0.00181
+productcatalogservice  3.25e-10    0.0658   0.0912
+recommendationservice  2.68e-12    0.0298    0.217
+shippingservice        2.23e-10    0.0395    0.192 
+
+B. Per level and victim group, 1 s windows: mean RR of a and b, p
+             by test  n  rr_a  rr_b     p
+       100x0.25   A1 40 0.405 0.412 0.000
+       100x0.25   A2 40 0.405 0.348 0.032
+       100x0.25   B1 40 0.412 0.348 0.053
+        100x0.5   A1 40 0.550 0.504 0.000
+        100x0.5   A2 40 0.550 0.555 0.083
+        100x0.5   B1 40 0.504 0.555 0.299
+Block P victims   A1 40 0.547 0.512 0.000
+Block P victims   A2 40 0.547 0.418 0.001
+Block P victims   B1 40 0.512 0.418 0.004
+    new victims   A1 40 0.407 0.405 0.000
+    new victims   A2 40 0.407 0.485 0.487
+    new victims   B1 40 0.405 0.485 0.810 
+
+C. Victim traffic in the baseline, share of 1 s ticks (mean over runs)
+                       ebpf_zero  sda100_zero  sd100_repeat
+victim                                                     
+adservice                   0.00         0.01          0.08
+cartservice                 0.00         0.00          0.05
+checkoutservice             0.56         0.68          0.76
+currencyservice             0.00         0.00          0.12
+paymentservice              0.59         0.74          0.76
+productcatalogservice       0.00         0.00          0.07
+recommendationservice       0.00         0.00          0.08
+shippingservice             0.10         0.15          0.24 
+
+D. 5 s windows, eBPF against all-sockets 100 ms polling
+D-sup: ebpf_srtt_max_us 0.731 vs sd100_rtt_max_ms 0.656, p 0.0108, mixed 0.075 [0.019, 0.131], LOVO max p 0.0423
+D-noninf: sd100_rtt_max_ms 0.656 vs ebpf_srtt_max_us 0.731, p 1.25e-05, mixed -0.075 [-0.131, -0.019], LOVO max p 0.000278

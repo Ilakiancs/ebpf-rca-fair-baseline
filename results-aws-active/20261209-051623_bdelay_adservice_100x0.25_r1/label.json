@@ -1,0 +1,6 @@
+{"fault": "bdelay", "service": "adservice", "level": "100x0.25", "repeat": 1,
+ "inject_time": 1796793477.773336601, "end_time": 1796793569.431052478, "baseline_s": 90,
+ "valid": true, "invalid_reason": "",
+ "block": "Q", "node": "ip-172-31-30-168", "nodes": 2, "tick_s": 1, "shaped_load": false,
+ "culprit": null,
+ "fast_poll_s": 0.1, "child_ehash": 1024}
