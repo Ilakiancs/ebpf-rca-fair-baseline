@@ -1,0 +1,52 @@
+A. bursts caught (416 bursts, 32 runs):
+   ebpf 0.83  sd100 0.80  sd1000 0.66  ss1 0.61
+   sd1000 and ss1 disagree on 0.16 of bursts (68); eBPF and sd100 on 0.05
+   per run, bursts caught (sd1000 - ss1) against reciprocal rank (sd1000 - ss1), 5 s windows: Spearman 0.32, p = 0.073
+
+B. mean z by second within the 7 s cycle (1 s windows), victim:
+phase      0     1    2    3    4    5    6
+src                                        
+ebpf     8.8  50.8  4.3  1.6  1.2  1.0  1.2
+sd100    6.5  48.3  4.8  1.5  1.4  1.1  1.4
+sd1000   2.2  29.3  3.2  1.1  0.9  0.9  0.8
+ss1     14.3   4.5  1.2  0.8  0.8  0.7  1.0
+   other services:
+phase      0     1     2     3     4     5     6
+src                                             
+ebpf    1.49  2.95  1.99  1.43  1.44  1.43  1.55
+sd100   0.81  3.04  1.15  0.81  0.76  0.77  0.76
+sd1000  0.74  1.34  1.02  0.73  0.72  0.74  0.72
+ss1     0.95  1.08  0.76  0.72  0.76  0.71  0.71
+
+C. what v3 ranks on in 1 s windows (median over runs):
+        victim_mz  top_other_mz
+src                            
+ebpf         0.64          0.69
+sd100        0.67          0.99
+sd1000       0.51          0.91
+ss1          0.55          0.80
+   service with the highest median z other than the victim (runs):
+   ebpf: frontend 12, redis-cart 9, productcatalogservice 5, recommendationservice 5, cartservice 1
+   sd100: frontend 12, emailservice 10, paymentservice 4, redis-cart 3, productcatalogservice 2, recommendationservice 1
+
+D. service-seconds with no eBPF segment but a polled RTT: 0.15
+   paymentservice 0.60, checkoutservice 0.53, emailservice 0.41, shippingservice 0.12, adservice 0.01, recommendationservice 0.00, currencyservice 0.00, productcatalogservice 0.00, frontend 0.00, redis-cart 0.00, cartservice 0.00
+   seconds repeating the previous value: sd100 0.61 on ['checkoutservice', 'emailservice', 'paymentservice', 'shippingservice'], 0.15 elsewhere; eBPF 0.20 and 0.00 (its repeats are mostly 0)
+
+F. exploratory tests per interval (uncorrected one-sided p; LOVO = largest p leaving one victim out):
+   5 s windows, sd100 not worse than eBPF: MRR 0.693 vs 0.708, p = 0.0016, LOVO max p = 0.022
+   5 s windows, sd200 not worse than eBPF: MRR 0.721 vs 0.708, p = 0.0012, LOVO max p = 0.015
+   5 s windows, sd500 not worse than eBPF: MRR 0.689 vs 0.708, p = 0.049, LOVO max p = 0.21
+   5 s windows, sd1000 not worse than eBPF: MRR 0.690 vs 0.708, p = 0.066, LOVO max p = 0.38
+   1 s windows, eBPF better than sd100: MRR 0.527 vs 0.361, p = 0.00034, LOVO max p = 0.0066
+   1 s windows, eBPF better than sd200: MRR 0.527 vs 0.348, p = 0.00019, LOVO max p = 0.0037
+   1 s windows, eBPF better than sd500: MRR 0.527 vs 0.306, p = 0.00015, LOVO max p = 0.0037
+   1 s windows, eBPF better than sd1000: MRR 0.527 vs 0.276, p = 3.7e-05, LOVO max p = 0.00087
+
+E. MRR with and without the low-traffic services as candidates (post hoc):
+src                  ebpf  sd100  sd1000    ss1
+window without_low                             
+1.0    False        0.527  0.361   0.276  0.344
+       True         0.528  0.451   0.336  0.438
+5.0    False        0.708  0.693   0.690  0.561
+       True         0.708  0.701   0.713  0.620

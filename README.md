@@ -21,8 +21,9 @@ and all arms are ranked by the same method.
 - **Sub-second delay bursts.** eBPF was clearly better, even against 1 s polling with `ss`. This was
   pre-registered and replicated on the cluster with Online Boutique, but not with Sock Shop, where no
   source localised delay bursts well, although the victim's RTT was sampled during every burst. A later
-  pre-registered block limits it: in 5 s windows, a netlink (sock_diag) poller matched eBPF at every
-  interval from 100 ms to 1 s; in 1 s windows, eBPF beat polling at every interval, 100 ms included.
+  pre-registered block limits it: in 5 s windows, eBPF did not beat a netlink (sock_diag) poller at 1 s,
+  and polling every 100 ms was non-inferior; in 1 s windows, eBPF beat polling at every interval, 100 ms
+  included, about half of it because the poller reports stale RTTs of idle connections (exploratory).
 - **Fragile comparisons.** Adding metrics to a max-over-metrics ranker can hide a perfect signal
   (telemetry dilution). The scorer, and for memory and I/O faults the ranker, can change which source
   looks better.
@@ -41,7 +42,7 @@ and all arms are ranked by the same method.
 | `faults/inject.sh` | Noisy-neighbour, in-container CPU stress, NetEm delay/loss and delay/loss bursts |
 | `scripts/` | VM setup, application deployment, experiment runners (`run_pilot.sh`, `run_overhead.sh`, `run_overhead2.sh`) |
 | `scripts/aws/` | AWS testbed: `cluster.sh` (launch, set up, fetch, tear down), `run_cluster.sh` (multi-node runner), `deploy-sockshop.sh`, `prep_fast.sh`, `run_scale.sh`, `run_traffic.sh` |
-| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`, `traffic.py`), faster polling (`fastpoll.py`) |
+| `analysis/` | Ranker and scorers (`analyze.py`), single-metric ranking, paired tests, other rankers (`baselines.py`), AWS analysis (`aws.py`, `aws_delay_metrics.py`, `aws_burst_samples.py`), cost analysis (`overhead.py`, `overhead2.py`, `scaling.py`, `scaling_explore.py`, `traffic.py`), faster polling (`fastpoll.py`, `fastpoll_explore.py`) |
 | `results*/` | Raw data: one folder per run with `metrics.csv`, `label.json` and logs |
 | `results-*/PREREG.md` | Pre-registrations, written before the first run of each experiment |
 | `paper/` | LaTeX source; `make_figs.py` regenerates every figure and table from the data |
@@ -167,6 +168,7 @@ Fetch, tear down and analyse; the results and deviations are in
 
 ```bash
 python3 analysis/fastpoll.py . --tex paper/tables/fastpoll.tex
+python3 analysis/fastpoll_explore.py . > results-aws-fast/explore.txt
 ```
 
 ## Citation

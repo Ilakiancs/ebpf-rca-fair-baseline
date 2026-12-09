@@ -10,8 +10,8 @@ including 1\,s polling (20/10/2, $+0.32$, $p=1.3\times10^{-4}$, $r=0.89$); its \
 advantage on sub-second transients is not merely a polling-rate effect: polling five times faster
 narrowed the gap but did not close it. We expected this, since a 1\,s poll samples a 0.25--0.5\,s burst
 only when it happens to fall inside it, whereas a per-segment probe sees every affected segment. A later
-pre-registered block (\S\ref{sec:rq7}) showed that this explanation is incomplete: a netlink poller reading
-the same RTT once per second matched eBPF in 5\,s windows.
+pre-registered block (\S\ref{sec:rq7}) showed that this explanation is incomplete: eBPF did not beat a netlink
+poller reading the same RTT once per second in 5\,s windows.
 
 \finding{4}{For delay bursts shorter than the polling interval, eBPF provides a substantial and
 statistically robust localisation benefit (pre-registered, $p<10^{-3}$ for all three hypotheses), even

@@ -43,8 +43,9 @@ As registered:
 - **P2 and P3 hold.** Polling every 100 ms with per-namespace tables matched eBPF on these bursts. P3's
   mixed-model interval reaches below −0.1 and one victim left out raises its p to 0.12, so it rests
   partly on which victims are sampled. P2's lower bound is −0.116, just past the margin.
-- **Read together**, the three tests do not show that sub-second polling was needed: sock_diag at 1 s
-  already matched eBPF (P1), and Q1 shows no trend with the interval.
+- **Read together**, the three tests do not show that sub-second polling was needed: eBPF did not beat
+  sock_diag at 1 s (P1), and Q1 shows no trend with the interval. P1 failing does not show that 1 s polling
+  is non-inferior, though; the exploratory tests below do not show that either.
 
 ## Q1: accuracy by polling interval (pooled, 32 runs)
 
@@ -104,10 +105,38 @@ same rank).
   0.56). The arm-level contrast of E against the `ss` 1 s arm was smaller (0.73 against 0.63, p = 0.13).
   So with 5 s windows, the burst advantage of eBPF over 1 s polling held against `ss` but not against
   sock_diag reading the same field at the same rate.
-- **Sampling phase does not explain Q3.** The burst period (7 s) is a whole number of ticks, so each
-  poller samples every burst at the same phase within a run. The phase of the `ss` sample relative to
-  burst onset did not predict its rank (Spearman ρ = −0.07, p = 0.70, 5 s windows).
-- We did not determine what eBPF sees at 1 s windows that 100 ms polling does not.
+- **The phase of the `ss` sample alone does not explain Q3.** The burst period (7 s) is a whole number of
+  ticks, so each poller samples every burst at about the same phase within a run. The phase of the `ss`
+  sample relative to burst onset did not predict its rank (Spearman ρ = −0.07, p = 0.70, 5 s windows).
+
+The rest of this section was written after the analysis above, from `analysis/fastpoll_explore.py`
+(output in `explore.txt`).
+
+- **Each interval, tested.** In 5 s windows, sock_diag was non-inferior to eBPF (margin 0.1) at 100 ms
+  (p = 0.0016) and 200 ms (p = 0.0012), not clearly at 500 ms (p = 0.049, leave-one-victim-out max
+  p = 0.21) or 1 s (p = 0.066). In 1 s windows, eBPF beat sock_diag at every interval (p ≤ 3.4 × 10⁻⁴,
+  leave-one-victim-out max p ≤ 0.0066). All uncorrected.
+- **Q3: the two 1 s pollers sample at different instants.** `ss` runs when the tick ends and is stamped
+  with that time; the sock_diag 1 s arm is one poll at a fixed point inside the tick. The `ss` series
+  correlates best with sock_diag one row later (median correlation 0.68 against 0.56 in the same row),
+  and the victim's `ss` score peaks one second earlier in the burst cycle than sock_diag's. A burst lifts
+  the smoothed RTT only briefly, so each poller catches a different subset of bursts: of 416, sock_diag
+  at 1 s caught 66% and `ss` 61% (value around the burst above the 95th percentile of the baseline), and
+  they disagreed on 16%. Per run, the difference in bursts caught tracked the difference in reciprocal rank
+  only weakly (Spearman 0.32, p = 0.073). This explains part of Q3 at most.
+- **1 s windows: the gap is between the bursts, not in them.** 100 ms polling caught 80% of bursts and
+  eBPF 83%; they disagreed on 5%, and the victim's mean score in the second after onset was similar
+  (48 and 51). Only 14% of 1 s windows hold a burst, so scorer v3 (median over the fault window) ranks on
+  the seconds between bursts. There, the victim's median score was similar for both (0.67 and 0.64), but
+  the strongest other service scored 0.99 under sock_diag against 0.69 under eBPF. For sock_diag that
+  service was email in 10 runs and payment in 4; for eBPF never one of the four low-traffic services.
+- **Stale RTTs of idle connections.** On payment, checkout, email and shipping, 61% of sock_diag's 1 s
+  values repeated the previous second's exactly (15% elsewhere): the poller reports the last smoothed RTT
+  of an established socket even when no segment has passed. eBPF saw no segment in 60%, 53%, 41% and
+  12% of their seconds and recorded 0. Removing these four services as candidates, post hoc (no victim is
+  one of them), raised sock_diag's 1 s MRR from 0.36 to 0.45 and `ss`'s from 0.34 to 0.44, while eBPF's
+  stayed 0.53. Stale values thus account for about half of the gap. A poller that skips sockets with no
+  data since its last poll (`tcpi_last_data_recv`) might close more of it; not tested.
 
 ## Deviations from the plan
 
