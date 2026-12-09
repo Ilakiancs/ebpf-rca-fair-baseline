@@ -53,6 +53,9 @@ Reading, as fixed in the plan ("Interpretation, fixed in advance"):
   polling at every interval. A further pre-registered block (`results-aws-active/`, eight victims) found
   that a poller reading only sockets with new data every 100 ms matched eBPF in 1 s windows (0.48 against
   0.46), while once per second it did not (0.32).
+  A last pre-registered cost block (`results-aws-costfast/`) found that this 100 ms poller cost less than
+  the CO-RE eBPF collector on a node with 14 pods and heavy traffic, and up to 6.9 times more with hundreds
+  of pods; the two broke even at about 16 to 114 pods, depending on traffic.
 
 ## Secondary (uncorrected)
 
