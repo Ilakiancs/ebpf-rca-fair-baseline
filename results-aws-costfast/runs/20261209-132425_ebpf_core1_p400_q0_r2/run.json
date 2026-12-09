@@ -1,0 +1,22 @@
+{
+  "mode": "ebpf_core1",
+  "repeat": 2,
+  "idle": 400,
+  "qps": 0,
+  "pods": 413,
+  "child_ehash": 1024,
+  "pod_sockets": 92,
+  "node_busy_frac": 0.10390602419587927,
+  "ctxt_per_s": 59007.50069570732,
+  "cost": {
+    "mode": "ebpf_core1",
+    "seconds": 60.0,
+    "user_s": 0.6139799999999997,
+    "sys_s": 0.10849599999999998,
+    "window_s": 60.514971017837524,
+    "ticks": 60,
+    "bpf_progs": 5,
+    "bpf_run_ns": 1068176200,
+    "bpf_run_cnt": 5439555
+  }
+}

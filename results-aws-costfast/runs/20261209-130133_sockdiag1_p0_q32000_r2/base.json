@@ -1,0 +1,16 @@
+{
+  "pods": 14,
+  "child_ehash": 1024,
+  "pod_sockets": 156,
+  "node_busy_frac": 0.26836463540962935,
+  "ctxt_per_s": 82342.13089630089,
+  "cost": {
+    "mode": "sockdiag1",
+    "seconds": 60.0,
+    "user_s": 0.0064690000000000025,
+    "sys_s": 0.051027,
+    "window_s": 60.00153422355652,
+    "polls": 61,
+    "pods": 14
+  }
+}

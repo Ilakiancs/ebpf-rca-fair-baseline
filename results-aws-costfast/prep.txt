@@ -1,0 +1,1 @@
+tcp_child_ehash_entries=1024 set at 2026-12-09T11:39:28Z, before any pod in default existed

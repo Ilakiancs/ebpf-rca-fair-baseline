@@ -1,0 +1,20 @@
+{
+  "mode": "sockdiag1",
+  "repeat": 1,
+  "idle": 100,
+  "qps": 32000,
+  "pods": 114,
+  "child_ehash": 1024,
+  "pod_sockets": 156,
+  "node_busy_frac": 0.30161250642989734,
+  "ctxt_per_s": 91533.97481823488,
+  "cost": {
+    "mode": "sockdiag1",
+    "seconds": 60.0,
+    "user_s": 0.032402000000000035,
+    "sys_s": 0.35,
+    "window_s": 60.00665235519409,
+    "polls": 61,
+    "pods": 114
+  }
+}
