@@ -6,7 +6,7 @@
 # Each run: wait until healthy -> start collector2.py on every node (1 s ticks) -> BASELINE s normal
 # -> fault injected on the node that hosts the victim -> TAIL s -> collect and merge the CSVs.
 #
-# Blocks (see /pilot/results-aws/PREREG.md):
+# Blocks (see /pilot/results-aws/PREREG.md; P and Q have their own):
 #   BLOCK=R  replication on real multi-node x86: the paper's key fault levels, 4 services x 3 repeats
 #   BLOCK=N  the same faults under non-stationary load (load generator replicas change at random
 #            times), 4 services x 2 repeats
@@ -15,6 +15,8 @@
 #   BLOCK=P  sub-second socket polling against eBPF on delay bursts (results-aws-fast/PREREG.md):
 #            per-namespace TCP hash tables (prep_fast.sh first), sock_diag polled every 100 ms,
 #            2 burst levels, 4 services x 4 repeats
+#   BLOCK=Q  active-only socket polling against eBPF (results-aws-active/PREREG.md): as P, with the
+#            poller's active-only arms, 2 burst levels, 8 services x 5 repeats
 # Smoke test: BLOCK=R SERVICES=currencyservice REPEATS=1 LEVELS="neighbor:3x100" OUT=/pilot/results-smoke
 #
 # Resumable as run_pilot.sh: a run is skipped if a valid run of the same fault, service, level and
@@ -31,6 +33,9 @@ case "$BLOCK" in
      REPEATS="${REPEATS:-4}"; OUT="${OUT:-/pilot/results-aws-new}"; SHAPE="${SHAPE:-0}" ;;
   P) LEVELS="${LEVELS:-bdelay:100x0.5 bdelay:100x0.25}"
      REPEATS="${REPEATS:-4}"; OUT="${OUT:-/pilot/results-aws-fast}"; SHAPE="${SHAPE:-0}" ;;
+  Q) LEVELS="${LEVELS:-bdelay:100x0.5 bdelay:100x0.25}"
+     SERVICES="${SERVICES:-currencyservice productcatalogservice cartservice recommendationservice adservice checkoutservice shippingservice paymentservice}"
+     REPEATS="${REPEATS:-5}"; OUT="${OUT:-/pilot/results-aws-active}"; SHAPE="${SHAPE:-0}" ;;
   X) LEVELS="${LEVELS:-neighbor:3x100 delay:50 loss:5 bdelay:100x0.5}"
      SERVICES="${SERVICES:-catalogue carts user payment}"
      REPEATS="${REPEATS:-3}"; OUT="${OUT:-/pilot/results-aws-x}"; SHAPE="${SHAPE:-0}" ;;
@@ -50,7 +55,7 @@ mapfile -t NODE_IPS < <($K get nodes -o jsonpath='{range .items[*]}{.status.addr
 node_ip() { $K get node "$1" -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}'; }
 
 FAST_POLL=""; CHILD_EHASH=0
-if [ "$BLOCK" = P ]; then
+if [ "$BLOCK" = P ] || [ "$BLOCK" = Q ]; then
   FAST_POLL=0.1
   for ip in "${NODE_IPS[@]}"; do  # prep_fast.sh sets the tables and recreates the pods
     v=$($SSH "root@$ip" sysctl -n net.ipv4.tcp_child_ehash_entries)

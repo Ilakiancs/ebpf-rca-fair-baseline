@@ -1,5 +1,5 @@
 #!/bin/bash
-# Block P (results-aws-fast/PREREG.md). Run on the server node as root after place.sh. Gives every
+# Blocks P and Q (results-aws-fast/PREREG.md, results-aws-active/PREREG.md; OUT=/pilot/results-aws-active for Q). Run on the server node as root after place.sh. Gives every
 # network namespace created from now on its own TCP hash table on every node
 # (net.ipv4.tcp_child_ehash_entries, which applies only to namespaces created after it is set), then
 # recreates every pod in default so that the application runs in such namespaces, and records it.

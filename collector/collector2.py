@@ -27,6 +27,13 @@ is a multiple of k / FAST_POLL, so every arm keeps the blind spots of polling at
 (no row when no poll in the tick saw a socket, as for ss). With --cost-out, the poller's CPU time and
 poll count are written there as JSON when the collector stops.
 
+Active-only arms (Block Q, results-aws-active/PREREG.md), from the same polls: for interval k, only the
+sockets that received a segment in the last k ms (since that arm's previous poll), as eBPF sees them:
+  sda<k ms>_rtt_mean_ms  mean over those polls of the mean smoothed RTT of the pod's active sockets
+  sda<k ms>_rtt_max_ms   max over those polls of the largest such RTT
+A pod whose polls in the tick found sockets but none active gets 0, as eBPF reports 0 when it sees no
+segment.
+
 Output CSV: time, service, pod, metric, value  (the format of collector.py)
 Usage: collector2.py --out FILE [--tick 1] [--duration S] [--fast-poll 0.1 --cost-out FILE]
 """
@@ -48,6 +55,7 @@ CORE = os.path.join(HERE, "core", "build", "core_collector")
 SOCKDIAG = os.path.join(HERE, "core", "build", "sockdiag")
 SS5_EVERY = 5  # ticks
 FAST_ARMS = (0.1, 0.2, 0.5, 1.0)  # polling intervals derived from the fast poller (s)
+ACTIVE_MS = (100, 200, 500, 1000)  # activity windows the poller reports (sockdiag.c), in its order
 
 
 class FastPoller:
@@ -84,19 +92,31 @@ class FastPoller:
             if step < 1 or abs(step * self.interval - k) > 1e-9:
                 continue
             name = f"sd{round(k * 1000)}"
-            acc = {}
+            ka = ACTIVE_MS.index(round(k * 1000)) if round(k * 1000) in ACTIVE_MS else None
+            acc, act = {}, {}
             for idx, pods in polls:
                 if idx % step:
                     continue
-                for pid, (n, mean, mx) in pods.items():
+                for pid, v in pods.items():
                     uid = self.pid2uid.get(pid)
+                    n, mean, mx = v[:3]
                     if uid and n > 0:
                         a = acc.setdefault(uid, [0.0, 0, 0.0])
                         a[0] += mean
                         a[1] += 1
                         a[2] = max(a[2], mx)
+                        if ka is not None and len(v) >= 3 + 3 * len(ACTIVE_MS):
+                            na, meana, mxa = v[3 + 3 * ka:6 + 3 * ka]
+                            b = act.setdefault(uid, [0.0, 0, 0.0])
+                            if na > 0:
+                                b[0] += meana
+                                b[1] += 1
+                                b[2] = max(b[2], mxa)
             for uid, (sm, c, mx) in acc.items():
                 out.setdefault(uid, {}).update({f"{name}_rtt_mean_ms": sm / c, f"{name}_rtt_max_ms": mx})
+            for uid, (sm, c, mx) in act.items():
+                out.setdefault(uid, {}).update({f"sda{round(k * 1000)}_rtt_mean_ms": sm / c if c else 0.0,
+                                                f"sda{round(k * 1000)}_rtt_max_ms": mx})
         return out
 
     def stop(self, cost_out):

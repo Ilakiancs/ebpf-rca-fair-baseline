@@ -6,8 +6,14 @@
 // At start it enters each given pid's network namespace once, opens a NETLINK_SOCK_DIAG socket
 // there (a netlink socket stays bound to the namespace it was created in), and returns. Every
 // INTERVAL seconds it dumps IPv4 and IPv6 established sockets per namespace and prints one line:
-//   {"t": <unix s>, "pods": {"<pid>": [n_sockets, mean_rtt_ms, max_rtt_ms], ...}}
+//   {"t": <unix s>, "pods": {"<pid>": [n_sockets, mean_rtt_ms, max_rtt_ms,
+//                                      n_100, mean_100, max_100, n_200, ..., n_1000, mean_1000, max_1000], ...}}
 // RTT is tcpi_rtt (smoothed RTT, us) / 1000: the first number of ss's "rtt:a/b" field.
+// The first three numbers cover every established socket (Block P). Block Q (results-aws-active/PREREG.md)
+// adds one triple per activity window A in ACTIVE_MS: the same over only the sockets that received a
+// segment in the last A ms, min(tcpi_last_data_recv, tcpi_last_ack_recv) < A. The eBPF probe
+// (tcp_probe, on every received segment) sees exactly those sockets; an idle socket keeps reporting the
+// RTT it had when it last carried traffic.
 // Usage: sockdiag <interval_s> <duration_s, 0 = until killed> <pid> [<pid> ...]
 #define _GNU_SOURCE
 #include <errno.h>
@@ -33,6 +39,16 @@ static volatile sig_atomic_t stop;
 static void on_signal(int sig) { (void)sig; stop = 1; }
 
 struct stats { long n; double sum_ms, max_ms; };
+static const unsigned ACTIVE_MS[] = {100, 200, 500, 1000};
+#define N_ACTIVE (sizeof(ACTIVE_MS) / sizeof(ACTIVE_MS[0]))
+
+static void add(struct stats *st, double ms)
+{
+	st->n++;
+	st->sum_ms += ms;
+	if (ms > st->max_ms)
+		st->max_ms = ms;
+}
 
 static int open_in_netns(int pid)
 {
@@ -56,7 +72,7 @@ static int open_in_netns(int pid)
 	return sk;
 }
 
-static void dump_family(int sk, int family, struct stats *st)
+static void dump_family(int sk, int family, struct stats *st, struct stats *act)
 {
 	struct {
 		struct nlmsghdr nlh;
@@ -86,10 +102,12 @@ static void dump_family(int sk, int family, struct stats *st)
 					continue;
 				struct tcp_info *ti = RTA_DATA(a);
 				double ms = ti->tcpi_rtt / 1000.0;
-				st->n++;
-				st->sum_ms += ms;
-				if (ms > st->max_ms)
-					st->max_ms = ms;
+				add(st, ms);
+				unsigned age = ti->tcpi_last_data_recv < ti->tcpi_last_ack_recv ?
+					       ti->tcpi_last_data_recv : ti->tcpi_last_ack_recv;
+				for (unsigned k = 0; k < N_ACTIVE; k++)
+					if (age < ACTIVE_MS[k])
+						add(&act[k], ms);
 			}
 		}
 	}
@@ -127,11 +145,14 @@ int main(int argc, char **argv)
 		for (int i = 0; i < n; i++) {
 			if (socks[i] < 0)
 				continue;
-			struct stats st = {0};
-			dump_family(socks[i], AF_INET, &st);
-			dump_family(socks[i], AF_INET6, &st);
-			printf("%s\"%d\":[%ld,%.3f,%.3f]", first ? "" : ",", pids[i], st.n,
+			struct stats st = {0}, act[N_ACTIVE] = {{0}};
+			dump_family(socks[i], AF_INET, &st, act);
+			dump_family(socks[i], AF_INET6, &st, act);
+			printf("%s\"%d\":[%ld,%.3f,%.3f", first ? "" : ",", pids[i], st.n,
 			       st.n ? st.sum_ms / st.n : 0.0, st.max_ms);
+			for (unsigned k = 0; k < N_ACTIVE; k++)
+				printf(",%ld,%.3f,%.3f", act[k].n, act[k].n ? act[k].sum_ms / act[k].n : 0.0, act[k].max_ms);
+			printf("]");
 			first = 0;
 		}
 		printf("}}\n");

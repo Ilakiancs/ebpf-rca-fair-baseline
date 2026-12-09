@@ -174,6 +174,10 @@ def main():
     if args.aws:
         import aws  # noqa: E402  (also extends the arm table with K+ and E+)
         ARMS.update(aws.ARMS)
+        import activepoll  # noqa: E402  (polling arms of Blocks P and Q; pick them with --arms)
+        import fastpoll  # noqa: E402
+        ARMS.update(fastpoll.FAST_ARMS)
+        ARMS.update(activepoll.ACTIVE_ARMS)
         runs = []
         for name in sorted(os.listdir(args.root)):
             d = os.path.join(args.root, name)
