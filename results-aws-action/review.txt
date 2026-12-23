@@ -1,0 +1,52 @@
+4000 simulated studies per case, one-sided 5%, in % of studies; simulation error about 0.3 at 5%
+
+A. THE HIGH ERROR RATES
+                                        claim made  false for a wider population  false for these eight services
+H1, a few services far below 0                10.8                          10.8                             0.0
+H3, losses of 20 in few services              10.6                          10.6                             0.0
+H3, losses of 50 in few services              43.6                          43.6                             0.0
+
+B. RULES FOR H3 ON NEW CASES: how often H3 is accepted
+                                                         t-test    bad run  agreement  sign flip   Stringer   Stringer    betting    betting
+                                                                                                   seen gap   any loss   seen gap   any loss
+runs independent, true loss exactly 5
+  one service always loses 40                               0.0        0.0        0.0        0.0        0.0        0.0        0.0        0.0
+  two services lose 40 half the time                        1.0        0.5        0.5        0.8        0.8        0.0        0.1        0.0
+  one service loses 60, 2 runs in 3                         0.3        0.1        0.2        0.7        0.2        0.0        0.0        0.0
+  every service loses 5 in every run                        5.4        1.8        0.0        4.8        0.0        0.0        0.3        0.0
+  one setting loses 40 for every service                    4.9        0.0        0.0        4.7        0.0        0.0        0.0        0.0
+  rare losses, size varies a lot                           13.4        5.2        0.2       12.8        3.2        0.0        1.8        0.0
+  rare losses of 45, rate differs by service                5.1        2.1        1.6        4.7        1.7        0.0        0.1        0.0
+state shared by runs, expected loss 5
+  service state per machine, 25                            11.1        9.4       11.1       14.3       15.7        3.1       12.9        0.0
+  service state per machine, 45                            16.0       16.0       16.0       16.0       16.0       16.0       16.0        0.0
+  condition flips for all services on a machine, 45        41.6       16.1       14.8       18.6       14.8       14.8       14.8        0.0
+  whole machine flips, 20                                  56.0       56.0       56.0       56.0       56.0       56.0       56.0        0.0
+wider population, expected loss 5
+  services drawn from a population, 45                     40.1       40.1       40.1       40.1       40.1       40.1       40.1        0.0
+H3 is true
+  the scores always agree                                 100.0      100.0      100.0      100.0      100.0      100.0      100.0        0.0
+  harmless, as productcatalog in the pilot                100.0      100.0       45.5      100.0      100.0      100.0      100.0        0.0
+  true loss 1 (one service, 8)                            100.0      100.0        0.0      100.0      100.0        0.0      100.0        0.0
+  true loss 1 (45 in 1 run of 45)                          95.5       87.7       86.3       93.2       84.1       19.8       52.2        0.0
+  true loss 2 (20 in 1 run of 10)                          94.2       84.2       41.1       93.0       81.7        0.0       66.5        0.0
+worst case that counts: t-test 56.0; bad run 56.0; agreement 56.0; sign flip 56.0; Stringer, seen gap 56.0; Stringer, any loss 56.0; betting, seen gap 56.0; betting, any loss 0.0
+RULE: H3 with the bad-run rule becomes exploratory (worst: whole machine flips, 20)
+
+C. H1, one half (p99), the other half certain: how often it is accepted
+                                                       t-test (registered)         randomisation        fixed services
+no effect on average in these eight services
+  no effect in any service                                             5.2                   5.2                   4.9
+  +0.3 in four services, -0.3 in four                                  0.0                   0.0                   5.3
+  +0.1 in seven, -0.7 in one                                           0.0                   0.0                   4.8
+  -0.1 in seven, +0.7 in one                                           0.0                   0.0                   4.7
+  no effect, one service 5 times as noisy                              3.3                   4.8                   9.2
+  no effect, 1 reading in 20 is 3 times too slow                       4.5                   4.8                   4.7
+  no effect, blocks of a run move together                             4.7                   4.9                   4.7
+  no effect, steady drift                                              4.8                   4.6                   1.4
+  machines differ, sd 0.05                                            16.7                  16.5                  14.4
+  machines differ, sd 0.10                                            28.3                  28.0                  22.2
+an effect
+  pilot's effect                                                      99.9                  99.9                 100.0
+  half the pilot's effect                                             74.5                  75.0                  97.2
+  quarter of the pilot's effect                                       31.1                  31.9                  75.0

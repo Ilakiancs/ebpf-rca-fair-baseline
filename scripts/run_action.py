@@ -4,12 +4,13 @@
   run_action.py setup                deploy the candidate pods and the latency probe
   run_action.py calibrate            find the sleep times that give each load its CPU use, write loads.json
   run_action.py smoke [options]      gate runs, one per victim; these never compare the two pods
-  run_action.py run [options]        the study; run it again to resume or to redo invalid runs
+  run_action.py run --deployment N   one half of the study (N is 1 or 2, each on a fresh node); run it again to
+                                     resume or to redo invalid runs
   run_action.py reset | teardown     undo what a killed run left behind | remove the pods
 
 Run as root, after `make -C collector/core culprit` and scripts/deploy-app.sh. Two pods share a CPU with the
 victim: "burst" runs 5 ms at a time, "short" runs in short slices. After a baseline and a contention window,
-every action is taken once per block, in random order. Each run gets a folder with label.json, blame.jsonl
+every action is taken once per block, in random order; the second run of the main setting reverses the first one's. Each run gets a folder with label.json, blame.jsonl
 (eBPF) and threads.jsonl (no eBPF); analysis/action.py reads them. Cluster handling comes from run_culprit.py.
 """
 import argparse
@@ -36,6 +37,7 @@ UNMEASURED = {"halve_burst", "halve_short"}
 # fortio starts its 8 connections together, so by default requests come in groups of 8. -uniform spaces the
 # connections evenly, -jitter moves each request by up to 10% of its wait.
 SPREAD, GROUPED = ["-uniform", "-jitter"], []
+ATTEMPTS = 3  # invalid runs allowed per cell of the plan before it is given up
 
 
 class Latency(rc.Latency):
@@ -89,15 +91,29 @@ def start_load(pod, load, start, stop):
     os.rename(f"{rc.CTL}/.{pod}", f"{rc.CTL}/{pod}")
 
 
+def order(seed, setting, victim, rep, actions=ACTIONS, blocks=3):
+    """The actions of each block. Run 2 of a cell is run 1 backwards, so that a steady drift cancels over the pair."""
+    rng = random.Random(f"{seed}/{setting}/{victim}/1")
+    rng.sample(rc.BURSTABLE, 2)  # the draw of the pods, made in one_run
+    out = [rng.sample(actions, len(actions)) for _ in range(blocks)]
+    return [b[::-1] for b in out[::-1]] if rep == 2 else out
+
+
+def warm_up(addresses, secs, qps):
+    """Spread requests to every address at once, so that services which speed up with use have done so. Not measured."""
+    return [p.result() for p in [Latency(ip, port, secs, qps, SPREAD) for ip, port in addresses]]
+
+
 def one_run(args, layout, loads, setting, victim, rep, out):
     burst_off, slice_us, target = SETTINGS[setting]
     rng = random.Random(f"{args.seed}/{setting}/{victim}/{rep}")
     pods = dict(zip(("burst", "short"), rng.sample(rc.BURSTABLE, 2)))
     actions = SMOKE if args.command == "smoke" else ACTIONS
-    blocks = [rng.sample(actions, len(actions)) for _ in range(args.blocks)]
+    blocks = order(args.seed, setting, victim, rep, actions, args.blocks)
     load = {"burst": f"1 {BURST_ON} {burst_off}", "short": f"1 {slice_us} {loads[setting]}"}
 
     node = Node(layout, victim)
+    warm = warm_up([node.address], args.warm, args.qps) if args.warm else []
     before = rc.app_restarts()
     vdir = node.dir[victim]
     busy = args.contention + args.blocks * len(actions) * (args.hold + args.between) + 30
@@ -151,8 +167,8 @@ def one_run(args, layout, loads, setting, victim, rep, out):
         use = {role: cores[pod] for role, pod in pods.items()}
         diag_end = time.time()
 
-        for b, order in enumerate(blocks, 1):
-            for action in order:
+        for b, actions_now in enumerate(blocks, 1):
+            for action in actions_now:
                 t = time.time()
                 kind, _, who = action.partition("_")
                 held = [] if kind == "none" else list(pods.values()) if who == "both" else [pods[who]]
@@ -185,6 +201,7 @@ def one_run(args, layout, loads, setting, victim, rep, out):
             reasons.append("a container restarted")
         rc.write(f"{d}/label.json", json.dumps({
             "study": "action", "smoke": args.command == "smoke", "registered": os.path.exists(f"{out}/PREREG.md"),
+            "amendment": int(os.path.exists(f"{out}/AMENDMENT-1.md")), "deployment": args.deployment, "warm_up": warm,
             "setting": setting, "victim": victim, "repeat": rep, **pods, "target": target, "loads": load, "blocks": blocks,
             "t_baseline": t_base, "t_inject": start, "t_diag_end": diag_end, "slots": slots, "priority": prio,
             "contention_cores": use, "layout": layout, "phases": phases, "kernel": os.uname().release,
@@ -235,13 +252,40 @@ def calibrate(args):
     print("wrote", args.loads)
 
 
+def assign(seed):
+    """(setting, victim, repeat) -> deployment, 1 or 2. Balanced by design: every setting has 4 victims on each, every
+    victim has one main run on each and its other 7 settings split 4 to 3, and each load factor is spread evenly."""
+    first = set(random.Random(f"{seed}/deployment").sample(sorted(VICTIMS), 4))
+    out = {}
+    for s, (b, slice_us, u) in SETTINGS.items():
+        half = (b == 35000) ^ (slice_us == 1000) ^ (u == 0.20)
+        for v in VICTIMS:
+            d = 1 + (half ^ (v in first))
+            out[s, v, 1] = d
+            if s == MAIN:
+                out[s, v, 2] = 3 - d
+    return out
+
+
 def matrix(args):
     if args.command == "smoke":
         plan = [(MAIN, v, 1) for v in args.victims.split(",")]
     else:
-        plan = [(s, v, r) for s in args.settings.split(",") for v in args.victims.split(",") for r in ((1, 2) if s == MAIN else (1,))]
+        where = assign(args.seed)
+        plan = [c for c in ((s, v, r) for s in args.settings.split(",") for v in args.victims.split(",") for r in ((1, 2) if s == MAIN else (1,)))
+                if where[c] == args.deployment]
     random.Random(args.seed).shuffle(plan)
     return plan
+
+
+def failed_attempts(out, setting, victim, rep):
+    """Invalid runs of a cell. A run that was only interrupted from outside does not count."""
+    n = 0
+    for name in os.listdir(out):
+        if name.endswith(f"_{setting}_{victim}_r{rep}") and os.path.exists(f"{out}/{name}/label.json"):
+            lab = json.loads(rc.read(f"{out}/{name}/label.json"))
+            n += not lab["valid"] and "interrupted" not in lab["invalid_reason"]
+    return n
 
 
 def run(args):
@@ -253,10 +297,19 @@ def run(args):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
     rc.sh(["sysctl", "-w", "kernel.bpf_stats_enabled=1"])
     try:
+        if args.warm_all and not all(rc.done(out, *c) for c in plan):
+            rc.reset()
+            ips = {p["metadata"]["labels"].get("app", ""): p["status"]["podIP"] for p in rc.pods_json()}
+            print(f"warming up all {len(VICTIMS)} services for {args.warm_all} s", flush=True)
+            rc.write(f"{out}/warm-up-{args.deployment}.json", json.dumps(
+                dict(zip(VICTIMS, warm_up([(ips[v], port) for v, port in VICTIMS.items()], args.warm_all, args.qps))), indent=1) + "\n")
         for i, (s, v, r) in enumerate(plan, 1):
             tag = f"[{i}/{len(plan)}] {s} {v} r{r}:"
             if rc.done(out, s, v, r):
                 print(tag, "already done", flush=True)
+                continue
+            if args.command == "run" and failed_attempts(out, s, v, r) >= ATTEMPTS:
+                print(tag, f"given up after {ATTEMPTS} invalid runs", flush=True)
                 continue
             t = time.time()
             reasons = one_run(args, layout, loads, s, v, r, out)
@@ -284,7 +337,12 @@ def main():
     ap.add_argument("--hold", type=int, default=20, help="seconds each action is held")
     ap.add_argument("--between", type=int, default=4)
     ap.add_argument("--cooldown", type=int, default=10)
+    ap.add_argument("--deployment", type=int, choices=[1, 2], help="which half of the study this node runs")
+    ap.add_argument("--warm", type=int, default=60, help="seconds of requests to the victim before each run")
+    ap.add_argument("--warm-all", type=int, default=600, help="seconds of requests to all victims before the first run")
     args = ap.parse_args()
+    if args.command == "run" and not args.deployment:
+        ap.error("run needs --deployment 1 or 2")
     args.out = args.out or os.path.join(rc.ROOT, *(["results-smoke", "action"] if args.command == "smoke" else ["results-aws-action"]))
     if args.command in ("smoke", "run"):
         run(args)

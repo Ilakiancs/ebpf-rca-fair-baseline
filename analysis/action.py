@@ -11,15 +11,17 @@ Latency removed by an action = 1 - latency with it / latency with nothing done, 
 of a run. Naming nobody, or a pod that was not acted on, removes nothing.
 
   H1  freezing "burst" gives the lower p99 AND freezing "short" the lower mean, in the main setting
-  H2  slices for p99 with share for mean removes more than slices for both AND than share for both
-  H3  that pair removes at most 5 points less than the eBPF pair (E2 for p99, E1 for mean)
+  H2  share beats slices on the mean AND slices beats share at p99
 
-One-sided t-tests at 0.05 on one value per victim, in this order; the first failure ends the testing.
+One-sided t-tests at 0.05 on one value per victim: H1 first, H2 only if H1 holds. What is lost without eBPF (H3 of the
+registration) is exploratory: estimated and described, never decided. Whether an effect exists and whether it is large
+enough to matter are reported separately. Rules and wording follow results-aws-action/PREREG.md as changed by AMENDMENT-1.md.
 
 Usage: action.py <runs dir> [--csv FILE] [--unfinished]     action.py --gates <smoke dir>     action.py --selftest
 """
 import argparse
 import csv
+import functools
 import json
 import math
 import os
@@ -32,8 +34,12 @@ import culprit as pilot
 
 GOALS = {"p99": "p99_ms", "mean": "mean_ms"}
 SCORES = ["share", "slices", "E1", "E2", "N1"]
+ACTIONS = ["none", "freeze_burst", "freeze_short", "halve_burst", "halve_short"]
 SHARE_FLOOR = 0.02  # cores
-MARGIN = 0.05
+SIZES = {"log": (0.05, 0.10, 0.15), "points": (0.02, 0.05, 0.10)}  # is the effect larger than this? The middle one is the main one
+CONSISTENT = 0.75  # share of the victims that must point the predicted way in both halves of H1
+ATTEMPTS = 3  # as in scripts/run_action.py
+MIN_VICTIMS = 7  # with fewer, a hypothesis is inconclusive
 MAIN = "b15-s200-u32"
 SETTINGS = [f"b{b}-s{s}-u{u}" for b in (15, 35) for s in (200, 1000) for u in (32, 20)]
 VICTIMS = 8
@@ -43,29 +49,44 @@ PAIRS = {"matched": ("slices", "share"), "slices only": ("slices", "slices"), "s
          "eBPF matched": ("E2", "E1"), "usage only": ("N1", "N1")}
 
 
+# goal -> score with and without eBPF
+PROC, EBPF = {"p99": "slices", "mean": "share"}, {"p99": "E2", "mean": "E1"}
+
+
 def gmean(x):
     return math.exp(mean(math.log(v) for v in x))
 
 
 def t_sf(t, df):
-    """P(T > t) for Student's t, by Simpson's rule on the density."""
-    if t < 0:
-        return 1 - t_sf(-t, df)
-    if t > 200:
-        return 0.0
-    c = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
-    n = 4000
-    h = t / n
-    area = sum((1 if i in (0, n) else 4 if i % 2 else 2) * (1 + (i * h) ** 2 / df) ** (-(df + 1) / 2) for i in range(n + 1))
-    return max(0.0, 0.5 - c * area * h / 3)
+    """P(T > t) for Student's t with a whole number of degrees of freedom, by its closed form."""
+    a = math.atan(t / math.sqrt(df))
+    c, term, total = math.cos(a) ** 2, 1.0, 0.0
+    for k in range(df // 2):
+        total += term
+        term *= c * ((2 * k + 2) / (2 * k + 3) if df % 2 else (2 * k + 1) / (2 * k + 2))
+    inside = 2 / math.pi * (a + math.sin(a) * math.cos(a) * total) if df % 2 else math.sin(a) * total
+    return max(0.0, (1 - inside) / 2)
 
 
 def ttest(x, above=0.0):
-    """One-sided test that the mean of x is above a value: (mean, p)."""
+    """One-sided test that the mean of x is above a value: (mean, p). Values without any spread are never evidence: p = 1."""
     m, s = mean(x), stdev(x)
-    if s < 1e-12:
-        return m, 0.0 if m > above else 1.0
-    return m, t_sf((m - above) / (s / math.sqrt(len(x))), len(x) - 1)
+    return m, 1.0 if s < 1e-12 else t_sf((m - above) / (s / math.sqrt(len(x))), len(x) - 1)
+
+
+@functools.lru_cache(None)
+def t_crit(alpha, df):
+    lo, hi = 0.0, 100.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if t_sf(mid, df) > alpha else (lo, mid)
+    return hi
+
+
+def interval(x, alpha):
+    """Two-sided interval with alpha left out on each side."""
+    half = t_crit(alpha, len(x) - 1) * stdev(x) / math.sqrt(len(x))
+    return mean(x) - half, mean(x) + half
 
 
 class Run(pilot.Run):
@@ -115,12 +136,37 @@ class Run(pilot.Run):
             out.append(self.removed(best, goal, blocks=[held]) - self.removed(role, goal, blocks=[held]))
         return mean(out)
 
+    def flips(self, goal, kind="freeze"):
+        """Per block: log ratio of latency between acting on the two pods, positive where H1 predicts it."""
+        sign = -1 if goal == "p99" else 1
+        return [sign * math.log(self.latency(f"{kind}_burst", goal, [b]) / self.latency(f"{kind}_short", goal, [b]))
+                for b in sorted({p["block"] for p in self.label["phases"] if p["block"]})]
+
+    def worse(self, role, goal):
+        """Latency removed by `role` minus by the worse pod. Two blocks pick the worse pod, the third measures both."""
+        blocks, out = sorted({p["block"] for p in self.label["phases"] if p["block"]}), []
+        for held in blocks:
+            rest = [b for b in blocks if b != held]
+            bad = min(self.pod, key=lambda r: self.removed(r, goal, blocks=rest))
+            out.append(self.removed(role, goal, blocks=[held]) - self.removed(bad, goal, blocks=[held]))
+        return mean(out)
+
+    def own_limit(self, action):
+        """Time the victim was stopped by its own CPU limit while this action was held, ms per s."""
+        slot, out = next(k for k, v in self.label["slots"].items() if v == self.label["victim"]), []
+        for p in self.label["phases"]:
+            if p["phase"] == action:
+                a, b = pilot.at(self.thr, p["t0"]), pilot.at(self.thr, p["t1"])
+                out.append((b["pods"][slot][1] - a["pods"][slot][1]) / 1e3 / max(b["t"] - a["t"], 1e-9))
+        return mean(out)
+
     def cores(self, action, role):
         return mean(p["cores"][self.pod[role]] for p in self.label["phases"] if p["phase"] == action)
 
 
 def load(root):
-    runs = []
+    """Valid runs, and the cells (victim, setting, repeat) given up after too many invalid runs."""
+    runs, failed = [], {}
     for name in sorted(os.listdir(root)):
         d = os.path.join(root, name)
         if os.path.exists(os.path.join(d, "label.json")):
@@ -132,14 +178,17 @@ def load(root):
                 runs.append(Run(d))
             else:
                 print(f"skip {name}: {lab['invalid_reason']}")
-    return runs
+                if "interrupted" not in lab["invalid_reason"]:
+                    cell = lab["victim"], lab["setting"], lab["repeat"]
+                    failed[cell] = failed.get(cell, 0) + 1
+    return runs, {c for c, n in failed.items() if n >= ATTEMPTS}
 
 
 def table(runs):
     rows = []
     for r in runs:
         lab, ans, cost = r.label, r.answers(), r.cost()
-        row = {"run": r.name, "setting": lab["setting"], "victim": lab["victim"], "repeat": lab["repeat"]}
+        row = {"run": r.name, "setting": lab["setting"], "victim": lab["victim"], "repeat": lab["repeat"], "deployment": lab.get("deployment")}
         role = {s: r.role.get(ans[s], NOBODY if ans[s] == NOBODY else "other") for s in SCORES}
         row.update({f"names_{s}": role[s] for s in SCORES})
         for g in [*GOALS, "p95_ms"]:
@@ -149,11 +198,16 @@ def table(runs):
                     row[f"{kind}_{p}_{g}"] = r.removed(p, g, kind)
         for g in GOALS:
             row[f"noise_{g}"] = r.noise(g)
+            for kind in ("freeze", "halve"):
+                row[f"flips_{kind}_{g}"] = r.flips(g, kind)
+            row[f"worse_{g}"] = r.worse(role[EBPF[g]], g)
             for s in SCORES:
                 row[f"regret_{s}_{g}"] = r.regret(role[s], g)
         for p in r.pod:
             row[f"cores_{p}"] = lab["contention_cores"][p]
             row[f"lost_halved_{p}"] = lab["contention_cores"][p] - r.cores(f"halve_{p}", p)
+        for a in ACTIONS:
+            row[f"own_limit_{a}"] = r.own_limit(a)
         row["cpu_ebpf"], row["cpu_proc"] = cost["ebpf"], cost["proc"]
         rows.append(row)
     return rows
@@ -176,45 +230,107 @@ def per_victim(rows, f):
     return {v: mean(mean(x) for x in s.values()) for v, s in cell.items()}
 
 
-def flip(goal, sign):
-    """log(latency with burst frozen / latency with short frozen), signed so that H1 predicts a positive value."""
-    return lambda r: sign * math.log((1 - r[f"freeze_burst_{goal}"]) / (1 - r[f"freeze_short_{goal}"]))
+def complete(rows, settings):
+    """Rows of the victims that have every run of these settings."""
+    need = sum(2 if s == MAIN else 1 for s in settings)
+    rows = [r for r in rows if r["setting"] in settings]
+    have = {}
+    for r in rows:
+        have[r["victim"]] = have.get(r["victim"], 0) + 1
+    return [r for r in rows if have[r["victim"]] == need]
 
 
-def hypotheses(rows):
-    """[(name, [(part, mean, p, per-victim values)], holds or None if not tested)]"""
-    main_rows = [r for r in rows if r["setting"] == MAIN]
+def reading(x, alpha=0.05):
+    """Direction only: what an interval says about a difference that a hypothesis predicts to be positive."""
+    lo, hi = interval(x, alpha)
+    return "as predicted" if lo > 0 else "the reverse" if hi < 0 else "inconclusive"
 
-    def part(name, data, f, above=0.0):
-        v = per_victim(data, f)
-        return (name, *ttest(list(v.values()), above), v)
 
-    def versus(other):
-        return lambda r: pair(r, "matched") - pair(r, other)
-    tests = [
-        ("H1 the best pod flips with the goal", lambda: [part("p99: burst better (log ratio)", main_rows, flip("p99", -1)),
-                                                         part("mean: short better (log ratio)", main_rows, flip("mean", 1))]),
-        ("H2 matching the score to the goal helps", lambda: [part("matched - slices only", rows, versus("slices only")),
-                                                             part("matched - share only", rows, versus("share only"))]),
-        ("H3 eBPF is not needed", lambda: [part(f"matched - eBPF matched > -{MARGIN}", rows, versus("eBPF matched"), -MARGIN)])]
-    out, going = [], True
-    for name, make in tests:
-        parts = make()
-        holds = all(p < 0.05 for _, _, p, _ in parts) if going else None
-        out.append((name, parts, holds))
-        going = bool(holds)
+def size(x, unit, limit, alpha=0.05):
+    """Size only: is the difference larger or smaller than a limit, whichever way it points? Log ratios take a limit in %."""
+    lo, hi = interval(x, alpha)
+    t = math.log(1 + limit) if unit == "log" else limit
+    return "larger" if lo > t or hi < -t else "smaller" if -t < lo and hi < t else "unclear"
+
+
+def parts(rows):
+    """hypothesis -> its two parts, each with one value per victim and a p-value"""
+    main_rows, full = complete(rows, [MAIN]), complete(rows, SETTINGS)
+    out = {"H1": [], "H2": []}
+    for g, name in (("p99", "p99: freezing burst is better"), ("mean", "mean: freezing short is better")):
+        v = per_victim(main_rows, lambda r: mean(r[f"flips_freeze_{g}"]))
+        out["H1"].append({"name": name, "unit": "log", "v": v, "goal": g})
+    for g, a, b in (("mean", "share", "slices"), ("p99", "slices", "share")):
+        v = per_victim(full, lambda r: gain(r, a, g) - gain(r, b, g))
+        out["H2"].append({"name": f"{g}: {a} beats {b}", "unit": "points", "v": v})
+    for q in out["H1"] + out["H2"]:
+        x = list(q["v"].values())
+        enough = len(x) >= MIN_VICTIMS
+        q["p"] = ttest(x)[1] if enough else 1.0
+        q["says"] = reading(x) if enough else f"inconclusive, only {len(x)} complete victims"
     return out
 
 
-def missing(rows):
-    """Cells of the plan without enough runs."""
-    victims = {r["victim"] for r in rows}
-    lack = [f"{VICTIMS - len(victims)} victims"] if len(victims) < VICTIMS else []
+def decide(rows):
+    """hypothesis -> {parts, p, outcome}. outcome: holds, contradicted (the reverse is shown), inconclusive, or not tested."""
+    res = {h: {"parts": ps, "p": max(q["p"] for q in ps)} for h, ps in parts(rows).items()}
+    for h, r in res.items():
+        r["outcome"] = ("not tested, because H1 does not hold" if h == "H2" and res["H1"]["outcome"] != "holds"
+                        else "holds" if r["p"] < 0.05 else "contradicted" if "the reverse" in [q["says"] for q in r["parts"]] else "inconclusive")
+    return res
+
+
+def randomisation(rows, goal, draws=9999):
+    """p-value of H1's half from the random order of the actions alone, without assuming normal values. Block b of run 1 and its mirror
+    image in run 2 were drawn together, so swapping the two pods swaps both. Exact if the two actions never differ in effect."""
+    unit = {}
+    for r in complete(rows, [MAIN]):
+        f = r[f"flips_freeze_{goal}"]
+        for b, x in enumerate(f if r["repeat"] == 1 else f[::-1]):
+            unit.setdefault(r["victim"], {}).setdefault(b, []).append(x / 2)
+    unit = [[sum(x) for x in u.values()] for u in unit.values()]
+    if len(unit) < MIN_VICTIMS:
+        return 1.0
+    rng, sums = random.Random(1), lambda flip: [mean(-x if flip() else x for x in u) for u in unit]
+    t = lambda v: mean(v) / max(stdev(v), 1e-12)
+    seen = t(sums(lambda: False))
+    return (1 + sum(t(sums(lambda: rng.random() < 0.5)) >= seen - 1e-12 for _ in range(draws))) / (draws + 1)
+
+
+def without_ebpf(rows, goal):
+    """Exploratory: latency removed by our score minus by the eBPF score, one value per victim, and where they named different pods."""
+    full, a, b = complete(rows, SETTINGS), PROC[goal], EBPF[goal]
+    diff = [(r["victim"], gain(r, a, goal) - gain(r, b, goal)) for r in full if r[f"names_{a}"] != r[f"names_{b}"]]
+    where = {v: sum(x == v for x, _ in diff) for v in sorted({x for x, _ in diff})}
+    return {"v": per_victim(full, lambda r: gain(r, a, goal) - gain(r, b, goal)), "runs": len(full), "differ": where,
+            "worst": min([d for _, d in diff], default=0.0), "best": max([d for _, d in diff], default=0.0),
+            "worse_pod": mean(per_victim(full, lambda r: r[f"worse_{goal}"]).values()) if full else 0.0}
+
+
+def reversals(rows, kind="freeze"):
+    """victim -> what its own 6 blocks in the main setting say about each half of the reversal, and about both."""
+    out = {}
+    for v in sorted({r["victim"] for r in complete(rows, [MAIN])}):
+        x = {g: [b for r in rows if r["victim"] == v and r["setting"] == MAIN for b in r[f"flips_{kind}_{g}"]] for g in GOALS}
+        m, p = {g: mean(x[g]) for g in GOALS}, {g: ttest(x[g])[1] for g in GOALS}
+        out[v] = {**{g: (m[g], p[g]) for g in GOALS}, "both": "shown" if max(p.values()) < 0.05 else "same direction" if min(m.values()) > 0 else "no"}
+    return out
+
+
+def missing(rows, given_up=()):
+    """What keeps the study from being complete, apart from cells given up after too many invalid runs."""
+    lack, seen = [], {(r["victim"], r["setting"], r["repeat"]): r["deployment"] for r in rows}
+    victims = {c[0] for c in [*seen, *given_up]}
+    if len(victims) < VICTIMS:
+        lack.append(f"{VICTIMS - len(victims)} victims")
     for v in sorted(victims):
         for s in SETTINGS:
-            n = sum(r["victim"] == v and r["setting"] == s for r in rows)
-            if n != (2 if s == MAIN else 1):
-                lack.append(f"{v} {s}: {n}")
+            lack += [f"{v} {s} r{n}" for n in ((1, 2) if s == MAIN else (1,)) if (v, s, n) not in seen and (v, s, n) not in given_up]
+        two = {seen.get((v, MAIN, n)) for n in (1, 2)} - {None}
+        if (v, MAIN, 1) in seen and (v, MAIN, 2) in seen and two != {1, 2}:
+            lack.append(f"{v}: main runs not on both deployments")
+    if len(seen) < len(rows):
+        lack.append("a cell was run twice")
     return lack
 
 
@@ -227,15 +343,66 @@ def accepts_both(row, goal, margin=1):
     return min(row[f"freeze_burst_{goal}"], row[f"freeze_short_{goal}"]) > margin * row[f"noise_{goal}"]
 
 
-def report(rows):
-    print("Hypotheses (one value per victim)")
-    for name, parts, holds in hypotheses(rows):
-        print(f"  {name}: {'not tested, an earlier one failed' if holds is None else 'HOLDS' if holds else 'does not hold'}")
-        for label, m, p, v in parts:
-            drop = [mean(x for k, x in v.items() if k != out) for out in v]
-            shown = "" if holds is None else f"  p {p:.4f}"
-            print(f"    {label:<36}{m:+.3f}{shown}  victims {min(v.values()):+.3f} to {max(v.values()):+.3f}, "
-                  f"without any one {min(drop):+.3f} to {max(drop):+.3f}")
+def show_p(p):
+    return "p < 0.0001" if p < 1e-4 else f"p {p:.4f}"
+
+
+def show(x, unit):
+    return f"{x:+.3f}" if unit == "log" else f"{100 * x:+.1f}"
+
+
+def report(rows, given_up=()):
+    print("Hypotheses (one value per victim; H1 in log ratios, H2 in points of latency removed)")
+    if given_up:
+        print("  given up after 3 invalid runs: " + ", ".join(f"{v} {s} r{n}" for v, s, n in sorted(given_up)))
+    titles = {"H1": "the best pod flips with the goal", "H2": "matching the score to the goal helps"}
+    res = decide(rows)
+    for h, r in res.items():
+        print(f"  {h} {titles[h]}: {r['outcome'].upper()}")
+        tested = not r["outcome"].startswith("not tested")
+        for q in r["parts"]:
+            x, u = list(q["v"].values()), q["unit"]
+            if len(x) < MIN_VICTIMS:
+                print(f"    {q['name']:<32}{q['says']}")
+                continue
+            lo, hi = interval(x, 0.05)
+            drop = [mean(y for k, y in q["v"].items() if k != out) for out in q["v"]]
+            print(f"    {q['name']:<32}{show(mean(x), u)}, 90% interval {show(lo, u)} to {show(hi, u)}: {q['says'] if tested else 'description only'}")
+            print(f"    {'':<32}{show_p(q['p']) + ', ' if tested else ''}victims {show(min(x), u)} to {show(max(x), u)}, "
+                  f"without any one {show(min(drop), u)} to {show(max(drop), u)}")
+            told = [(size(x, u, m), f"{100 * m:.0f}{'%' if u == 'log' else ' points'}") for m in SIZES[u]]
+            print(f"    {'':<32}size, not part of the test: " + ", ".join(f"{k} {'against' if k == 'unclear' else 'than'} {m}" for k, m in told))
+            if h == "H1":
+                print(f"    {'':<32}check, from the random order alone: {show_p(randomisation(rows, q['goal']))}")
+    print("\nWithout eBPF (exploratory: an estimate, no conclusion that eBPF is or is not needed)")
+    for g in GOALS:
+        e = without_ebpf(rows, g)
+        x = list(e["v"].values())
+        if len(x) < MIN_VICTIMS:
+            print(f"  {g}: only {len(x)} complete victims")
+            continue
+        lo, hi = interval(x, 0.05)
+        print(f"  {g}: {PROC[g]} minus {EBPF[g]} {show(mean(x), 'points')} points, " + (f"90% interval {show(lo, 'points')} to {show(hi, 'points')}" if stdev(x) > 1e-12 else "no interval, the scores never differed")
+              + f"; different pods in {sum(e['differ'].values())} of {e['runs']} runs"
+              + (f" ({', '.join(f'{v} {n}' for v, n in e['differ'].items())}), from {show(e['worst'], 'points')} to {show(e['best'], 'points')} in a single run" if e["differ"] else "")
+              + f"; always naming the worse pod would lose {100 * e['worse_pod']:.1f}")
+    for kind in ("freeze", "halve"):
+        rev = reversals(rows, kind)
+        print(f"\nReversal within each victim, {kind}, from its own 6 blocks (log ratio, p; description, not a test of H1)")
+        for v, x in rev.items():
+            print(f"  {v:<24}" + "   ".join(f"{g} {x[g][0]:+.3f} ({'<0.001' if x[g][1] < 0.001 else format(x[g][1], '.3f')})" for g in GOALS) + f"   both: {x['both']}")
+        n = [sum(x["both"] in k for x in rev.values()) for k in (("shown",), ("shown", "same direction"))]
+        need = math.ceil(CONSISTENT * len(rev))
+        print(f"  both halves shown in {n[0]} of {len(rev)} victims, in the predicted direction in {n[1]}"
+              + (f"; the predefined 75% consistency threshold ({need} of {len(rev)}) is {'met' if n[1] >= need else 'not met'}" if kind == "freeze" and rev else ""))
+        x = {g: list(per_victim(complete(rows, [MAIN]), lambda r: mean(r[f"flips_{kind}_{g}"])).values()) for g in GOALS}
+        if kind == "halve" and len(x["p99"]) >= MIN_VICTIMS:
+            says = {g: reading(x[g]) for g in GOALS}
+            print("  halving, over all victims: " + "; ".join(f"{g} {mean(x[g]):+.3f}, 90% interval {interval(x[g], 0.05)[0]:+.3f} to {interval(x[g], 0.05)[1]:+.3f}: {says[g]}" for g in GOALS))
+            print("  so claims may speak of " + ("acting on a pod" if set(says.values()) == {"as predicted"} else "freezing a pod only"))
+    print("\nH1 by deployment (not tested): " + "; ".join(
+        f"{d}: " + ", ".join(f"{g} {mean(mean(r[f'flips_freeze_{g}']) for r in rows if r['setting'] == MAIN and r['deployment'] == d):+.3f}" for g in GOALS)
+        for d in sorted({r["deployment"] for r in rows if r["setting"] == MAIN}, key=str)))
     n = len(rows)
     print(f"\nEverything below is description, not a test ({n} runs).")
     print(f"\n{'better to freeze: burst (rest: short)':<40}" + "".join(f"{g:>12}" for g in ("p99", "p95", "mean")) + "   same, halving")
@@ -259,6 +426,10 @@ def report(rows):
         both = [accepts_both(r, g, k) for r in rows for k in (0, 1)]
         print(f"check 'did acting on it help?', {g}: accepts both pods in {sum(both[0::2])} of {n} runs, "
               f"{sum(both[1::2])} if the gain must exceed the noise")
+    print("\nvictim stopped by its own CPU limit, ms per s (nothing is left out because of it: an action may cause it)")
+    print(f"{'':<24}" + "".join(f"{a:>14}" for a in ACTIONS))
+    for v in sorted({r["victim"] for r in rows}):
+        print(f"{v:<24}" + "".join(f"{mean(r[f'own_limit_{a}'] for r in rows if r['victim'] == v):>14.1f}" for a in ACTIONS))
     print("CPU lost by halving, cores: " + ", ".join(f"{p} {mean(r[f'lost_halved_{p}'] for r in rows):.3f}" for p in ("burst", "short")))
     print(f"collectors, % of a core: blame probe {mean(r['cpu_ebpf'] for r in rows):.2f}, /proc sampler {mean(r['cpu_proc'] for r in rows):.2f}")
 
@@ -332,12 +503,13 @@ def fake(root, i, setting, victim, rep, rng, latency, smoke=False, short_ms=0.2,
                     bl[s] = [bl[s][0] + a * 1000, 0, bl[s][2] + b * 1000, 0, 0]
             g.write(json.dumps({"t": t, "waits": [1, 0, 1, 0], "blame": bl, "cost": [t * 5.0, 0]}) + "\n")
     pods = {"burst": "cand-2", "short": "cand-1"}
+    v = int(victim[1:])
     phases = [{"phase": a, "block": b, "p99_ms": p99 * rng.uniform(0.97, 1.03), "p95_ms": p99 * 0.8, "mean_ms": m * rng.uniform(0.99, 1.01),
                "cores": {"cand-2": 0.23 * (0.5 if a == "halve_burst" else 0 if a == "freeze_burst" else 1),
-                         "cand-1": 0.32 * (0.5 if a == "halve_short" else 0 if a == "freeze_short" else 1)}, "t1": 1030}
+                         "cand-1": 0.32 * (0.5 if a == "halve_short" else 0 if a == "freeze_short" else 1)}, "t0": 1025, "t1": 1030}
               for b in (1, 2, 3) for a, (p99, m) in latency.items()]
     with open(f"{d}/label.json", "w") as f:
-        json.dump({"study": "action", "smoke": smoke, "registered": True, "setting": setting, "victim": victim, "repeat": rep, **pods,
+        json.dump({"study": "action", "smoke": smoke, "registered": True, "amendment": 1, "deployment": 1 + (v + rep) % 2, "setting": setting, "victim": victim, "repeat": rep, **pods,
                    "target": 0.32, "t_baseline": 1000, "t_inject": 1020, "t_diag_end": 1065, "settings": {"between": 4},
                    "slots": {"2": victim, "3": "cand-2", "4": "cand-1", "5": "web"}, "priority": {"cand-1": 1.0, "cand-2": 1.0, "web": 1.0},
                    "contention_cores": {"burst": 0.23, "short": 0.32}, "phases": phases, "valid": True, "invalid_reason": ""}, f)
@@ -360,40 +532,62 @@ def selftest():
     def rows_of(effect, **kw):
         with tempfile.TemporaryDirectory() as root:
             study(root, effect, **kw)
-            return table(load(root))
+            return table(load(root)[0])
     flips, equal, capped = rows_of(1), rows_of(0), rows_of(1, throttled=0.9)
     report(flips)
-    h, h0 = hypotheses(flips), hypotheses(equal)
+    h, h0 = decide(flips), decide(equal)
+    outcome = lambda rows: [x["outcome"].split(",")[0] for x in decide(rows).values()]
     r = flips[0]
     rng, hits = random.Random(5), 0
     for _ in range(2000):
         hits += ttest([rng.gauss(0, 1) for _ in range(8)])[1] < 0.05
-    reverse = hypotheses([{**x, **{f"freeze_{p}_{g}": x[f"freeze_{q}_{g}"] for g in GOALS for p, q in (("burst", "short"), ("short", "burst"))}}
-                          for x in flips])
+    swapped = [{**x, **{f"flips_freeze_{g}": [-y for y in x[f"flips_freeze_{g}"]] for g in GOALS}} for x in flips]
+    ebpf_wins = [{**x, "names_slices": "short", "names_share": "burst"} for x in flips]
+    tiny = [0.01, -0.01] * 4
+    lone = flips[0]["victim"]
+    lost = [x for x in flips if not (x["victim"] == lone and x["setting"] == MAIN and x["repeat"] == 2)]
+    two_gone = [x for x in lost if not (x["victim"] == "v1" and x["setting"] == MAIN and x["repeat"] == 1)]
     with tempfile.TemporaryDirectory() as root:
         for v in range(VICTIMS):
             fake(root, v, MAIN, f"v{v}", 1, random.Random(v), {"none": (10, 3), "none_grouped": (12, 3), "freeze_both": (3, 1),
                                                                 "halve_burst": (1, 1), "halve_short": (1, 1)}, smoke=True)
         print()
-        smoke_ok = gates(load(root))
+        smoke_ok = gates(load(root)[0])
     checks = {
         "t distribution: 1.895 at 7 df is 0.05, 2.998 is 0.01": abs(t_sf(1.8946, 7) - 0.05) < 1e-4 and abs(t_sf(2.998, 7) - 0.01) < 1e-4
         and abs(t_sf(-1.8946, 7) - 0.95) < 1e-4,
         "the t-test errs in about 5% of cases without an effect": 0.035 < hits / 2000 < 0.065,
         "72 runs, nothing missing": len(flips) == 72 and not missing(flips),
         "a missing run is noticed": len(missing(flips[1:])) == 1,
+        "a cell given up after 3 invalid runs does not block the analysis": not missing(lost, {(lone, MAIN, 2)}),
+        "main runs of a victim on one deployment are noticed": len(missing([{**x, "deployment": 1} for x in flips])) == VICTIMS,
         "share names the short pod, slices the burst pod": all(x["names_share"] == "short" and x["names_slices"] == "burst" for x in flips),
         "all waits name the short pod, slow waits the burst pod": all(x["names_E1"] == "short" and x["names_E2"] == "burst" for x in flips),
         "latency removed is right": abs(mean(x["freeze_burst_p99"] for x in flips) - 0.5) < 0.01,
         "regret is near 0 for the best pod and right for the other": abs(mean(x["regret_slices_p99"] for x in flips)) < 0.01
         and abs(mean(x["regret_share_p99"] - (x["freeze_burst_p99"] - x["freeze_short_p99"]) for x in flips)) < 0.01,
-        "all three hypotheses hold when the best pod flips": [x[2] for x in h] == [True, True, True],
-        "H1 fails without an effect and testing stops": [x[2] for x in h0] == [False, None, None],
-        "H1 fails when the flip goes the other way": reverse[0][2] is False,
+        "both hypotheses hold when the best pod flips": [x["outcome"] for x in h.values()] == ["holds"] * 2,
+        "without an effect H1 is inconclusive and testing stops": h0["H1"]["outcome"] == "inconclusive" and h0["H2"]["outcome"].startswith("not tested"),
+        "a flip the other way contradicts H1": outcome(swapped)[0] == "contradicted",
+        "always naming the wrong pod contradicts H2": outcome(ebpf_wins) == ["holds", "contradicted"],
+        "eBPF: no difference if the scores agree, right size and place if not": (lambda a, b: a["differ"] == {} and set(a["v"].values()) == {0.0}
+            and abs(mean(b["v"].values()) + 0.197) < 0.02 and set(b["differ"].values()) == {9})(without_ebpf(flips, "p99"), without_ebpf(ebpf_wins, "p99")),
+        "size: +20% is larger than 15%, +-1% smaller than 5%, a wide interval unclear": size([math.log(1.2) + e for e in tiny], "log", 0.15) == "larger"
+        and size(tiny, "log", 0.05) == "smaller" and size([10 * e + 0.05 for e in tiny], "log", 0.05) == "unclear",
+        "size counts the reverse too, and says nothing about direction": size([-0.3 + e for e in tiny], "log", 0.10) == "larger",
+        "random order alone: small p with the effect, large without": randomisation(flips, "p99", 999) == 0.001 and randomisation(equal, "p99", 999) > 0.05
+        and randomisation(swapped, "p99", 999) > 0.9,
+        "values without spread are never evidence": ttest([0.3] * 8)[1] == 1.0,
+        "one lost main run drops that victim, two make H1 inconclusive": len(decide(lost)["H1"]["parts"][0]["v"]) == 7
+        and outcome(lost)[0] == "holds" and outcome(two_gone)[0] == "inconclusive",
+        "every victim shows the reversal when there is one, few without": all(x["both"] == "shown" for x in reversals(flips).values())
+        and sum(x["both"] == "shown" for x in reversals(equal).values()) <= 1,
+        "critical values: 1.895 and 2.365 at 7 df": abs(t_crit(0.05, 7) - 1.8946) < 1e-3 and abs(t_crit(0.025, 7) - 2.3646) < 1e-3,
         "settings are weighted equally": abs(per_victim([{"victim": 1, "setting": "a", "x": 1}, {"victim": 1, "setting": "a", "x": 1},
                                                          {"victim": 1, "setting": "b", "x": 4}], lambda q: q["x"])[1] - 2.5) < 1e-9,
         "a victim stopped by its own quota gives nobody, which removes nothing": all(x[f"names_{s}"] == NOBODY and gain(x, s, "p99") == 0
                                                                                    for x in capped for s in SCORES),
+        "time stopped by the victim's own limit is right: 0 and 360 ms per s": r["own_limit_none"] == 0 and abs(capped[0]["own_limit_none"] - 360) < 1,
         "a gain within the noise does not count as help": accepts_both({"freeze_burst_p99": 0.5, "freeze_short_p99": 0.1, "noise_p99": 0.05}, "p99")
         and not accepts_both({"freeze_burst_p99": 0.5, "freeze_short_p99": 0.1, "noise_p99": 0.12}, "p99"),
         "halving loses half the CPU": abs(r["lost_halved_short"] - 0.16) < 1e-9,
@@ -417,7 +611,7 @@ def main():
         selftest()
     if not args.root:
         ap.error("give the folder with the runs")
-    runs = load(args.root)
+    runs, given_up = load(args.root)
     if not runs:
         sys.exit("no valid runs")
     if any(r.label["smoke"] != args.gates for r in runs):
@@ -425,17 +619,17 @@ def main():
     if args.gates:
         sys.exit(not gates(runs))
     rows = table(runs)
-    lack = missing(rows) + ([] if all(r.label["registered"] for r in runs) else ["not registered"])
+    lack = missing(rows, given_up) + ([] if all(r.label["registered"] and r.label.get("amendment") == 1 for r in runs) else ["not registered"])
     if lack:
         print(f"NOT A RESULT: {len(lack)} gaps, e.g. " + "; ".join(lack[:4]))
         if not args.unfinished:
             sys.exit("Nothing is shown before the study is complete, so that nobody can stop early on a good day (--unfinished overrides).")
-    report(rows)
+    report(rows, given_up)
     if args.csv:
         with open(args.csv, "w", newline="") as f:
             w = csv.DictWriter(f, rows[0].keys())
             w.writeheader()
-            w.writerows(rows)
+            w.writerows({k: " ".join(f"{y:.4f}" for y in x) if isinstance(x, list) else x for k, x in r.items()} for r in rows)
 
 
 if __name__ == "__main__":

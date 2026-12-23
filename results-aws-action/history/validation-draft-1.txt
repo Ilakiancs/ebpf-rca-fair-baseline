@@ -1,0 +1,29 @@
+4000 simulated studies per case; standard error at 5%: 0.3 points. In % of studies.
+a false claim: at least one hypothesis that is false in this case was said to hold. con = contradicted, sml = too small to matter
+
+case                                        false      a false     H1   con   sml     H2   con   sml     H3   con   victims with the reversal
+                                            here         claim  holds              holds              holds         shown / same direction
+nothing is real                             H1 H2          0.2    0.2  10.4  61.9    0.0   0.0   0.2    0.0   0.0   0.4 / 2.0
+only the p99 half of H1 is real             H1             4.6    4.6   5.0  64.2    4.6   0.0   0.0    4.6   0.0   1.6 / 4.0
+only the mean half of H1 is real            H1             5.5    5.5   4.7   3.9    5.5   0.0   0.0    5.5   0.0   2.1 / 4.0
+the same, a few victims far above           H1             2.1    2.1  11.3   6.0    2.1   0.0   0.0    2.1   0.0   1.6 / 3.2
+the same, a few victims far below           H1            12.4   12.4   1.5   6.6   12.4   0.0   0.0   12.4   0.0   2.1 / 4.8
+H1 half real, H2 and H3 at the boundary     H1 H2 H3       5.2    5.2   4.6  64.2    0.1   0.1   3.5    0.1   0.0   1.7 / 4.0
+H2 at the boundary, H3 true                 H2             4.6  100.0   0.0   0.0    4.6   5.0  73.8   99.9   0.0   8.0 / 8.0
+H2 true, H3 loses 5 points on the mean      H3             2.4  100.0   0.0   0.0  100.0   0.0   0.0    2.4   3.7   8.0 / 8.0
+H2 true, H3 loses 5 points at p99           H3             0.7  100.0   0.0   0.0  100.0   0.0   0.0    0.7   3.7   8.0 / 8.0
+H2 and H3 both at the boundary              H2 H3          3.8  100.0   0.0   0.0    2.6   2.8  67.8    1.2   1.6   8.0 / 8.0
+H3: rare misses, 30 points each             H3             3.0  100.0   0.0   0.0  100.0   0.0   0.0    3.0   3.5   8.0 / 8.0
+H3: rare misses, 60 points each             H3             3.1  100.0   0.0   0.0  100.0   0.0   0.0    3.1   2.3   8.0 / 8.0
+H3: misses in every second setting          H3             0.6  100.0   0.0   0.0  100.0   0.0   0.0    0.6   4.8   8.0 / 8.0
+H3: misses in few victims, 20 points        H3            10.9  100.0   0.0   0.0   97.4   0.0   0.0   10.9   0.3   8.0 / 8.0
+H3: misses in few victims, 50 points        H3            41.9  100.0   0.0   0.0   99.9   0.0   0.0   41.9   0.7   8.0 / 8.0
+H3: pods 3 points apart, always agree       -                   100.0   0.0   0.0  100.0   0.0   0.0    0.0   0.0   8.0 / 8.0
+zero variance: always the same pod          -                   100.0   0.0   0.0  100.0   0.0   0.0  100.0   0.0   8.0 / 8.0
+true loss 1 point, 20 points in 5% of runs  -                   100.0   0.0   0.0  100.0   0.0   0.0   99.4   0.0   8.0 / 8.0
+true loss 2 points, 20 points in 10%        -                   100.0   0.0   0.0  100.0   0.0   0.0   84.5   0.0   8.0 / 8.0
+like the pilot, scenario A                  -                    98.3   0.0   0.1    2.9   9.1  13.6   97.8   0.0   5.2 / 7.2
+like the pilot, scenario B                  -                    98.2   0.0   0.1    0.0  38.5  26.9   24.0   0.1   5.1 / 7.2
+half the pilot's effect, scenario A         -                    46.2   0.1  13.8    1.2   4.7   6.3   45.9   0.0   2.2 / 5.1
+a quarter of the pilot's effect, A          -                     7.5   0.8  45.5    0.1   0.8   1.3    7.5   0.0   1.1 / 3.5
+H1 reversed, pilot-sized                    H1             0.0    0.0 100.0   0.0    0.0   0.0   0.0    0.0   0.0   0.0 / 0.0
