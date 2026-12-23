@@ -1,0 +1,17 @@
+victim                   both frozen, p99  grouped/spread p99   mean  short vs target  halved: burst  short  back: burst  short
+shippingservice                      0.11                1.23   2.25            +2.1%           0.50   0.50         0.99   1.01
+cartservice                          0.10                1.17   2.12            +1.7%           0.50   0.50         1.01   1.01
+recommendationservice                0.19                2.58   3.70            -0.2%           0.50   0.50         1.00   1.02
+paymentservice                       0.23                1.95   3.62            -0.7%           0.50   0.50         0.99   1.04
+currencyservice                      0.21                1.88   3.58            -0.5%           0.50   0.50         0.99   1.04
+checkoutservice                      0.11                1.21   1.96            +1.8%           0.50   0.50         1.00   1.02
+adservice                            0.32                1.54   3.11            +1.8%           0.50   0.50         1.00   1.01
+productcatalogservice                0.10                1.16   2.05            +1.6%           0.50   0.50         1.00   1.02
+
+pass all 8 victims answered without failed checks (8)
+pass contention is real: freezing both pods cuts p99 by a third, every victim
+pass the short pod's CPU use is within 10% of its target
+pass halving leaves 45-55% of the CPU use
+pass the load is back within 2 s (at least 90%)
+pass collectors use less than 10% of a CPU
+note  requests in groups of 8, as in the pilot, against spread out: p99 x1.53, mean x2.70

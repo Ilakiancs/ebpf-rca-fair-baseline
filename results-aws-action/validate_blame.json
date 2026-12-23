@@ -1,0 +1,203 @@
+{
+ "seconds": 30.0,
+ "waits": 66713,
+ "worst": 0.011766697406684226,
+ "rows": [
+  {
+   "case": "burst",
+   "slot": "victim",
+   "waits": "all",
+   "blame_ms": 383.6,
+   "perf_ms": 383.915885
+  },
+  {
+   "case": "burst",
+   "slot": "victim",
+   "waits": "slow",
+   "blame_ms": 193.245,
+   "perf_ms": 193.23856
+  },
+  {
+   "case": "burst",
+   "slot": "culprit",
+   "waits": "all",
+   "blame_ms": 1109.708,
+   "perf_ms": 1110.056328
+  },
+  {
+   "case": "burst",
+   "slot": "culprit",
+   "waits": "slow",
+   "blame_ms": 875.835,
+   "perf_ms": 876.010012
+  },
+  {
+   "case": "burst",
+   "slot": "other",
+   "waits": "all",
+   "blame_ms": 404.791,
+   "perf_ms": 404.919814
+  },
+  {
+   "case": "burst",
+   "slot": "other",
+   "waits": "slow",
+   "blame_ms": 197.465,
+   "perf_ms": 197.531452
+  },
+  {
+   "case": "burst",
+   "slot": "idle",
+   "waits": "all",
+   "blame_ms": 100.645,
+   "perf_ms": 101.84336
+  },
+  {
+   "case": "burst",
+   "slot": "idle",
+   "waits": "slow",
+   "blame_ms": 0.294,
+   "perf_ms": 0.292265
+  },
+  {
+   "case": "low_priority",
+   "slot": "victim",
+   "waits": "all",
+   "blame_ms": 3159.055,
+   "perf_ms": 3160.356511
+  },
+  {
+   "case": "low_priority",
+   "slot": "victim",
+   "waits": "slow",
+   "blame_ms": 2641.386,
+   "perf_ms": 2644.226451
+  },
+  {
+   "case": "low_priority",
+   "slot": "culprit",
+   "waits": "all",
+   "blame_ms": 4852.615,
+   "perf_ms": 4854.529331
+  },
+  {
+   "case": "low_priority",
+   "slot": "culprit",
+   "waits": "slow",
+   "blame_ms": 4461.815,
+   "perf_ms": 4464.053159
+  },
+  {
+   "case": "low_priority",
+   "slot": "innocent",
+   "waits": "all",
+   "blame_ms": 414.251,
+   "perf_ms": 416.425137
+  },
+  {
+   "case": "low_priority",
+   "slot": "innocent",
+   "waits": "slow",
+   "blame_ms": 348.46,
+   "perf_ms": 348.703015
+  },
+  {
+   "case": "low_priority",
+   "slot": "other",
+   "waits": "all",
+   "blame_ms": 99.801,
+   "perf_ms": 99.831763
+  },
+  {
+   "case": "low_priority",
+   "slot": "other",
+   "waits": "slow",
+   "blame_ms": 88.725,
+   "perf_ms": 88.754295
+  },
+  {
+   "case": "low_priority",
+   "slot": "idle",
+   "waits": "all",
+   "blame_ms": 4.549,
+   "perf_ms": 4.439356
+  },
+  {
+   "case": "low_priority",
+   "slot": "idle",
+   "waits": "slow",
+   "blame_ms": 0.326,
+   "perf_ms": 0.337523
+  },
+  {
+   "case": "short_slices",
+   "slot": "victim",
+   "waits": "all",
+   "blame_ms": 1104.081,
+   "perf_ms": 1104.18711
+  },
+  {
+   "case": "short_slices",
+   "slot": "victim",
+   "waits": "slow",
+   "blame_ms": 642.246,
+   "perf_ms": 642.185449
+  },
+  {
+   "case": "short_slices",
+   "slot": "culprit",
+   "waits": "all",
+   "blame_ms": 3145.737,
+   "perf_ms": 3146.107343
+  },
+  {
+   "case": "short_slices",
+   "slot": "culprit",
+   "waits": "slow",
+   "blame_ms": 2687.323,
+   "perf_ms": 2687.601635
+  },
+  {
+   "case": "short_slices",
+   "slot": "innocent",
+   "waits": "all",
+   "blame_ms": 3370.132,
+   "perf_ms": 3370.501493
+  },
+  {
+   "case": "short_slices",
+   "slot": "innocent",
+   "waits": "slow",
+   "blame_ms": 277.55,
+   "perf_ms": 277.65165
+  },
+  {
+   "case": "short_slices",
+   "slot": "other",
+   "waits": "all",
+   "blame_ms": 160.031,
+   "perf_ms": 160.064434
+  },
+  {
+   "case": "short_slices",
+   "slot": "other",
+   "waits": "slow",
+   "blame_ms": 112.746,
+   "perf_ms": 112.76896
+  },
+  {
+   "case": "short_slices",
+   "slot": "idle",
+   "waits": "all",
+   "blame_ms": 33.032,
+   "perf_ms": 32.597011
+  },
+  {
+   "case": "short_slices",
+   "slot": "idle",
+   "waits": "slow",
+   "blame_ms": 0.552,
+   "perf_ms": 0.537473
+  }
+ ]
+}

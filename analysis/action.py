@@ -102,6 +102,10 @@ class Run(pilot.Run):
             return 0.0
         return 1 - self.latency(f"{kind}_{role}", goal, blocks) / self.latency("none", goal, blocks)
 
+    def noise(self, goal):
+        """Spread of the "do nothing" readings of this run, relative: the margin of the "did it help?" check, after CPI2."""
+        return stdev(math.log(p[GOALS[goal]]) for p in self.label["phases"] if p["phase"] == "none")
+
     def regret(self, role, goal):
         """Best action minus this one. Two blocks pick the best, the third measures both."""
         blocks, out = sorted({p["block"] for p in self.label["phases"] if p["block"]}), []
@@ -144,6 +148,7 @@ def table(runs):
                 for p in r.pod:
                     row[f"{kind}_{p}_{g}"] = r.removed(p, g, kind)
         for g in GOALS:
+            row[f"noise_{g}"] = r.noise(g)
             for s in SCORES:
                 row[f"regret_{s}_{g}"] = r.regret(role[s], g)
         for p in r.pod:
@@ -217,6 +222,11 @@ def better(row, goal, kind="freeze"):
     return max(("burst", "short"), key=lambda p: row[f"{kind}_{p}_{goal}"])
 
 
+def accepts_both(row, goal, margin=1):
+    """Would a check that only asks whether acting on a pod helped accept either pod? margin: how many times the noise."""
+    return min(row[f"freeze_burst_{goal}"], row[f"freeze_short_{goal}"]) > margin * row[f"noise_{goal}"]
+
+
 def report(rows):
     print("Hypotheses (one value per victim)")
     for name, parts, holds in hypotheses(rows):
@@ -246,8 +256,9 @@ def report(rows):
     print("\npairs, latency removed (average of p99 and mean): "
           + ", ".join(f"{k} {mean(per_victim(rows, lambda r: pair(r, k)).values()):.1%}" for k in PAIRS))
     for g in GOALS:
-        both = sum(min(r[f"freeze_burst_{g}"], r[f"freeze_short_{g}"]) > 0 for r in rows)
-        print(f"check 'did acting on it help?', {g}: accepts both pods in {both} of {n} runs")
+        both = [accepts_both(r, g, k) for r in rows for k in (0, 1)]
+        print(f"check 'did acting on it help?', {g}: accepts both pods in {sum(both[0::2])} of {n} runs, "
+              f"{sum(both[1::2])} if the gain must exceed the noise")
     print("CPU lost by halving, cores: " + ", ".join(f"{p} {mean(r[f'lost_halved_{p}'] for r in rows):.3f}" for p in ("burst", "short")))
     print(f"collectors, % of a core: blame probe {mean(r['cpu_ebpf'] for r in rows):.2f}, /proc sampler {mean(r['cpu_proc'] for r in rows):.2f}")
 
@@ -383,6 +394,8 @@ def selftest():
                                                          {"victim": 1, "setting": "b", "x": 4}], lambda q: q["x"])[1] - 2.5) < 1e-9,
         "a victim stopped by its own quota gives nobody, which removes nothing": all(x[f"names_{s}"] == NOBODY and gain(x, s, "p99") == 0
                                                                                    for x in capped for s in SCORES),
+        "a gain within the noise does not count as help": accepts_both({"freeze_burst_p99": 0.5, "freeze_short_p99": 0.1, "noise_p99": 0.05}, "p99")
+        and not accepts_both({"freeze_burst_p99": 0.5, "freeze_short_p99": 0.1, "noise_p99": 0.12}, "p99"),
         "halving loses half the CPU": abs(r["lost_halved_short"] - 0.16) < 1e-9,
         "gates pass on a healthy smoke set": smoke_ok,
     }
