@@ -509,7 +509,9 @@ the registered rule, eBPF was not needed. CPU use alone never named it in B, C o
 methods were again right in all 16 runs, but freezing the innocent pod also relieved the victim (median 71\% of the
 culprit's relief), so there the culprit is less clearly a single pod. In four trial runs of D with the CPU
 almost full, \emph{slices} named the innocent pod every time and \emph{slow waits} the culprit, although freezing confirmed the
-culprit in only two of the four. The eBPF probe was also cheaper than our \texttt{/proc} sampler (0.53\% against
+culprit in only two of the four. The latency probe sent its requests in groups of eight. Measured afterwards with D's
+loads, this raised p99 by a factor of 1.6 and mean latency by 2.8 over evenly spread requests (geometric means over the
+four victims), so the 71\% and the \emph{Confirmed} column hold for grouped requests only. The eBPF probe was also cheaper than our \texttt{/proc} sampler (0.53\% against
 1.09\% of one CPU). With synthetic culprits, one node type and a design adjusted after trial runs (changes listed
 in the registration), the pilot shows that naming the culprit does not always require eBPF, not that it never
 does.

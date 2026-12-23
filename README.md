@@ -41,7 +41,8 @@ Empirical Standards for experiments and benchmarking.
 A separate pre-registered pilot (56 runs) asked whether naming the *culprit* of CPU contention, not just the
 victim, needs eBPF. In the scenario that decided it, a method using only `/proc` and cgroup files named the
 culprit in 16 of 16 runs, as did eBPF, at about twice eBPF's CPU cost. The culprits were synthetic and the victim
-was given; see [`results-aws-culprit/RESULTS.md`](results-aws-culprit/RESULTS.md).
+was given. The pilot's latency figures are too high because its requests came in groups; see the correction in
+[`results-aws-culprit/RESULTS.md`](results-aws-culprit/RESULTS.md).
 
 ## Repository layout
 

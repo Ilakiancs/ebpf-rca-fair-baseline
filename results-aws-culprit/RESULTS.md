@@ -15,6 +15,52 @@ because N1-N3 are also the names of tests in Block N.
 One `c6i.2xlarge` in ap-south-1 (kernel 7.0.0-1021-aws, `environment.txt`), Online Boutique v0.10.7 with 30 users.
 56 runs in the registered seeded order, 2026-12-22 19:04 to 23:02 UTC. All 56 are valid, and none had a failed health check.
 
+## Correction, 2026-12-23: the latency figures are too high
+
+**Affects release 1.6.0.** The latency probe did not spread its requests evenly. fortio starts its 8 connections together,
+so at 100 requests/s the requests came in groups of 8 every 80 ms and partly queued behind each other. `PREREG.md`
+gives the rate but does not mention the grouping, because we had not noticed it.
+
+**Size of the effect.** After the pilot we measured both timings on the same kind of node, with D's loads (the innocent pod
+re-tuned to 313 us off instead of 300) and nothing frozen. One run per victim, three 20 s phases per timing, no failed requests:
+
+| Victim | p99, grouped ÷ spread | Mean, grouped ÷ spread |
+| --- | --- | --- |
+| cart | 1.17 | 2.12 |
+| currency | 1.88 | 3.58 |
+| productcatalog | 1.16 | 2.05 |
+| recommendation | 2.58 | 3.70 |
+| Geometric mean | **1.60** | **2.75** |
+
+The runs are in `timing-check/`, which also covers four victims that the pilot did not use. Reproduce the table with:
+
+```
+python3 analysis/action.py --gates results-aws-culprit/timing-check
+```
+
+These 8 runs were made to prepare a follow-up study that is neither registered nor run, so `scripts/run_action.py` (the runner)
+and `analysis/action.py` also contain code for that study. They do not count towards the pilot's 56 runs.
+
+**What this changes**
+
+- **Latencies in ms** describe grouped requests. With D's loads, spread requests saw lower values, by an amount that
+  depends on the victim. We expect the same direction in A to C and E, but did not measure it.
+- **Ratios between phases** used the same timing on both sides, but may still differ with spread requests. This covers the 71%
+  in D, the "larger relief" counts in the trial runs and the gate 2 table in `PREREG.md`. We have not measured them again.
+- **"Label confirmed"** compares p99 with the culprit frozen and p99 with the innocent pod frozen, so it could change too.
+  Some runs were close: in C, p99 with the innocent pod frozen was 1.04 to 2.39 times the p99 with the culprit frozen
+  (median 1.98).
+
+**What this does not change**
+
+- All five methods were scored on the same runs, so none had a different probe from the others.
+- No method uses the measured latency. They read scheduler, `/proc` and cgroup data. The probe was part of the victim's
+  load, though, so we cannot rule out that some answers would differ with spread requests.
+- The counts below and the registered verdict for C stand as results **for grouped requests**. The pilot has not been
+  repeated with spread ones.
+
+No run, score or table was changed. Later experiments use fortio's `-uniform -jitter`.
+
 ## Verdict: eBPF not needed in C
 
 The registered rule for C was N3 ≥ 13 and N3 no more than 2 below E2. Both were right in 16 of 16 runs, and freezing
@@ -65,5 +111,5 @@ was corrected: the pilot shows that eBPF is not always required, not that it nev
 
 ## Limits
 
-Synthetic culprits, one node type, one kernel, the victim given, and 16 runs per scenario. The design was changed after trial
-runs; `PREREG.md` lists every change.
+Synthetic culprits, one node type, one kernel, the victim given, at most 16 runs per scenario, and grouped latency requests
+(see the correction above). The design was changed after trial runs; `PREREG.md` lists every change.
