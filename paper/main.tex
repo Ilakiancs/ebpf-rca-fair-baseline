@@ -476,10 +476,43 @@ Table~\ref{tab:aws} lists every registered test of Blocks R, N, F and X.
   all 48 runs of Block F, as did the extended eBPF arm. The plain eBPF arm reached only 0.66 MRR on I/O: it
   needed the added off-CPU metrics to match counters that PSI already provides. For the culprit pod, both
   arms were scored on the victim. The culprit's own CPU use was visible in its cgroup statistics in 16 of
-  16 runs, but it was the only busy pod on that CPU; on a busy node, cgroup statistics cannot show which pod
-  delayed which, which requires scheduler attribution~\cite{li2026schedblame,netflix2024noisy}, not
-  evaluated here.
+  16 runs, but it was the only busy pod on that CPU, so this does not show that the culprit can be named on
+  a busier node.
 \end{itemize}
+
+\begin{table}[t]
+\caption{Culprit pilot: runs in which each method named the right pod, or nobody in E. The victim was given.
+\emph{Usage}: rise in CPU use; \emph{Corr.}: correlation of CPU use with the victim's PSI; \emph{All waits}: all of
+the victim's waits charged to the pods that ran meanwhile; \emph{Slices} and \emph{Slow waits}: see text. These two
+are the registered comparison, and only C had a decision rule. \emph{Confirmed}: runs in
+which freezing the culprit helped the victim more than freezing the innocent (in A, an idle) pod.}
+\label{tab:culprit}
+\small
+\resizebox{\columnwidth}{!}{\input{tables/culprit.tex}}
+\end{table}
+
+\paragraph{Naming the culprit: a pilot.}
+Tools that name the culprit of CPU contention trace the scheduler with
+eBPF~\cite{li2026schedblame,netflix2024noisy}. A pre-registered pilot of 56 runs, separate from the experiments
+of Table~\ref{tab:experiments}, asked whether that is necessary. On one \texttt{c6i.2xlarge} node, a culprit pod
+shared one CPU with the victim (the four Online Boutique services) and, except in A, ran in 5\,ms bursts, while
+an innocent pod used more CPU than the culprit: on other CPUs (B), on the victim's CPU at low priority (C), or on it in slices of
+0.2\,ms (D). In E the victim was throttled by its own quota, so the right answer was nobody. The main method
+without eBPF (\emph{slices}) multiplied a pod's CPU use on the victim's CPUs by its mean time slice, both read from
+per-thread \texttt{/proc} files, and by its cgroup priority relative to the victim. The main eBPF method (\emph{slow waits}) charged
+the victim's run-queue waits longer than 1\,ms to the pods that ran meanwhile. Every method first answered
+nobody if the victim's own quota caused most of its stall. E depends on this rule: without it, \emph{slow waits} would
+have blamed a pod in all 8 runs and \emph{slices} in none.
+
+In C, the scenario that decided the pilot, both named the culprit in all 16 runs (Table~\ref{tab:culprit}); by
+the registered rule, eBPF was not needed. CPU use alone never named it in B, C or D. D was exploratory: both
+methods were again right in all 16 runs, but freezing the innocent pod also relieved the victim (median 71\% of the
+culprit's relief), so there the culprit is less clearly a single pod. In four trial runs of D with the CPU
+almost full, \emph{slices} named the innocent pod every time and \emph{slow waits} the culprit, although freezing confirmed the
+culprit in only two of the four. The eBPF probe was also cheaper than our \texttt{/proc} sampler (0.53\% against
+1.09\% of one CPU). With synthetic culprits, one node type and a design adjusted after trial runs (changes listed
+in the registration), the pilot shows that naming the culprit does not always require eBPF, not that it never
+does.
 
 \finding{1}{For steady faults, eBPF's kernel state was available without it. PSI matched eBPF run-queue
 latency for CPU contention, and the per-namespace retransmit counter matched or beat eBPF for loss, on both
@@ -498,7 +531,7 @@ remaining visible to eBPF. This is the setting in which eBPF's resolution should
 \begin{table*}[t]
 \caption{Delay bursts on the virtual machine. Single-metric MRR of eBPF srtt max and of \texttt{ss}
 polling, and the arm-level paired difference in reciprocal rank between the eBPF arm and the best arm
-without eBPF (A0+K+S in the pilot, A0+K+S+S1 in the confirmation), with wins/ties/losses for eBPF and a
+without eBPF (A0+K+S in the burst pilot, A0+K+S+S1 in the confirmation), with wins/ties/losses for eBPF and a
 two-sided Wilcoxon $p$.}
 \label{tab:burst}
 \small
@@ -506,7 +539,7 @@ two-sided Wilcoxon $p$.}
 \end{table*}
 
 \paragraph{eBPF beats 1\,s polling with \texttt{ss}.}
-In the pilot, our registered prediction that eBPF srtt \emph{mean} would beat \texttt{ss} mean RTT was not
+In the burst pilot, our registered prediction that eBPF srtt \emph{mean} would beat \texttt{ss} mean RTT was not
 supported (paired $p$ between 0.41 and 0.59 at every level), but the registered secondary arm-level
 comparison favoured eBPF at the shortest bursts (Table~\ref{tab:burst}), and exploratory analysis located
 the advantage in srtt \emph{max}. The pilot also revealed a flaw: deleting the NetEm qdisc at the end of each
@@ -749,7 +782,7 @@ the right tool. The evidence is limited to the settings of \S\ref{sec:threats}.}
 \toprule
 Fault & Telemetry without eBPF that sufficed & Where eBPF is still needed or cheaper \\
 \midrule
-CPU contention & PSI \texttt{cpu.some} per cgroup (needs \texttt{psi=1} on some distributions) & naming the culprit that ran instead~\cite{li2026schedblame,netflix2024noisy} \\
+CPU contention & PSI \texttt{cpu.some} per cgroup (needs \texttt{psi=1} on some distributions) & not needed to localise the victim; for naming the culprit, cheaper than our \texttt{/proc} sampler (culprit pilot, \S\ref{sec:rq1}) \\
 Packet loss & \texttt{RetransSegs} in the pod's \texttt{/proc/<pid>/net/snmp} & attributing loss to a peer or connection \\
 Steady delay & polled mean srtt (Online Boutique); not combined with the maximum under a max-over-metrics ranker & when callers show the same delay, no source we tested \\
 Memory, I/O pressure & PSI memory and I/O, \texttt{memory.events} (under our ranker and RCD) & breaking down off-CPU waits \\
@@ -767,9 +800,11 @@ transients analysed within seconds, operators can choose between eBPF probes and
 which is cheaper depends on their nodes. Anyone who polls sockets should set \texttt{net.ipv4.tcp\_child\_ehash\_entries}
 before pods are created: it applies only to namespaces created afterwards, and in our tests it decided
 whether polling scaled at all, although a small per-namespace table may slow lookups in pods with many
-connections, which we did not test. eBPF remains the appropriate tool for questions these interfaces cannot
-answer: identifying the culprit of contention rather than its victim, attributing latency to individual
-peers or requests, and measuring off-CPU waits that PSI does not account for. In none of our experiments did
+connections, which we did not test. To name the culprit of CPU contention rather than its victim, CPU use
+alone is misleading, but in our culprit pilot per-thread CPU time, time-slice length and priority named it as often as eBPF
+scheduler attribution, at about twice the CPU cost. eBPF remains the appropriate tool for questions these
+interfaces cannot answer: attributing latency to individual peers or requests, and measuring off-CPU waits that
+PSI does not account for. In none of our experiments did
 localising the victim require kernel state that only eBPF could provide; what eBPF provided was, on some
 nodes, a cheaper way to observe that state at fine resolution.
 
@@ -805,7 +840,9 @@ and its victim dependence is itself exploratory. Block F's fault levels were tun
 victim's own pressure signals moved, which may favour sources that observe the victim directly.
 
 \paragraph{Construct validity.} \ACone and MRR over about a dozen candidate services are coarse measures, and
-localising the victim is not the same as diagnosing the cause; for culprit faults we scored the victim.
+localising the victim is not the same as diagnosing the cause; for Block F's culprit faults we scored the
+victim. The culprit pilot did score the cause, but gave every method the victim, used synthetic culprits on one
+node type, and at 8 or 16 runs per scenario can exclude only large differences.
 Cost was measured as CPU time; BPF run time excludes the cost of dispatching to the programs, so the eBPF
 figures are lower bounds, and memory use was not measured. The bpftrace RTT probe on the virtual machine
 attaches to \texttt{tcp\_rcv\_established}, an internal kernel function whose signature is not a stable
@@ -842,7 +879,9 @@ al.~\cite{volpert2025noisy} detect noisy neighbours in CPU-isolated cgroups, and
 SchedBlame~\cite{li2026schedblame} attributes run-queue waiting to the tasks that ran instead. SchedBlame
 observes that PSI quantifies the victim's suffering accurately but does not name a cause; our results
 address the complementary question and show that, for localising the victim, PSI suffices. Long before
-eBPF, CPI$^2$~\cite{zhang2013cpi2} identified antagonists from hardware performance counters.
+eBPF, CPI$^2$~\cite{zhang2013cpi2} identified antagonists from hardware performance counters. Our culprit pilot
+(\S\ref{sec:rq1}) compares simplified versions of both ideas (\emph{Corr.} and \emph{All waits} in Table~\ref{tab:culprit}), not the
+published systems.
 
 % ======================================================================
 \section{Conclusion}
@@ -851,7 +890,8 @@ We compared eBPF with the strongest kernel telemetry that does not require it, u
 ranker for every source, on a virtual machine and, pre-registered, on native x86 hardware with changing
 load, further fault classes and a second application. For steady faults, eBPF's kernel state was available
 without it: PSI and per-namespace counters localised CPU contention and loss as well or better, as
-they did memory and I/O pressure under our ranker. The advantages reported for eBPF elsewhere are measured against application metrics, which for
+they did memory and I/O pressure under our ranker. In a small pilot, naming the pod that caused CPU contention did
+not require eBPF either. The advantages reported for eBPF elsewhere are measured against application metrics, which for
 these faults are a weak baseline. eBPF's distinct value was resolution: it localised sub-second delay bursts
 better than 1\,s polling, where the victim's own signal stood out. Even that was not unique to eBPF, since a
 poller that read only sockets with new data every 100\,ms matched it, so for transients the choice is one of
@@ -860,8 +900,9 @@ pays for every pod, and with it set, polling was cheaper on small busy nodes and
 of pods. Comparisons between telemetry sources are themselves fragile: max-over-metrics rankers penalise
 sources that contribute more metrics, and the scorer and the ranker can reverse the verdict. Future
 evaluations should compare against the strongest baseline, report single-metric results under several
-scorers and rankers, state the poller and kernel configuration, and concentrate eBPF on what only a
-per-event view provides: culprit attribution, per-peer latency and off-CPU waits.
+scorers and rankers, state the poller and kernel configuration, test culprit attribution against per-thread
+scheduler statistics, and concentrate eBPF on what only a per-event view provides, such as per-peer latency and
+off-CPU waits.
 
 \begin{acks}
 An AI coding assistant helped write the experiment and analysis scripts, generate figures, search the

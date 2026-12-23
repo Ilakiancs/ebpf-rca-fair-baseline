@@ -1,0 +1,184 @@
+{
+ "scenario": "A",
+ "victim": "cartservice",
+ "repeat": 2,
+ "culprit": "cand-3",
+ "innocent": null,
+ "frozen_innocent": "cand-1",
+ "order": [
+  "culprit",
+  "innocent",
+  "none"
+ ],
+ "t_baseline": 1797979738.904516,
+ "t_inject": 1797979784.4048026,
+ "t_diag_end": 1797979844.4048758,
+ "slots": {
+  "3": "emailservice",
+  "4": "checkoutservice",
+  "5": "frontend",
+  "6": "cand-1",
+  "7": "cand-2",
+  "8": "loadgenerator",
+  "9": "shippingservice",
+  "10": "productcatalogservice",
+  "11": "paymentservice",
+  "12": "cand-3",
+  "13": "adservice",
+  "14": "currencyservice",
+  "15": "recommendationservice",
+  "16": "redis-cart",
+  "17": "cand-4",
+  "18": "probe",
+  "2": "cartservice",
+  "19": "warmer"
+ },
+ "priority": {
+  "emailservice": 0.5,
+  "checkoutservice": 0.5,
+  "frontend": 0.5,
+  "cand-1": 1.0,
+  "cand-2": 1.0,
+  "loadgenerator": 1.0,
+  "shippingservice": 0.5,
+  "productcatalogservice": 0.5,
+  "paymentservice": 0.5,
+  "cand-3": 1.0,
+  "adservice": 1.0,
+  "currencyservice": 0.5,
+  "recommendationservice": 0.5,
+  "redis-cart": 0.375,
+  "cand-4": 0.0078125,
+  "probe": 0.0078125
+ },
+ "layout": {
+  "pool": [
+   0
+  ],
+  "elsewhere": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "control": [
+   3,
+   7
+  ],
+  "all": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "victim_usage": 0.02347524745550329,
+ "victim_quota": null,
+ "phases": [
+  {
+   "phase": "baseline",
+   "start": 1797979738.9046683,
+   "end": 1797979782.0011632,
+   "n": 4296,
+   "mean_ms": 0.591650584962756,
+   "qps": 99.9974365228853,
+   "failed": 0,
+   "codes": {
+    "SERVING": 4296
+   },
+   "p50_ms": 0.5802615193026153,
+   "p90_ms": 0.7265738161559888,
+   "p95_ms": 0.7864066852367688,
+   "p99_ms": 1.211333333333334
+  },
+  {
+   "phase": "contention",
+   "start": 1797979784.4048889,
+   "end": 1797979841.4993298,
+   "n": 5696,
+   "mean_ms": 0.9237959973665731,
+   "qps": 99.99507727710518,
+   "failed": 0,
+   "codes": {
+    "SERVING": 5696
+   },
+   "p50_ms": 0.7307339449541285,
+   "p90_ms": 1.7163656884875844,
+   "p95_ms": 1.8943589743589742,
+   "p99_ms": 2.194567901234568
+  },
+  {
+   "phase": "freeze_culprit",
+   "start": 1797979845.4051979,
+   "end": 1797979872.4916704,
+   "n": 2696,
+   "mean_ms": 0.5810640838278931,
+   "qps": 99.9946028803255,
+   "failed": 0,
+   "codes": {
+    "SERVING": 2696
+   },
+   "p50_ms": 0.5696428571428572,
+   "p90_ms": 0.6958961038961038,
+   "p95_ms": 0.7637037037037038,
+   "p99_ms": 1.2760000000000038
+  },
+  {
+   "phase": "freeze_innocent",
+   "start": 1797979890.4055285,
+   "end": 1797979917.4965603,
+   "n": 2696,
+   "mean_ms": 0.9011232288575667,
+   "qps": 99.9905345013827,
+   "failed": 0,
+   "codes": {
+    "SERVING": 2696
+   },
+   "p50_ms": 0.6891089108910892,
+   "p90_ms": 1.7160098522167488,
+   "p95_ms": 1.8729357798165138,
+   "p99_ms": 1.9966055045871558
+  },
+  {
+   "phase": "freeze_none",
+   "start": 1797979935.4055362,
+   "end": 1797979962.4968085,
+   "n": 2696,
+   "mean_ms": 0.9411590982937688,
+   "qps": 99.99594658122264,
+   "failed": 0,
+   "codes": {
+    "SERVING": 2696
+   },
+   "p50_ms": 0.7432989690721651,
+   "p90_ms": 1.8003571428571428,
+   "p95_ms": 1.9207142857142856,
+   "p99_ms": 2.2266666666666675
+  }
+ ],
+ "kernel": "7.0.0-1021-aws",
+ "machine": "x86_64",
+ "settings": {
+  "out": "/pilot/results-aws-culprit",
+  "scenarios": "ABCDE",
+  "victims": "currencyservice,productcatalogservice,cartservice,recommendationservice",
+  "repeats": 0,
+  "seed": 20261222,
+  "pool": 1,
+  "qps": 100,
+  "baseline": 45,
+  "contention": 60,
+  "freeze": 30,
+  "between": 15,
+  "cooldown": 30,
+  "throttle": 0.6,
+  "culprit": "",
+  "innocent": ""
+ },
+ "valid": true,
+ "invalid_reason": ""
+}
