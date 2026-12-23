@@ -1,0 +1,128 @@
+{
+ "scenario": "E",
+ "victim": "cartservice",
+ "repeat": 1,
+ "culprit": null,
+ "innocent": "cand-1",
+ "frozen_innocent": "cand-1",
+ "order": [],
+ "t_baseline": 1797951481.9775798,
+ "t_inject": 1797951497.4778812,
+ "t_diag_end": 1797951522.4779544,
+ "slots": {
+  "3": "emailservice",
+  "4": "checkoutservice",
+  "5": "frontend",
+  "6": "cand-1",
+  "7": "cand-2",
+  "8": "loadgenerator",
+  "9": "shippingservice",
+  "10": "productcatalogservice",
+  "11": "paymentservice",
+  "12": "cand-3",
+  "13": "adservice",
+  "14": "currencyservice",
+  "15": "recommendationservice",
+  "16": "redis-cart",
+  "17": "cand-4",
+  "18": "probe",
+  "2": "cartservice",
+  "19": "warmer"
+ },
+ "priority": {
+  "emailservice": 0.5,
+  "checkoutservice": 0.5,
+  "frontend": 0.5,
+  "cand-1": 1.0,
+  "cand-2": 1.0,
+  "loadgenerator": 1.0,
+  "shippingservice": 0.5,
+  "productcatalogservice": 0.5,
+  "paymentservice": 0.5,
+  "cand-3": 1.0,
+  "adservice": 1.0,
+  "currencyservice": 0.5,
+  "recommendationservice": 0.5,
+  "redis-cart": 0.375,
+  "cand-4": 0.0078125,
+  "probe": 0.0078125
+ },
+ "layout": {
+  "pool": [
+   0,
+   1
+  ],
+  "elsewhere": [
+   2,
+   6
+  ],
+  "control": [
+   3,
+   7
+  ],
+  "all": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "victim_usage": 0.016203794761522654,
+ "victim_quota": "1000 100000",
+ "phases": [
+  {
+   "phase": "baseline",
+   "start": 1797951481.9777958,
+   "end": 1797951495.0642245,
+   "n": 1296,
+   "mean_ms": 0.6059294467592592,
+   "qps": 99.98887858267582,
+   "failed": 0,
+   "codes": {
+    "SERVING": 1296
+   },
+   "p50_ms": 0.6053497942386832,
+   "p90_ms": 0.7394594594594595,
+   "p95_ms": 0.7832432432432432,
+   "p99_ms": 1.0463636363636362
+  },
+  {
+   "phase": "contention",
+   "start": 1797951497.4779832,
+   "end": 1797951520.6570554,
+   "n": 2013,
+   "mean_ms": 87.8697764172876,
+   "qps": 89.8593227166366,
+   "failed": 0,
+   "codes": {
+    "SERVING": 2013
+   },
+   "p50_ms": 76.2409200968523,
+   "p90_ms": 147.32798165137615,
+   "p95_ms": 208.9492753623189,
+   "p99_ms": 356.56250000000057
+  }
+ ],
+ "kernel": "7.0.0-1021-aws",
+ "machine": "x86_64",
+ "settings": {
+  "out": "/pilot/results-smoke/culprit",
+  "scenarios": "ABCDE",
+  "victims": "currencyservice,productcatalogservice,cartservice,recommendationservice",
+  "repeats": 1,
+  "seed": 1,
+  "qps": 100,
+  "baseline": 15,
+  "contention": 25,
+  "freeze": 13,
+  "between": 3,
+  "cooldown": 2,
+  "throttle": 0.6
+ },
+ "valid": true,
+ "invalid_reason": ""
+}

@@ -36,6 +36,23 @@ confirmed the culprit in all 16.
   culprit. In four trial runs with the CPU almost full (0.2 ms on, 0.1 ms off), N3 was wrong 4 times of 4 and E2 right
   4 of 4, with the label confirmed in 2.
 
+## Trial runs (not part of the results)
+
+`trial/` holds the 68 trial runs on the AWS node that `PREREG.md` describes, including the four behind the paper's
+remark about an almost full CPU (`trial/one-cpu`, scenario D). Any folder can be analysed on its own, for example
+`python3 analysis/culprit.py results-aws-culprit/trial/one-cpu`. The verdict line does not apply to them.
+
+| Folder | Runs | What it tested |
+| --- | --- | --- |
+| `two-cpu` | 20 | All scenarios with the first design, two shared CPUs |
+| `gate2-one-cpu`, `gate2-two-cpu` | 4 + 4 | Gate 2: is the contention real? |
+| `one-cpu` | 16 | B to E with one shared CPU; D with 0.2 ms on, 0.1 ms off |
+| `round1-off200`, `-off300`, `-off400` | 12 | D calibration, round 1 (innocent pod: 200 us on, then this many us off) |
+| `round2-off50`, `-off100`, `-off200` | 12 | D calibration, round 2 (50 us on, culprit half as often) |
+
+**The intended culprit was not always the best pod to act on** (exploratory, one short run per victim and setup). In
+round 2, N3 and E2 both named the intended culprit in 12 of 12 runs, but freezing it gave the larger relief in only 3.
+
 ## Consequence for the paper
 
 Versions up to 1.5.0 said that naming the culprit "requires scheduler attribution". As decided in the plan, that claim
