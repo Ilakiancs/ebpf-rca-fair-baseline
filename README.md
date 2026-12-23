@@ -38,6 +38,11 @@ Across all 15 experiments, 33 of 41 registered tests held; the paper reports the
 [`paper/EMPIRICAL_STANDARDS.md`](paper/EMPIRICAL_STANDARDS.md) maps the paper to the ACM SIGSOFT
 Empirical Standards for experiments and benchmarking.
 
+A separate pre-registered pilot (56 runs) asked whether naming the *culprit* of CPU contention, not just the
+victim, needs eBPF. In the scenario that decided it, a method using only `/proc` and cgroup files named the
+culprit in 16 of 16 runs, as did eBPF, at about twice eBPF's CPU cost. The culprits were synthetic and the victim
+was given; see [`results-aws-culprit/RESULTS.md`](results-aws-culprit/RESULTS.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -69,6 +74,7 @@ Empirical Standards for experiments and benchmarking.
 | Polling every 100 ms to 1 s against eBPF on delay bursts, pre-registered (RQ2) | `results-aws-fast/` | 32 |
 | Active-only polling (sockets with new data) against eBPF, eight victims, pre-registered (RQ2) | `results-aws-active/` | 80 |
 | Cost of 100 ms polling against eBPF across pods and traffic, pre-registered (RQ3) | `results-aws-costfast/` | 108 |
+| Pilot: naming the culprit with and without eBPF, pre-registered (RQ1) | `results-aws-culprit/` | 56 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.
@@ -194,6 +200,13 @@ pod exists. The results and deviations are in
 
 ```bash
 python3 analysis/costfast.py results-aws-costfast --tex paper/tables/costfast.tex
+```
+
+The culprit pilot runs on one `c6i.2xlarge` node set up as in the replication. As root on the node, run
+`scripts/aws/run_culprit.sh gates`, then `scripts/aws/run_culprit.sh run`; fetch, tear down and analyse:
+
+```bash
+python3 analysis/culprit.py results-aws-culprit --tex paper/tables/culprit.tex
 ```
 
 ## Citation
