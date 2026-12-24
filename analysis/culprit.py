@@ -38,7 +38,10 @@ def jsonl(path):
     with open(path) as f:
         for line in f:
             if line.startswith('{"t"') and line.endswith("}\n"):
-                rows.append(json.loads(line))
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:  # two lines cut off by a full disk and joined
+                    pass
     return rows
 
 
