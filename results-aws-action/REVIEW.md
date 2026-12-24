@@ -1,9 +1,11 @@
 # Final statistical review of the action study
 
 2026-12-24, before any study run. Written by the AI assistant that also designed the study, so it is **not an independent review**. Numbers come from [review.txt](review.txt)
-(`python3 results-aws-action/review_tests.py`) and [validation.txt](validation.txt) (`python3 results-aws-action/validate_amendment.py`).
+(`python3 results-aws-action/review_tests.py`) and [validation-draft-2.txt](history/validation-draft-2.txt) (`python3 results-aws-action/history/validate_draft2.py`).
 
-> **Known error, 2026-12-24.** Section 1 says that differences between the services can only make the t-test stricter. That is wrong when the noise differs too: the test can then accept H1 falsely in far more than 5% of studies. The "Go" for H1 and H2 rests on that argument and is on hold. The text below is kept as it was written.
+> **Superseded for H1 and H2 by [draft 3 of the amendment](AMENDMENT-1.md).** This file reviews draft 2 and is kept as a record. Sections 2 to 4 on H3 and size still apply.
+
+> **Known error, 2026-12-24.** Section 1 says that differences between the services can only make the t-test stricter. That is wrong when the noise differs too: the test can then accept H1 falsely in far more than 5% of studies. The "Go" for H1 and H2 rested on that argument and was withdrawn. **The correct statement:** the t-test needs the same effect in every service and allows only the noise to differ. When both differ, a noisy odd service moves the average up and the spread down at the same time, and the error reaches 25% ([COMMON-MEAN.md](COMMON-MEAN.md)). Draft 3 uses Banerjee's method instead. The text below is kept as it was written.
 
 ## Decision
 

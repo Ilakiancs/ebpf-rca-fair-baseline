@@ -8,6 +8,8 @@
 #   cluster.sh setup       copy the code, install tools, form the k3s cluster (first node = server)
 #   cluster.sh sync        copy the code again (results are never overwritten)
 #   cluster.sh fetch       copy the results-aws* folders from the server node back to this machine
+#   cluster.sh mirror      fetch every 5 minutes until stopped
+#   cluster.sh push        copy results-aws-action to the server node: the rules, the loads and, after a lost node, the finished runs
 #   cluster.sh ssh [i]     shell on node i (default 1)
 #   cluster.sh down        terminate every instance tagged project=$KEY
 set -euo pipefail
@@ -88,9 +90,16 @@ case "${1:-}" in
     ;;
   fetch)
     # Only the folders the AWS runner writes, so the local results of the VM experiments are untouched.
-    rsync -a -e "$SSH" --rsync-path="sudo rsync" --include 'results-aws*/***' --include 'results-smoke/***' \
+    # -u: a newer file here, such as the study's rules, is never replaced by an older copy.
+    rsync -au -e "$SSH" --rsync-path="sudo rsync" --include 'results-aws*/***' --include 'results-smoke/***' \
       --exclude '*' "ubuntu@$(pub 1):/pilot/" "$PILOT/"
     echo "copied results-aws* and results-smoke to $PILOT/"
+    ;;
+  mirror)
+    while true; do "$0" fetch || echo "fetch failed, trying again in 5 minutes" >&2; sleep 300; done
+    ;;
+  push)  # adds and updates, never deletes
+    rsync -au -e "$SSH" --rsync-path="sudo rsync" --exclude NOVELTY.md "$PILOT/results-aws-action" "ubuntu@$(pub 1):/pilot/"
     ;;
   ssh)
     exec $SSH "ubuntu@$(pub "${2:-1}")"
@@ -101,5 +110,5 @@ case "${1:-}" in
     [ -n "$ids" ] && aws ec2 terminate-instances --instance-ids $ids --query 'TerminatingInstances[].InstanceId' --output text
     ;;
   *)
-    sed -n '2,13p' "$0"; exit 1 ;;
+    sed -n '2,14p' "$0"; exit 1 ;;
 esac

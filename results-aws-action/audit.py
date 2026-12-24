@@ -6,7 +6,8 @@ from multiprocessing import Pool
 from statistics import mean, stdev
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 sys.path[:0]=[os.path.join(ROOT,x) for x in("scripts","analysis")]
-import action
+sys.path.insert(0,os.path.join(ROOT,"results-aws-action","history"))
+import action_draft2 as action  # the analysis as of draft 2
 import run_action as ra
 
 # ---- the pilot's one-CPU runs with two busy pods: what each score named, and what freezing each pod removed

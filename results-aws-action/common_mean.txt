@@ -1,0 +1,73 @@
+1. COUNTEREXAMPLE THROUGH decide(): seven services at +c, one at -7c, so the average is exactly 0. The other half is certain. % of studies in which the hypothesis HOLDS
+  H1, 6000 studies per cell; sd of the noisy service's value, in c:      1      2      3      4      6      8     12     20
+      sd of the other seven 0.2 c                                    0.0    0.5    4.2    9.5   18.6   23.7   25.5   20.1
+      sd of the other seven 1 c                                      0.0    0.3    2.5    6.0   14.8   17.7   19.7   15.8
+      sd of the other seven 2 c                                      0.0    0.4    1.4    3.7    7.7   10.0   12.1   10.8
+  H2, 2000 studies per cell; sd of the noisy service's value, in c:      1      2      3      4      6      8     12     20
+      sd of the other seven 0.2 c                                    0.0    0.5    4.0   10.7   19.1   25.1   24.2   20.1
+      sd of the other seven 1 c                                      0.0    0.4    1.7    6.0   15.1   17.2   20.9   15.7
+      sd of the other seven 2 c                                      0.1    0.2    1.0    3.4    6.5    9.8   10.8    9.7
+      two independent seeds, 20000 studies each, sd 1 c and 4 c: 6.49, 6.29; 5 c: 10.47, 10.37; 6 c: 13.62, 13.69
+
+2. WHAT THE t-TEST PROTECTS AGAINST: worst error among 4000 random sets of effects and variances (the worst 16 rerun with 100000 draws)
+  no service has a positive effect       4.7%
+  the AVERAGE effect is 0               18.4%
+
+3. IS IT PLAUSIBLE? The pilot, one reading per action and run; log ratio, positive as H1 predicts
+                             p99: mean, sd of 4 runs   range in 7 trials    mean: mean, sd   range in 7 trials
+  currencyservice                       +0.26, 0.392      -0.70 to +0.48      +0.12, 0.056      +0.03 to +0.54
+  recommendationservice                 +0.35, 0.013      -0.68 to +0.40      +0.27, 0.015      +0.22 to +0.66
+  cartservice                           +0.63, 0.329      -0.21 to +0.87      +0.08, 0.065      -0.01 to +0.30
+  productcatalogservice                 +0.21, 0.143      -0.11 to +0.56      +0.11, 0.054      -0.01 to +0.25
+  Eight services drawn from these four with their own effects and noise, shifted to an average of 0; 1000 such sets each, error of the t-test:
+    p99  effects of the registered runs   noise between blocks  median  0.0%   95th percentile  2.9%   worst 21.3%   above 6%:  0.4% of the sets
+    p99  effects of the registered runs   noise between runs    median  0.6%   95th percentile  4.8%   worst 12.0%   above 6%:  2.0% of the sets
+    p99  effects of the trial conditions  noise between blocks  median  0.0%   95th percentile  0.0%   worst  2.7%   above 6%:  0.0% of the sets
+    p99  effects of the trial conditions  noise between runs    median  0.0%   95th percentile  0.5%   worst  3.8%   above 6%:  0.0% of the sets
+    mean effects of the registered runs   noise between blocks  median  0.0%   95th percentile  2.5%   worst  4.3%   above 6%:  0.0% of the sets
+    mean effects of the registered runs   noise between runs    median  0.1%   95th percentile  4.0%   worst  5.3%   above 6%:  0.0% of the sets
+    mean effects of the trial conditions  noise between blocks  median  0.0%   95th percentile  0.0%   worst  0.4%   above 6%:  0.0% of the sets
+    mean effects of the trial conditions  noise between runs    median  0.0%   95th percentile  0.0%   worst  2.2%   above 6%:  0.0% of the sets
+
+4. ALTERNATIVES. Average effect exactly 0 in the tested half, the other half certain: % of 20000 studies in which H1 is falsely accepted
+                                                                  t-test (registered)        Satterthwaite             Banerjee
+  no effect in any service                                                        4.9                  2.8                  0.0
+  seven at +0.05, one at -0.35 and noisy                                         23.1                  7.1                  2.5
+  same, noise only between runs                                                  20.2                  7.1                  2.5
+  two at -0.3 and noisy                                                           9.9                  3.6                  0.8
+  one service 5 times as noisy                                                    3.3                  5.1                  0.1
+  +0.3 in four services, -0.3 in four                                             0.0                  2.8                  0.0
+  1 reading in 20 is 3 times too slow                                             5.0                  2.3                  0.0
+  pilot's services, average 0                                                     0.4                  2.9                  0.0
+  pilot's trial conditions, average 0                                             0.0                  2.8                  0.1
+  worst                                                                          23.1                  7.1                  2.5
+  RULE, part (b), at most 6% everywhere: t-test (registered) FAILS, Satterthwaite FAILS, Banerjee passes
+  An effect in both halves: % of 8000 studies in which H1 is accepted
+  pilot's effect, noise as in the gates                                          98.2                 99.8                 89.7
+  three quarters, noise as in the gates                                          86.3                 98.0                 61.4
+  half, noise as in the gates                                                    43.6                 81.9                 20.5
+  a quarter, noise as in the gates                                                7.2                 36.5                  1.9
+  pilot's effect, noise as in the pilot                                          98.9                 99.5                 87.3
+  three quarters, noise as in the pilot                                          86.9                 95.8                 63.5
+  half, noise as in the pilot                                                    46.2                 76.9                 27.8
+  a quarter, noise as in the pilot                                                7.6                 31.7                  4.3
+  pilot's effect, noise as in the pilot, between runs                            94.6                 91.6                 42.8
+  three quarters, noise as in the pilot, between runs                            74.8                 77.5                 19.8
+  half, noise as in the pilot, between runs                                      35.8                 48.1                  5.3
+  a quarter, noise as in the pilot, between runs                                  5.9                 13.7                  0.4
+
+5. BANERJEE'S TEST WITH MORE D RUNS PER SERVICE: % of 2000 studies in which H1 is accepted
+  runs per service                                                      2        3        4        6
+  pilot's effect, noise as in the gates                              89.1    100.0    100.0    100.0
+  three quarters, noise as in the gates                              62.4     98.0     99.5     99.7
+  half, noise as in the gates                                        20.9     83.3     90.7     94.0
+  a quarter, noise as in the gates                                    2.0     35.5     50.9     59.2
+  pilot's effect, noise as in the pilot                              88.2    100.0    100.0    100.0
+  three quarters, noise as in the pilot                              63.0     98.5     99.8     99.9
+  half, noise as in the pilot                                        29.5     85.8     92.0     96.0
+  a quarter, noise as in the pilot                                    5.0     36.4     48.8     63.5
+  pilot's effect, noise as in the pilot, between runs                42.0     98.0     99.8    100.0
+  three quarters, noise as in the pilot, between runs                20.6     89.1     96.5     99.2
+  half, noise as in the pilot, between runs                           4.8     55.3     73.8     89.1
+  a quarter, noise as in the pilot, between runs                      0.5     14.7     29.2     42.3
+  highest error among 800 random sets with average effect 0, 500 studies each (chance alone gives up to about 8 at a true 5): 2 runs 6.2, 3 runs 6.4, 4 runs 8.2, 6 runs 7.2

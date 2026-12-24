@@ -10,25 +10,25 @@ contention window (plus the healthy baseline for its abstention rule) and names 
 Latency removed by an action = 1 - latency with it / latency with nothing done, from geometric means over the blocks
 of a run. Naming nobody, or a pod that was not acted on, removes nothing.
 
-  H1  freezing "burst" gives the lower p99 AND freezing "short" the lower mean, in the main setting
-  H2  share beats slices on the mean AND slices beats share at p99
+  H1  freezing "burst" gives the lower p99 AND freezing "short" the lower mean, on average over the eight victims, main setting
 
-One-sided t-tests at 0.05 on one value per victim: H1 first, H2 only if H1 holds. What is lost without eBPF (H3 of the
-registration) is exploratory: estimated and described, never decided. Whether an effect exists and whether it is large
-enough to matter are reported separately. Rules and wording follow results-aws-action/PREREG.md as changed by AMENDMENT-1.md.
+H1 is the only hypothesis that is tested, by the method of Banerjee (1960) on the runs of each victim. H2 (matching the score to
+the goal) and H3 (what is lost without eBPF) are exploratory: described, never decided. Whether an effect exists and whether it is
+large enough to matter are reported separately. Rules and wording follow results-aws-action/PREREG.md as changed by AMENDMENT-1.md.
 
 Usage: action.py <runs dir> [--csv FILE] [--unfinished]     action.py --gates <smoke dir>     action.py --selftest
 """
 import argparse
 import csv
 import functools
+import hashlib
 import json
 import math
 import os
 import random
 import sys
 import tempfile
-from statistics import mean, stdev
+from statistics import mean, stdev, variance
 
 import culprit as pilot
 
@@ -36,13 +36,18 @@ GOALS = {"p99": "p99_ms", "mean": "mean_ms"}
 SCORES = ["share", "slices", "E1", "E2", "N1"]
 ACTIONS = ["none", "freeze_burst", "freeze_short", "halve_burst", "halve_short"]
 SHARE_FLOOR = 0.02  # cores
-SIZES = {"log": (0.05, 0.10, 0.15), "points": (0.02, 0.05, 0.10)}  # is the effect larger than this? The middle one is the main one
+SIZES = (0.05, 0.10, 0.15)  # is the effect larger than this? The middle one is the main one
 CONSISTENT = 0.75  # share of the victims that must point the predicted way in both halves of H1
 ATTEMPTS = 3  # as in scripts/run_action.py
-MIN_VICTIMS = 7  # with fewer, a hypothesis is inconclusive
+MIN_VICTIMS = 7  # with fewer, H1 is inconclusive
+MAIN_RUNS, MIN_RUNS = 4, 3  # runs of a victim in the main setting, each on another machine; planned and needed
+CONFIRM, CONTRADICT = 0.05, 0.025  # one-sided, per half of H1. Both halves must hold to confirm, either can contradict: hence half of 0.05
 MAIN = "b15-s200-u32"
 SETTINGS = [f"b{b}-s{s}-u{u}" for b in (15, 35) for s in (200, 1000) for u in (32, 20)]
 VICTIMS = 8
+# what a study run must have been made with; the defaults of scripts/run_action.py
+PROTOCOL = {"seed": 20261223, "qps": 100, "baseline": 20, "contention": 45, "blocks": 3, "hold": 20, "between": 4, "cooldown": 10, "warm": 60, "warm_all": 600}
+RULES = ["PREREG.md", "AMENDMENT-1.md", "loads.json"]
 NOBODY = pilot.NOBODY
 # pair of scores: (for p99, for mean)
 PAIRS = {"matched": ("slices", "share"), "slices only": ("slices", "slices"), "share only": ("share", "share"),
@@ -76,17 +81,31 @@ def ttest(x, above=0.0):
 
 @functools.lru_cache(None)
 def t_crit(alpha, df):
-    lo, hi = 0.0, 100.0
-    for _ in range(50):
+    lo, hi = 0.0, 1e6
+    for _ in range(70):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if t_sf(mid, df) > alpha else (lo, mid)
     return hi
 
 
-def interval(x, alpha):
-    """Two-sided interval with alpha left out on each side."""
-    half = t_crit(alpha, len(x) - 1) * stdev(x) / math.sqrt(len(x))
-    return mean(x) - half, mean(x) + half
+def interval(groups, alpha):
+    """Banerjee (1960), Sankhya 22, equation 10: interval for the average of k means, alpha left out on each side. groups: one list of
+    independent values per mean. With c = 1/k, the half-width is sqrt(sum t_i^2 c^2 s_i^2 / n_i), and t_i has n_i - 1 degrees of freedom.
+    Covers at least 1 - 2 alpha for normal values, whatever the means and variances. With one group it is Student's interval."""
+    m = mean(mean(x) for x in groups)
+    half = math.sqrt(sum(t_crit(alpha, len(x) - 1) ** 2 * variance(x) / len(x) for x in groups)) / len(groups)
+    return (m - half, m + half) if half > 1e-12 else (-math.inf, math.inf)  # values without any spread are never evidence
+
+
+def p_value(groups):
+    """Smallest one-sided alpha at which the interval lies above 0; 0.5 stands for 0.5 or more."""
+    lo, hi = 1e-6, 0.5
+    if interval(groups, hi - 1e-9)[0] <= 0:
+        return hi
+    for _ in range(40):
+        mid = math.sqrt(lo * hi)
+        lo, hi = (lo, mid) if interval(groups, mid)[0] > 0 else (mid, hi)
+    return hi
 
 
 class Run(pilot.Run):
@@ -165,30 +184,87 @@ class Run(pilot.Run):
 
 
 def load(root):
-    """Valid runs, and the cells (victim, setting, repeat) given up after too many invalid runs."""
-    runs, failed = [], {}
+    """Valid runs, the cells (victim, setting, repeat) given up after too many failed runs, and notes on everything left out.
+    If a cell has several valid runs, the earliest one counts."""
+    labels, notes = [], []
     for name in sorted(os.listdir(root)):
         d = os.path.join(root, name)
-        if os.path.exists(os.path.join(d, "label.json")):
+        if not os.path.isdir(d) or not any(os.path.exists(os.path.join(d, f)) for f in ("label.json", "threads.jsonl", "threads.err")):
+            continue
+        try:
             with open(os.path.join(d, "label.json")) as f:
                 lab = json.load(f)
-            if lab.get("study") != "action":
-                sys.exit(f"{name} is not a run of the action study")
-            if lab["valid"]:
-                runs.append(Run(d))
-            else:
-                print(f"skip {name}: {lab['invalid_reason']}")
-                if "interrupted" not in lab["invalid_reason"]:
-                    cell = lab["victim"], lab["setting"], lab["repeat"]
-                    failed[cell] = failed.get(cell, 0) + 1
-    return runs, {c for c, n in failed.items() if n >= ATTEMPTS}
+        except (OSError, ValueError):
+            notes.append(f"{name}: no readable label, so it was cut off; does not count")
+            continue
+        if lab.get("study") != "action":
+            sys.exit(f"{name} is not a run of the action study")
+        labels.append((lab["t_baseline"] or 0, name, lab))
+    runs, failed, seen = [], {}, {}
+    for _, name, lab in sorted(labels, key=lambda x: x[:2]):
+        cell = lab["victim"], lab["setting"], lab["repeat"]
+        if not lab["valid"]:
+            notes.append(f"{name}: invalid, {lab['invalid_reason']}")
+            if not lab.get("interrupted", "interrupted" in lab["invalid_reason"]):
+                failed[cell] = failed.get(cell, 0) + 1
+        elif cell in seen:
+            notes.append(f"{name}: a second valid run of this cell; the earlier one counts, {seen[cell]}")
+        else:
+            seen[cell] = name
+            runs.append(Run(os.path.join(root, name)))
+    return runs, {c for c, n in failed.items() if n >= ATTEMPTS and c not in seen}, notes
+
+
+def digest(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:16]
+
+
+def in_force(root):
+    """Has the author approved the amendment? Its status line says so."""
+    try:
+        with open(os.path.join(root, "AMENDMENT-1.md")) as f:
+            return any(line.startswith("**Status: in force") for line in f)
+    except OSError:
+        return False
+
+
+def irregular(runs, root):
+    """Reasons why these runs are not a study, whatever they show."""
+    out = [] if in_force(root) else ["the amendment is not in force"]
+    now = {f: digest(os.path.join(root, f)) for f in RULES if os.path.exists(os.path.join(root, f))}
+    nodes = {}
+    for r in runs:
+        lab = r.label
+        if lab.get("rehearsal", True):
+            out.append(f"{r.name}: a rehearsal")
+        if lab.get("rules") != now or len(now) < len(RULES):
+            out.append(f"{r.name}: made under other rules or loads than the files here")
+        out += [f"{r.name}: {k} was {lab['settings'].get(k)}, not {v}" for k, v in PROTOCOL.items() if lab["settings"].get(k) != v]
+        last = max(p["t1"] for p in lab["phases"]) - 5
+        if not r.thr or not r.blame or min(r.thr[-1]["t"], r.blame[-1]["t"]) < last:
+            out.append(f"{r.name}: its data end too early; copy the folder again")
+        nodes.setdefault(lab.get("node"), set()).add(lab["deployment"])
+    return out + [f"machine {n} was used for parts {sorted(d)}" for n, d in nodes.items() if len(d) > 1]
+
+
+def remarks(runs):
+    """Worth saying next to the result, without any effect on it."""
+    off = [f"{r.name} {r.label['contention_cores']['short'] / r.label['target'] - 1:+.0%}" for r in runs if abs(r.label["contention_cores"]["short"] / r.label["target"] - 1) > 0.10]
+    nodes = {}
+    for r in runs:
+        nodes.setdefault(r.label["deployment"], {}).setdefault(r.label.get("node"), []).append(r.name)
+    code = {json.dumps(r.label.get("code"), sort_keys=True) for r in runs}
+    return ([f"short pod more than 10% off its CPU target (the run counts): {x}" for x in off]
+            + [f"part {d} ran on {len(n)} machines: " + ", ".join(f"{k} {len(v)} runs" for k, v in n.items()) for d, n in sorted(nodes.items()) if len(n) > 1]
+            + ([f"the runner's code changed during the study: {len(code)} versions"] if len(code) > 1 else []))
 
 
 def table(runs):
     rows = []
     for r in runs:
         lab, ans, cost = r.label, r.answers(), r.cost()
-        row = {"run": r.name, "setting": lab["setting"], "victim": lab["victim"], "repeat": lab["repeat"], "deployment": lab.get("deployment")}
+        row = {"run": r.name, "setting": lab["setting"], "victim": lab["victim"], "repeat": lab["repeat"], "deployment": lab.get("deployment"), "node": lab.get("node"), "t": lab["t_baseline"]}
         role = {s: r.role.get(ans[s], NOBODY if ans[s] == NOBODY else "other") for s in SCORES}
         row.update({f"names_{s}": role[s] for s in SCORES})
         for g in [*GOALS, "p95_ms"]:
@@ -230,76 +306,87 @@ def per_victim(rows, f):
     return {v: mean(mean(x) for x in s.values()) for v, s in cell.items()}
 
 
-def complete(rows, settings):
-    """Rows of the victims that have every run of these settings."""
-    need = sum(2 if s == MAIN else 1 for s in settings)
-    rows = [r for r in rows if r["setting"] in settings]
+def main_runs(rows, field):
+    """victim -> value of each of its runs in the main setting, for victims with enough runs, no two on one machine"""
+    out = {}
+    for r in rows:
+        if r["setting"] == MAIN:
+            out.setdefault(r["victim"], {})[r["repeat"]] = (r["node"], mean(r[field]))
+    return {v: [x for _, x in q.values()] for v, q in sorted(out.items()) if len(q) >= MIN_RUNS and len({n for n, _ in q.values()}) == len(q)}
+
+
+def complete(rows):
+    """Rows of the victims that have a run in every setting."""
     have = {}
     for r in rows:
-        have[r["victim"]] = have.get(r["victim"], 0) + 1
-    return [r for r in rows if have[r["victim"]] == need]
+        have.setdefault(r["victim"], set()).add(r["setting"])
+    return [r for r in rows if len(have[r["victim"]]) == len(SETTINGS)]
 
 
-def reading(x, alpha=0.05):
-    """Direction only: what an interval says about a difference that a hypothesis predicts to be positive."""
-    lo, hi = interval(x, alpha)
-    return "as predicted" if lo > 0 else "the reverse" if hi < 0 else "inconclusive"
+def reading(groups):
+    """Direction only. "The reverse" needs the stricter level, because either half of H1 can lead to it."""
+    if len(groups) < MIN_VICTIMS:
+        return f"inconclusive, only {len(groups)} victims with enough runs"
+    return "as predicted" if interval(groups, CONFIRM)[0] > 0 else "the reverse" if interval(groups, CONTRADICT)[1] < 0 else "inconclusive"
 
 
-def size(x, unit, limit, alpha=0.05):
-    """Size only: is the difference larger or smaller than a limit, whichever way it points? Log ratios take a limit in %."""
-    lo, hi = interval(x, alpha)
-    t = math.log(1 + limit) if unit == "log" else limit
+def size(groups, limit, alpha=CONFIRM):
+    """Size only: is the difference larger or smaller than a limit in %, whichever way it points? Values are log ratios."""
+    lo, hi = interval(groups, alpha)
+    t = math.log(1 + limit)
     return "larger" if lo > t or hi < -t else "smaller" if -t < lo and hi < t else "unclear"
 
 
-def parts(rows):
-    """hypothesis -> its two parts, each with one value per victim and a p-value"""
-    main_rows, full = complete(rows, [MAIN]), complete(rows, SETTINGS)
-    out = {"H1": [], "H2": []}
-    for g, name in (("p99", "p99: freezing burst is better"), ("mean", "mean: freezing short is better")):
-        v = per_victim(main_rows, lambda r: mean(r[f"flips_freeze_{g}"]))
-        out["H1"].append({"name": name, "unit": "log", "v": v, "goal": g})
-    for g, a, b in (("mean", "share", "slices"), ("p99", "slices", "share")):
-        v = per_victim(full, lambda r: gain(r, a, g) - gain(r, b, g))
-        out["H2"].append({"name": f"{g}: {a} beats {b}", "unit": "points", "v": v})
-    for q in out["H1"] + out["H2"]:
-        x = list(q["v"].values())
-        enough = len(x) >= MIN_VICTIMS
-        q["p"] = ttest(x)[1] if enough else 1.0
-        q["says"] = reading(x) if enough else f"inconclusive, only {len(x)} complete victims"
-    return out
+HALVES = (("p99", "p99: freezing burst is better"), ("mean", "mean: freezing short is better"))
 
 
 def decide(rows):
-    """hypothesis -> {parts, p, outcome}. outcome: holds, contradicted (the reverse is shown), inconclusive, or not tested."""
-    res = {h: {"parts": ps, "p": max(q["p"] for q in ps)} for h, ps in parts(rows).items()}
-    for h, r in res.items():
-        r["outcome"] = ("not tested, because H1 does not hold" if h == "H2" and res["H1"]["outcome"] != "holds"
-                        else "holds" if r["p"] < 0.05 else "contradicted" if "the reverse" in [q["says"] for q in r["parts"]] else "inconclusive")
-    return res
+    """H1 -> {parts, outcome}. outcome: holds (both halves), contradicted (the reverse of a half is shown) or inconclusive."""
+    ps = [{"goal": g, "name": name, "runs": main_runs(rows, f"flips_freeze_{g}")} for g, name in HALVES]
+    for q in ps:
+        q["says"] = reading(list(q["runs"].values()))
+    says = [q["says"] for q in ps]
+    return {"H1": {"parts": ps, "outcome": "holds" if set(says) == {"as predicted"} else "contradicted" if "the reverse" in says else "inconclusive"}}
+
+
+def by_machine(rows, goal, kind="freeze"):
+    """Each part of the study is one machine with one main run of every victim, so its average over the victims is one value of the same quantity.
+    Student's t on these few values holds whatever the runs of a machine have in common. Only victims with all runs, only parts on one machine."""
+    m = [r for r in rows if r["setting"] == MAIN]
+    whole = {v for v in {r["victim"] for r in m} if len({r["deployment"] for r in m if r["victim"] == v}) == MAIN_RUNS}
+    out = {}
+    for r in m:
+        if r["victim"] in whole:
+            out.setdefault(r["deployment"], []).append(mean(r[f"flips_{kind}_{goal}"]))
+    return {d: mean(x) for d, x in sorted(out.items())}, len(whole)
 
 
 def randomisation(rows, goal, draws=9999):
-    """p-value of H1's half from the random order of the actions alone, without assuming normal values. Block b of run 1 and its mirror
-    image in run 2 were drawn together, so swapping the two pods swaps both. Exact if the two actions never differ in effect."""
-    unit = {}
-    for r in complete(rows, [MAIN]):
-        f = r[f"flips_freeze_{goal}"]
-        for b, x in enumerate(f if r["repeat"] == 1 else f[::-1]):
-            unit.setdefault(r["victim"], {}).setdefault(b, []).append(x / 2)
+    """p-value of H1's half from the random order of the actions alone, without assuming normal values. Block b of an odd run and its mirror
+    image in the next run were drawn together, so swapping the two pods swaps both. Exact if the two actions never differ in effect."""
+    unit, use = {}, main_runs(rows, f"flips_freeze_{goal}")
+    for r in rows:
+        if r["setting"] == MAIN and r["victim"] in use:
+            f, pair = r[f"flips_freeze_{goal}"], (r["repeat"] + 1) // 2
+            for b, x in enumerate(f if r["repeat"] % 2 else f[::-1]):
+                unit.setdefault(r["victim"], {}).setdefault((pair, b), []).append(x / len(f) / len(use[r["victim"]]))
     unit = [[sum(x) for x in u.values()] for u in unit.values()]
     if len(unit) < MIN_VICTIMS:
         return 1.0
-    rng, sums = random.Random(1), lambda flip: [mean(-x if flip() else x for x in u) for u in unit]
+    rng, sums = random.Random(1), lambda flip: [sum(-x if flip() else x for x in u) for u in unit]
     t = lambda v: mean(v) / max(stdev(v), 1e-12)
     seen = t(sums(lambda: False))
     return (1 + sum(t(sums(lambda: rng.random() < 0.5)) >= seen - 1e-12 for _ in range(draws))) / (draws + 1)
 
 
+def matching(rows):
+    """Exploratory (H2): latency removed by the score matched to a goal minus by the other one, per goal and victim."""
+    return {(g, a, b): per_victim(complete(rows), lambda r: gain(r, a, g) - gain(r, b, g)) for g, a, b in (("mean", "share", "slices"), ("p99", "slices", "share"))}
+
+
 def without_ebpf(rows, goal):
-    """Exploratory: latency removed by our score minus by the eBPF score, one value per victim, and where they named different pods."""
-    full, a, b = complete(rows, SETTINGS), PROC[goal], EBPF[goal]
+    """Exploratory (H3): latency removed by our score minus by the eBPF score, one value per victim, and where they named different pods."""
+    full, a, b = complete(rows), PROC[goal], EBPF[goal]
     diff = [(r["victim"], gain(r, a, goal) - gain(r, b, goal)) for r in full if r[f"names_{a}"] != r[f"names_{b}"]]
     where = {v: sum(x == v for x, _ in diff) for v in sorted({x for x, _ in diff})}
     return {"v": per_victim(full, lambda r: gain(r, a, goal) - gain(r, b, goal)), "runs": len(full), "differ": where,
@@ -308,29 +395,37 @@ def without_ebpf(rows, goal):
 
 
 def reversals(rows, kind="freeze"):
-    """victim -> what its own 6 blocks in the main setting say about each half of the reversal, and about both."""
+    """victim -> what its own runs in the main setting say about each half of the reversal, and about both."""
+    x = {g: main_runs(rows, f"flips_{kind}_{g}") for g in GOALS}
     out = {}
-    for v in sorted({r["victim"] for r in complete(rows, [MAIN])}):
-        x = {g: [b for r in rows if r["victim"] == v and r["setting"] == MAIN for b in r[f"flips_{kind}_{g}"]] for g in GOALS}
-        m, p = {g: mean(x[g]) for g in GOALS}, {g: ttest(x[g])[1] for g in GOALS}
+    for v in x["p99"]:
+        m, p = {g: mean(x[g][v]) for g in GOALS}, {g: ttest(x[g][v])[1] for g in GOALS}
         out[v] = {**{g: (m[g], p[g]) for g in GOALS}, "both": "shown" if max(p.values()) < 0.05 else "same direction" if min(m.values()) > 0 else "no"}
     return out
 
 
+def drift(rows, goal):
+    """Does H1's value of a main run, less its victim's average, change with the time since its machine started? Correlation, for the reader."""
+    first, use = {}, main_runs(rows, f"flips_freeze_{goal}")
+    for r in rows:
+        first[r["node"]] = min(first.get(r["node"], math.inf), r["t"])
+    x = [(r["t"] - first[r["node"]], mean(r[f"flips_freeze_{goal}"]) - mean(use[r["victim"]])) for r in rows if r["setting"] == MAIN and r["victim"] in use]
+    return pilot.corr(*zip(*x)) if x else 0.0
+
+
 def missing(rows, given_up=()):
-    """What keeps the study from being complete, apart from cells given up after too many invalid runs."""
-    lack, seen = [], {(r["victim"], r["setting"], r["repeat"]): r["deployment"] for r in rows}
+    """What keeps the study from being complete, apart from cells given up after too many failed runs."""
+    lack, seen = [], {(r["victim"], r["setting"], r["repeat"]) for r in rows}
     victims = {c[0] for c in [*seen, *given_up]}
     if len(victims) < VICTIMS:
         lack.append(f"{VICTIMS - len(victims)} victims")
     for v in sorted(victims):
-        for s in SETTINGS:
-            lack += [f"{v} {s} r{n}" for n in ((1, 2) if s == MAIN else (1,)) if (v, s, n) not in seen and (v, s, n) not in given_up]
-        two = {seen.get((v, MAIN, n)) for n in (1, 2)} - {None}
-        if (v, MAIN, 1) in seen and (v, MAIN, 2) in seen and two != {1, 2}:
-            lack.append(f"{v}: main runs not on both deployments")
+        lack += [f"{v} {s} r{n}" for s in SETTINGS for n in range(1, (MAIN_RUNS if s == MAIN else 1) + 1) if not {(v, s, n)} & {*seen, *given_up}]
+        nodes = [r["node"] for r in rows if r["victim"] == v and r["setting"] == MAIN]
+        if len(set(nodes)) < len(nodes):
+            lack.append(f"{v}: two main runs on one machine")
     if len(seen) < len(rows):
-        lack.append("a cell was run twice")
+        lack.append("a cell was counted twice")
     return lack
 
 
@@ -344,65 +439,67 @@ def accepts_both(row, goal, margin=1):
 
 
 def show_p(p):
-    return "p < 0.0001" if p < 1e-4 else f"p {p:.4f}"
+    return "p < 0.0001" if p < 1e-4 else "p 0.5 or more" if p >= 0.5 else f"p {p:.4f}"
 
 
-def show(x, unit):
-    return f"{x:+.3f}" if unit == "log" else f"{100 * x:+.1f}"
-
-
-def report(rows, given_up=()):
-    print("Hypotheses (one value per victim; H1 in log ratios, H2 in points of latency removed)")
+def report(rows, given_up=(), notes=()):
+    if notes:
+        print(f"Kept but not part of the result, or worth knowing ({len(notes)}):")
+        for x in notes:
+            print("  " + x)
+        print()
     if given_up:
-        print("  given up after 3 invalid runs: " + ", ".join(f"{v} {s} r{n}" for v, s, n in sorted(given_up)))
-    titles = {"H1": "the best pod flips with the goal", "H2": "matching the score to the goal helps"}
-    res = decide(rows)
-    for h, r in res.items():
-        print(f"  {h} {titles[h]}: {r['outcome'].upper()}")
-        tested = not r["outcome"].startswith("not tested")
-        for q in r["parts"]:
-            x, u = list(q["v"].values()), q["unit"]
-            if len(x) < MIN_VICTIMS:
-                print(f"    {q['name']:<32}{q['says']}")
-                continue
-            lo, hi = interval(x, 0.05)
-            drop = [mean(y for k, y in q["v"].items() if k != out) for out in q["v"]]
-            print(f"    {q['name']:<32}{show(mean(x), u)}, 90% interval {show(lo, u)} to {show(hi, u)}: {q['says'] if tested else 'description only'}")
-            print(f"    {'':<32}{show_p(q['p']) + ', ' if tested else ''}victims {show(min(x), u)} to {show(max(x), u)}, "
-                  f"without any one {show(min(drop), u)} to {show(max(drop), u)}")
-            told = [(size(x, u, m), f"{100 * m:.0f}{'%' if u == 'log' else ' points'}") for m in SIZES[u]]
-            print(f"    {'':<32}size, not part of the test: " + ", ".join(f"{k} {'against' if k == 'unclear' else 'than'} {m}" for k, m in told))
-            if h == "H1":
-                print(f"    {'':<32}check, from the random order alone: {show_p(randomisation(rows, q['goal']))}")
-    print("\nWithout eBPF (exploratory: an estimate, no conclusion that eBPF is or is not needed)")
+        print("given up after 3 failed runs: " + ", ".join(f"{v} {s} r{n}" for v, s, n in sorted(given_up)) + "\n")
+    h1 = decide(rows)["H1"]
+    print("H1, the only hypothesis tested: the best pod flips with the goal, on average over the victims (log ratios, positive as predicted)")
+    print(f"  H1: {h1['outcome'].upper()}")
+    general = []
+    for q in h1["parts"]:
+        g, x = q["goal"], list(q["runs"].values())
+        if len(x) < MIN_VICTIMS:
+            print(f"    {q['name']:<32}{q['says']}")
+            continue
+        (lo, hi), v = interval(x, CONFIRM), {k: mean(y) for k, y in q["runs"].items()}
+        drop = [mean(y for k, y in v.items() if k != out) for out in v]
+        print(f"    {q['name']:<32}{mean(v.values()):+.3f}, 90% interval {lo:+.3f} to {hi:+.3f}, {show_p(p_value(x))}: {q['says']}")
+        print(f"    {'':<32}95% interval, for the reverse: up to {interval(x, CONTRADICT)[1]:+.3f}; victims {min(v.values()):+.3f} to {max(v.values()):+.3f}, without any one {min(drop):+.3f} to {max(drop):+.3f}")
+        print(f"    {'':<32}size, not part of the test: " + ", ".join(f"{k} {'against' if k == 'unclear' else 'than'} {100 * m:.0f}%" for m in SIZES for k in [size(x, m)]))
+        d, whole = by_machine(rows, g)
+        if len(d) == MAIN_RUNS and whole:
+            a, b = interval([list(d.values())], CONFIRM)
+            general.append(a > 0)
+            print(f"    {'':<32}check, one value per machine ({whole} victims): " + ", ".join(f"{y:+.3f}" for y in d.values()) + f"; 90% interval {a:+.3f} to {b:+.3f}")
+        print(f"    {'':<32}check, from the random order alone: {show_p(randomisation(rows, g))}")
+        print(f"    {'':<32}registered t-test: {show_p(ttest(list(v.values()))[1])}. Small only means: not all effects are zero or negative")
+        print(f"    {'':<32}correlation with the time since the machine started: {drift(rows, g):+.2f}")
+    if h1["outcome"] == "holds":
+        print("  the claim covers " + ("more than the machines used: both halves also hold with one value per machine" if len(general) == 2 and all(general) else "ONLY the machines used: it does not hold in both halves with one value per machine"))
+    print("\nH2, exploratory: does matching the score to the goal help? Points of latency removed, no test")
+    for (g, a, b), v in matching(rows).items():
+        if v:
+            print(f"  {g}: {a} minus {b} {100 * mean(v.values()):+.1f} on average, more than 0 in {sum(x > 0 for x in v.values())} of {len(v)} victims: " + ", ".join(f"{k} {100 * x:+.1f}" for k, x in v.items()))
+    print("\nH3, exploratory: without eBPF. An estimate, no conclusion that eBPF is or is not needed")
     for g in GOALS:
         e = without_ebpf(rows, g)
-        x = list(e["v"].values())
-        if len(x) < MIN_VICTIMS:
-            print(f"  {g}: only {len(x)} complete victims")
-            continue
-        lo, hi = interval(x, 0.05)
-        print(f"  {g}: {PROC[g]} minus {EBPF[g]} {show(mean(x), 'points')} points, " + (f"90% interval {show(lo, 'points')} to {show(hi, 'points')}" if stdev(x) > 1e-12 else "no interval, the scores never differed")
-              + f"; different pods in {sum(e['differ'].values())} of {e['runs']} runs"
-              + (f" ({', '.join(f'{v} {n}' for v, n in e['differ'].items())}), from {show(e['worst'], 'points')} to {show(e['best'], 'points')} in a single run" if e["differ"] else "")
-              + f"; always naming the worse pod would lose {100 * e['worse_pod']:.1f}")
+        if e["v"]:
+            print(f"  {g}: {PROC[g]} minus {EBPF[g]} {100 * mean(e['v'].values()):+.1f} points on average, victims {100 * min(e['v'].values()):+.1f} to {100 * max(e['v'].values()):+.1f}"
+                  + f"; different pods in {sum(e['differ'].values())} of {e['runs']} runs"
+                  + (f" ({', '.join(f'{v} {n}' for v, n in e['differ'].items())}), from {100 * e['worst']:+.1f} to {100 * e['best']:+.1f} in a single run" if e["differ"] else "")
+                  + f"; always naming the worse pod would lose {100 * e['worse_pod']:.1f}")
     for kind in ("freeze", "halve"):
         rev = reversals(rows, kind)
-        print(f"\nReversal within each victim, {kind}, from its own 6 blocks (log ratio, p; description, not a test of H1)")
+        print(f"\nReversal within each victim, {kind}, from its own runs (log ratio, p; description, not a test of H1)")
         for v, x in rev.items():
             print(f"  {v:<24}" + "   ".join(f"{g} {x[g][0]:+.3f} ({'<0.001' if x[g][1] < 0.001 else format(x[g][1], '.3f')})" for g in GOALS) + f"   both: {x['both']}")
         n = [sum(x["both"] in k for x in rev.values()) for k in (("shown",), ("shown", "same direction"))]
         need = math.ceil(CONSISTENT * len(rev))
         print(f"  both halves shown in {n[0]} of {len(rev)} victims, in the predicted direction in {n[1]}"
               + (f"; the predefined 75% consistency threshold ({need} of {len(rev)}) is {'met' if n[1] >= need else 'not met'}" if kind == "freeze" and rev else ""))
-        x = {g: list(per_victim(complete(rows, [MAIN]), lambda r: mean(r[f"flips_{kind}_{g}"])).values()) for g in GOALS}
+        x = {g: list(main_runs(rows, f"flips_{kind}_{g}").values()) for g in GOALS}
         if kind == "halve" and len(x["p99"]) >= MIN_VICTIMS:
             says = {g: reading(x[g]) for g in GOALS}
-            print("  halving, over all victims: " + "; ".join(f"{g} {mean(x[g]):+.3f}, 90% interval {interval(x[g], 0.05)[0]:+.3f} to {interval(x[g], 0.05)[1]:+.3f}: {says[g]}" for g in GOALS))
+            print("  halving, over all victims: " + "; ".join(f"{g} {mean(map(mean, x[g])):+.3f}, 90% interval {interval(x[g], CONFIRM)[0]:+.3f} to {interval(x[g], CONFIRM)[1]:+.3f}: {says[g]}" for g in GOALS))
             print("  so claims may speak of " + ("acting on a pod" if set(says.values()) == {"as predicted"} else "freezing a pod only"))
-    print("\nH1 by deployment (not tested): " + "; ".join(
-        f"{d}: " + ", ".join(f"{g} {mean(mean(r[f'flips_freeze_{g}']) for r in rows if r['setting'] == MAIN and r['deployment'] == d):+.3f}" for g in GOALS)
-        for d in sorted({r["deployment"] for r in rows if r["setting"] == MAIN}, key=str)))
     n = len(rows)
     print(f"\nEverything below is description, not a test ({n} runs).")
     print(f"\n{'better to freeze: burst (rest: short)':<40}" + "".join(f"{g:>12}" for g in ("p99", "p95", "mean")) + "   same, halving")
@@ -478,7 +575,7 @@ def gates(runs):
 
 # --- self-test -------------------------------------------------------------------------------------------------------
 
-def fake(root, i, setting, victim, rep, rng, latency, smoke=False, short_ms=0.2, throttled=0.0):
+def fake(root, i, setting, victim, rep, rng, latency, smoke=False, short_ms=0.2, throttled=0.0, rules=None):
     """One synthetic run. latency: action -> (p99, mean). The burst pod uses 0.23 cores in 5 ms slices."""
     d = os.path.join(root, f"t{i:03d}_{setting}_{victim}_r{rep}")
     os.makedirs(d)
@@ -509,8 +606,8 @@ def fake(root, i, setting, victim, rep, rng, latency, smoke=False, short_ms=0.2,
                          "cand-1": 0.32 * (0.5 if a == "halve_short" else 0 if a == "freeze_short" else 1)}, "t0": 1025, "t1": 1030}
               for b in (1, 2, 3) for a, (p99, m) in latency.items()]
     with open(f"{d}/label.json", "w") as f:
-        json.dump({"study": "action", "smoke": smoke, "registered": True, "amendment": 1, "deployment": 1 + (v + rep) % 2, "setting": setting, "victim": victim, "repeat": rep, **pods,
-                   "target": 0.32, "t_baseline": 1000, "t_inject": 1020, "t_diag_end": 1065, "settings": {"between": 4},
+        json.dump({"study": "action", "smoke": smoke, "rehearsal": False, "rules": rules or {}, "node": f"m{(v + rep) % 4}", "deployment": 1 + (v + rep) % 4, "setting": setting, "victim": victim, "repeat": rep, **pods,
+                   "target": 0.32, "t_baseline": 1000, "t_inject": 1020, "t_diag_end": 1065, "settings": PROTOCOL,
                    "slots": {"2": victim, "3": "cand-2", "4": "cand-1", "5": "web"}, "priority": {"cand-1": 1.0, "cand-2": 1.0, "web": 1.0},
                    "contention_cores": {"burst": 0.23, "short": 0.32}, "phases": phases, "valid": True, "invalid_reason": ""}, f)
 
@@ -521,7 +618,7 @@ def study(root, effect, seed=1, **kw):
     for v in range(VICTIMS):
         tilt = rng.uniform(0.7, 1.3) * effect
         for s in SETTINGS:
-            for rep in (1, 2) if s == MAIN else (1,):
+            for rep in range(1, (MAIN_RUNS if s == MAIN else 1) + 1):
                 a, b = 1 + 0.4 * tilt, 1 + 0.15 * tilt
                 fake(root, i, s, f"v{v}", rep, rng, {"none": (10, 3.2), "freeze_burst": (5, 2 * b), "freeze_short": (5 * a, 2),
                                                      "halve_burst": (7, 2.6 * b), "halve_short": (7 * a, 2.6)}, **kw)
@@ -535,54 +632,97 @@ def selftest():
             return table(load(root)[0])
     flips, equal, capped = rows_of(1), rows_of(0), rows_of(1, throttled=0.9)
     report(flips)
-    h, h0 = decide(flips), decide(equal)
-    outcome = lambda rows: [x["outcome"].split(",")[0] for x in decide(rows).values()]
+    outcome = lambda rows: decide(rows)["H1"]["outcome"]
     r = flips[0]
-    rng, hits = random.Random(5), 0
-    for _ in range(2000):
-        hits += ttest([rng.gauss(0, 1) for _ in range(8)])[1] < 0.05
-    swapped = [{**x, **{f"flips_freeze_{g}": [-y for y in x[f"flips_freeze_{g}"]] for g in GOALS}} for x in flips]
+    rng, hits, one = random.Random(5), 0, 0
+    for _ in range(4000):
+        x = [[rng.gauss(m, s) for _ in range(4)] for m, s in zip([1] * 7 + [-7], [1] * 7 + [5])]
+        hits += interval(x, CONFIRM)[0] > 0
+        one += interval([[rng.gauss(0, 1) for _ in range(4)]], CONFIRM)[0] > 0
+    turn = lambda rows, goals: [{**x, **{f"flips_freeze_{g}": [-y for y in x[f"flips_freeze_{g}"]] for g in goals}} for x in rows]
+    is_main = lambda x, v, reps: x["victim"] == v and x["setting"] == MAIN and x["repeat"] in reps
+    drop = lambda rows, v, reps: [x for x in rows if not is_main(x, v, reps)]
+    swapped, half_swapped = turn(flips, GOALS), turn(flips, ["mean"])
     ebpf_wins = [{**x, "names_slices": "short", "names_share": "burst"} for x in flips]
-    tiny = [0.01, -0.01] * 4
-    lone = flips[0]["victim"]
-    lost = [x for x in flips if not (x["victim"] == lone and x["setting"] == MAIN and x["repeat"] == 2)]
-    two_gone = [x for x in lost if not (x["victim"] == "v1" and x["setting"] == MAIN and x["repeat"] == 1)]
+    tiny = [[0.01, -0.01, 0.01, -0.01]] * 8
+    by_hand = [[1.0, 2.0, 4.0], [0.0, 1.0, 1.0, 3.0]]  # variances 7/3 and 19/12
+    hand = math.sqrt(2.919986 ** 2 * (7 / 3) / 3 + 2.353363 ** 2 * (19 / 12) / 4) / 2
+    shift = lambda e: [[x + e for x in y] for y in tiny]
+    # an effect between the two levels: the upper end is below 0 at one-sided 0.05 but not at 0.025
+    edge = [[-0.0125 + 0.01 * k for k in (-1, 1, -1, 1)]] + [[-0.0125, -0.0125 + 1e-9] * 2] * 7
+    edge = [[x + 0.0125 - 0.0125 / 7.0 for x in y] for y in edge]
     with tempfile.TemporaryDirectory() as root:
         for v in range(VICTIMS):
             fake(root, v, MAIN, f"v{v}", 1, random.Random(v), {"none": (10, 3), "none_grouped": (12, 3), "freeze_both": (3, 1),
                                                                 "halve_burst": (1, 1), "halve_short": (1, 1)}, smoke=True)
         print()
         smoke_ok = gates(load(root)[0])
+    with tempfile.TemporaryDirectory() as root:
+        for f in RULES:
+            with open(f"{root}/{f}", "w") as g:
+                g.write("**Status: in force\n")
+        rules, lat = {f: digest(f"{root}/{f}") for f in RULES}, {a: (5, 2) for a in ACTIONS}
+        relabel = lambda name, **kw: (lambda lab: open(f"{root}/{name}/label.json", "w").write(json.dumps({**lab, **kw})))(json.load(open(f"{root}/{name}/label.json")))
+        name = lambda i, rep: f"t{i:03d}_{MAIN}_v0_r{rep}"
+        for i, rep in enumerate((1, 1, 2, 2, 2, 3, 4)):
+            fake(root, i, MAIN, "v0", rep, random.Random(i), lat, rules=rules)
+        relabel(name(0, 1), t_baseline=1000.5)  # the copy, t001, is the earlier run
+        clean = irregular(load(root)[0], root)
+        for i in (2, 3, 4):
+            relabel(name(i, 2), valid=False, invalid_reason="test")
+        fake(root, 9, MAIN, "v0", 9, random.Random(1), lat, rules=rules)
+        open(f"{root}/{name(9, 9)}/label.json", "w").write('{"study": "act')
+        relabel(name(5, 3), valid=False, invalid_reason="interrupted", interrupted=True)
+        loaded, gone, notes = load(root)
+        relabel(name(6, 4), settings={**PROTOCOL, "hold": 5}, rules={}, node="m1", contention_cores={"burst": 0.23, "short": 0.25})
+        odd, said = irregular(load(root)[0], root), remarks(load(root)[0])
+        open(f"{root}/AMENDMENT-1.md", "w").write("**Status: draft\n")
+        draft = irregular(load(root)[0], root)
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as f:
+        f.write('{"t": 1}\n{"t": 2{"t": 3}\n{"t": 4}\n{"t": 5')
+        f.flush()
+        broken_lines = [x["t"] for x in pilot.jsonl(f.name)]
     checks = {
+        "broken lines in the data are skipped, not fatal": broken_lines == [1, 4],
         "t distribution: 1.895 at 7 df is 0.05, 2.998 is 0.01": abs(t_sf(1.8946, 7) - 0.05) < 1e-4 and abs(t_sf(2.998, 7) - 0.01) < 1e-4
         and abs(t_sf(-1.8946, 7) - 0.95) < 1e-4,
-        "the t-test errs in about 5% of cases without an effect": 0.035 < hits / 2000 < 0.065,
-        "72 runs, nothing missing": len(flips) == 72 and not missing(flips),
+        "critical values at 1, 2, 3 df as in printed tables: 6.314, 2.920, 2.353 and 12.706, 4.303, 3.182": all(
+            abs(t_crit(a, df) - x) < 6e-4 for a, row in ((0.05, (6.314, 2.920, 2.353)), (0.025, (12.706, 4.303, 3.182))) for df, x in enumerate(row, 1)),
+        "Banerjee's interval, two groups of 3 and 4 runs, worked out by hand": abs(interval(by_hand, 0.05)[0] - (mean([7 / 3, 1.25]) - hand)) < 1e-4
+        and abs(interval(by_hand, 0.05)[1] - (mean([7 / 3, 1.25]) + hand)) < 1e-4,
+        "with one group it is Student's t: about 5% errors": 0.04 < one / 4000 < 0.06,
+        "the counterexample to the registered t-test: at most 5% errors": hits / 4000 < 0.05,
+        "the p-value agrees with the interval": all((p_value(x) < 0.05) == (interval(x, 0.05)[0] > 0) for x in (shift(0.002), shift(0.004), shift(0.02), shift(-0.02), tiny)),
+        f"88 runs, nothing missing": len(flips) == 88 and not missing(flips),
         "a missing run is noticed": len(missing(flips[1:])) == 1,
-        "a cell given up after 3 invalid runs does not block the analysis": not missing(lost, {(lone, MAIN, 2)}),
-        "main runs of a victim on one deployment are noticed": len(missing([{**x, "deployment": 1} for x in flips])) == VICTIMS,
+        "a cell given up after 3 failed runs does not block the analysis": not missing(drop(flips, "v0", [2]), {("v0", MAIN, 2)}),
+        "two main runs of a victim on one machine are noticed, and the victim does not count": len(missing([{**x, "node": "m0"} for x in flips])) == VICTIMS
+        and not main_runs([{**x, "node": "m0"} for x in flips], "flips_freeze_p99"),
         "share names the short pod, slices the burst pod": all(x["names_share"] == "short" and x["names_slices"] == "burst" for x in flips),
         "all waits name the short pod, slow waits the burst pod": all(x["names_E1"] == "short" and x["names_E2"] == "burst" for x in flips),
         "latency removed is right": abs(mean(x["freeze_burst_p99"] for x in flips) - 0.5) < 0.01,
         "regret is near 0 for the best pod and right for the other": abs(mean(x["regret_slices_p99"] for x in flips)) < 0.01
         and abs(mean(x["regret_share_p99"] - (x["freeze_burst_p99"] - x["freeze_short_p99"]) for x in flips)) < 0.01,
-        "both hypotheses hold when the best pod flips": [x["outcome"] for x in h.values()] == ["holds"] * 2,
-        "without an effect H1 is inconclusive and testing stops": h0["H1"]["outcome"] == "inconclusive" and h0["H2"]["outcome"].startswith("not tested"),
-        "a flip the other way contradicts H1": outcome(swapped)[0] == "contradicted",
-        "always naming the wrong pod contradicts H2": outcome(ebpf_wins) == ["holds", "contradicted"],
+        "H1 holds when the best pod flips, inconclusive without an effect": outcome(flips) == "holds" and outcome(equal) == "inconclusive",
+        "a flip the other way contradicts H1, and so does one half alone": outcome(swapped) == outcome(half_swapped) == "contradicted",
+        "the reverse needs 0.025, not 0.05": interval(edge, 0.05)[1] < 0 < interval(edge, 0.025)[1] and reading(edge) == "inconclusive"
+        and reading([[-x for x in y] for y in edge]) == "as predicted",
+        "values without spread are never evidence": reading([[0.3] * 4] * 8) == "inconclusive" and ttest([0.3] * 8)[1] == 1.0,
+        "3 runs are enough for a victim, 2 are not; H1 needs 7 victims": len(main_runs(drop(flips, "v0", [2]), "flips_freeze_p99")) == 8
+        and len(main_runs(drop(flips, "v0", [2, 3]), "flips_freeze_p99")) == 7 and outcome(drop(flips, "v0", [2, 3])) == "holds"
+        and outcome(drop(drop(flips, "v0", [2, 3]), "v1", [1, 2])) == "inconclusive",
+        "one value per machine: 4 machines, all victims, right average": (lambda d, n: len(d) == 4 and n == 8 and abs(mean(d.values()) - mean(map(mean, main_runs(flips, "flips_freeze_p99").values()))) < 1e-9)(*by_machine(flips, "p99")),
+        "one value per machine leaves out victims with a lost run": by_machine(drop(flips, "v0", [2]), "p99")[1] == 7,
+        "H2 is described, right in both directions": min(min(v.values()) for v in matching(flips).values()) > 0 > max(max(v.values()) for v in matching(ebpf_wins).values()),
         "eBPF: no difference if the scores agree, right size and place if not": (lambda a, b: a["differ"] == {} and set(a["v"].values()) == {0.0}
-            and abs(mean(b["v"].values()) + 0.197) < 0.02 and set(b["differ"].values()) == {9})(without_ebpf(flips, "p99"), without_ebpf(ebpf_wins, "p99")),
-        "size: +20% is larger than 15%, +-1% smaller than 5%, a wide interval unclear": size([math.log(1.2) + e for e in tiny], "log", 0.15) == "larger"
-        and size(tiny, "log", 0.05) == "smaller" and size([10 * e + 0.05 for e in tiny], "log", 0.05) == "unclear",
-        "size counts the reverse too, and says nothing about direction": size([-0.3 + e for e in tiny], "log", 0.10) == "larger",
+            and abs(mean(b["v"].values()) + 0.197) < 0.02 and set(b["differ"].values()) == {11})(without_ebpf(flips, "p99"), without_ebpf(ebpf_wins, "p99")),
+        "size: +20% is larger than 15%, +-1% smaller than 5%, a wide interval unclear": size(shift(math.log(1.2)), 0.15) == "larger"
+        and size(tiny, 0.05) == "smaller" and size([[0.05 + 40 * x for x in y] for y in tiny], 0.05) == "unclear",
+        "size counts the reverse too, and says nothing about direction": size(shift(-0.3), 0.10) == "larger",
         "random order alone: small p with the effect, large without": randomisation(flips, "p99", 999) == 0.001 and randomisation(equal, "p99", 999) > 0.05
         and randomisation(swapped, "p99", 999) > 0.9,
-        "values without spread are never evidence": ttest([0.3] * 8)[1] == 1.0,
-        "one lost main run drops that victim, two make H1 inconclusive": len(decide(lost)["H1"]["parts"][0]["v"]) == 7
-        and outcome(lost)[0] == "holds" and outcome(two_gone)[0] == "inconclusive",
         "every victim shows the reversal when there is one, few without": all(x["both"] == "shown" for x in reversals(flips).values())
         and sum(x["both"] == "shown" for x in reversals(equal).values()) <= 1,
-        "critical values: 1.895 and 2.365 at 7 df": abs(t_crit(0.05, 7) - 1.8946) < 1e-3 and abs(t_crit(0.025, 7) - 2.3646) < 1e-3,
         "settings are weighted equally": abs(per_victim([{"victim": 1, "setting": "a", "x": 1}, {"victim": 1, "setting": "a", "x": 1},
                                                          {"victim": 1, "setting": "b", "x": 4}], lambda q: q["x"])[1] - 2.5) < 1e-9,
         "a victim stopped by its own quota gives nobody, which removes nothing": all(x[f"names_{s}"] == NOBODY and gain(x, s, "p99") == 0
@@ -592,10 +732,17 @@ def selftest():
         and not accepts_both({"freeze_burst_p99": 0.5, "freeze_short_p99": 0.1, "noise_p99": 0.12}, "p99"),
         "halving loses half the CPU": abs(r["lost_halved_short"] - 0.16) < 1e-9,
         "gates pass on a healthy smoke set": smoke_ok,
+        "of two valid runs of a cell the earlier one counts, and the other is named": [x.name for x in loaded if x.label["repeat"] == 1] == [name(1, 1)] and any(name(0, 1) in x for x in notes),
+        "3 failed runs give a cell up; an interrupted or cut-off one is kept but not counted": gone == {("v0", MAIN, 2)} and len(notes) == 6,
+        "clean runs under rules in force are a study": clean == [],
+        "another protocol, other rules and a machine used for two parts are refused": sum("hold was 5" in x for x in odd) == sum("other rules" in x for x in odd) == sum("was used for parts" in x for x in odd) == 1,
+        "a load off its target is reported": sum("off its CPU target" in x for x in said) == 1,
+        "an amendment that is not in force is refused": "the amendment is not in force" in draft,
     }
     print()
     for k, v in checks.items():
         print("ok  " if v else "FAIL", k)
+    print(f"{sum(checks.values())} of {len(checks)} checks ok")
     sys.exit(not all(checks.values()))
 
 
@@ -611,20 +758,22 @@ def main():
         selftest()
     if not args.root:
         ap.error("give the folder with the runs")
-    runs, given_up = load(args.root)
+    runs, given_up, notes = load(args.root)
     if not runs:
         sys.exit("no valid runs")
     if any(r.label["smoke"] != args.gates for r in runs):
         sys.exit("gate runs need --gates, and --gates needs gate runs: the two are never mixed")
     if args.gates:
         sys.exit(not gates(runs))
-    rows = table(runs)
-    lack = missing(rows, given_up) + ([] if all(r.label["registered"] and r.label.get("amendment") == 1 for r in runs) else ["not registered"])
+    lack = irregular(runs, args.root)
+    if not lack or args.unfinished:
+        rows = table(runs)
+        lack += missing(rows, given_up)
     if lack:
-        print(f"NOT A RESULT: {len(lack)} gaps, e.g. " + "; ".join(lack[:4]))
+        print(f"NOT A RESULT: {len(lack)} problems, e.g. " + "; ".join(lack[:4]))
         if not args.unfinished:
             sys.exit("Nothing is shown before the study is complete, so that nobody can stop early on a good day (--unfinished overrides).")
-    report(rows, given_up)
+    report(rows, given_up, notes + remarks(runs))
     if args.csv:
         with open(args.csv, "w", newline="") as f:
             w = csv.DictWriter(f, rows[0].keys())

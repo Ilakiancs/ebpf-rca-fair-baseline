@@ -2,7 +2,7 @@
 
 Done 2026-12-23 by the AI assistant that also designed the study, so it is not an independent review. The study was **already registered** when
 this audit was asked for (commit `a24b491`, 2026-12-23). No study run exists, so changes are still possible, but only as a dated amendment that says why.
-The author accepted the proposals the same day, with additions. **What counts is [AMENDMENT-1.md](AMENDMENT-1.md)**; this file records how it came about. A later review changed H3 again, see [REVIEW.md](REVIEW.md). Numbers marked (sim) come from `python3 results-aws-action/audit.py`.
+The author accepted the proposals the same day, with additions. **What counts is [AMENDMENT-1.md](AMENDMENT-1.md)**; this file records how it came about. Later reviews changed H3 ([REVIEW.md](REVIEW.md)) and the tests of H1 and H2 ([COMMON-MEAN.md](COMMON-MEAN.md)). Numbers marked (sim) come from `python3 results-aws-action/audit.py`.
 
 ## Verdict
 
