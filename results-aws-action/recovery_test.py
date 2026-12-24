@@ -244,7 +244,7 @@ def two_runners(out):
 
 
 def replaced(out):
-    """Part 1 begins on machine A, which is lost during its second run. Its results are copied to B, which goes on."""
+    """Part 1 begins on machine A, which is lost during its second run. Its results are copied to B, which starts the part again. A cannot come back."""
     two = ["--victims", "paymentservice,adservice"]
     p = launch(out, *two, node="machine-A")
     until(out, 10, n=2)
@@ -257,7 +257,9 @@ def replaced(out):
     note = [x for x in events(onb) if x["event"] == "replaces"]
     kept = all(os.path.exists(x.replace(out, onb)) for x in glob.glob(f"{out}/*"))
     nodes = [x and x["node"] for x in L]
-    return c == 0 and why(L) == ["valid", "cut off", "valid"] and nodes == ["machine-A", None, "machine-B"] and len(note) == 1 and kept, f"{why(L)} on {nodes}; noted in the journal; nothing of A lost"
+    back, said = go(onb, *two, node="machine-A")
+    ok = c == 0 and why(L) == ["valid", "cut off", "valid", "valid"] and nodes == ["machine-A", None, "machine-B", "machine-B"] and len(note) == 1 and kept
+    return ok and back == 1 and "it goes on there" in said and len(labels(onb)) == 4, f"{why(L)} on {nodes}; noted in the journal; nothing of A lost; A refused afterwards"
 
 
 def refuses(out):

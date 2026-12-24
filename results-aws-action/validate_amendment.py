@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Error rates and power of H1 as amended (AMENDMENT-1.md, draft 3), by running decide() of analysis/action.py on simulated studies.
+"""Error rates and power of H1 as amended (AMENDMENT-1.md), by running decide() of analysis/action.py on simulated studies.
 
-  python3 results-aws-action/validate_amendment.py [studies per case]     (default 8000, about a minute; no study data)
+  python3 results-aws-action/validate_amendment.py [studies per case]     (default 8000, about 2 minutes; no study data)
 
-1  the reviewer's two simulations, rebuilt from their description, and the same on two and on four machines
-2  Banerjee's method: random sets of effects and variances, also with lost runs
+1  why two tests: the independent review's four-machine simulation, 500000 studies per case
+2  Banerjee's method: random sets of effects and variances
 3  false statements: "holds" and "contradicted"
-4  what if runs are not independent: machine effects, a state of the machine that lasts, drift within a run, carry-over between actions
-5  the chance to confirm H1, and single services
+4  what if runs are not independent: a state of the machine that lasts, drift within a run, carry-over between actions
+5  the chance to confirm H1 if machines differ, and single services
 
-Sections 4 (drift, carry-over) uses the real order of actions and runs, made by scripts/run_action.py from the registered seed.
+H1 is confirmed only if Banerjee's test and the t-test on the machine averages both confirm both halves. Section 4 uses the real order of
+actions and runs, made by scripts/run_action.py from the registered seed. Draft 3's simulations, with Banerjee's test alone, are in history/.
 """
 import math
 import os
@@ -64,20 +65,14 @@ def rows(half, other=None, blocks=False):
     return out
 
 
-def judge(data):
-    """What the study would say: outcome, and whether both halves also hold with one value per machine"""
+def tally(c, data, want=()):
+    """Counts what the study would say, and what each of the two tests would say on its own"""
     rs = rows(data)
     d = action.decide(rs)["H1"]
-    general = all(len(m) == 4 and action.interval([list(m.values())], action.CONFIRM)[0] > 0 for m, _ in (action.by_machine(rs, g) for g in action.GOALS))
-    return d["outcome"], general, rs
-
-
-def tally(c, data, want=()):
-    o, general, rs = judge(data)
     c["n"] = c.get("n", 0) + 1
-    c[o] = c.get(o, 0) + 1
-    c["machine"] = c.get("machine", 0) + general
-    c["holds+machine"] = c.get("holds+machine", 0) + (general and o == "holds")
+    c[d["outcome"]] = c.get(d["outcome"], 0) + 1
+    for t in action.TESTS:
+        c[t] = c.get(t, 0) + all(q["tests"][t] == "as predicted" for q in d["parts"])
     if "single" in want:
         both = [x["both"] for x in action.reversals(rs).values()]
         same = sum(x != "no" for x in both)
@@ -90,23 +85,30 @@ def tally(c, data, want=()):
 
 
 # --- 1 ---------------------------------------------------------------------------------------------------------------
-def bare(job):
-    """Banerjee on 8 services x 4 runs without the study around it. machines: which machine each run is on. rho: share of the variance that a
-    machine gives to all its runs of one service (own) or of all services (shared)."""
-    rng, hits = random.Random(str(job)), [0, 0]
-    ratio, rho, kind, machines, _, n = job
-    a, b = math.sqrt(rho), math.sqrt(1 - rho)
-    theta, sd = [1] * 7 + [-7], [1] * 7 + [ratio]
-    rms = math.sqrt(mean(s * s for s in sd))
+T3 = action.t_crit(0.05, 3)
+
+
+def one_half(gauss, theta, sd, rho):
+    """Both tests on 8 services x 4 machines, written without decide(). rho: share of the variance that a machine gives to all its runs"""
+    a, b, m = sd * math.sqrt(rho), sd * math.sqrt(1 - rho), [gauss(0, 1) for _ in range(4)]
+    x = [[t + a * y + b * gauss(0, 1) for y in m] for t in theta]
+    avg = [sum(r) / 4 for r in x]
+    top = sum(avg) / 8
+    within = sum(sum((y - c) ** 2 for y in r) / 12 for r, c in zip(x, avg))
+    between = sum((sum(r[j] for r in x) / 8 - top) ** 2 for j in range(4)) / 12
+    return top > T3 * math.sqrt(within) / 8, top > T3 * math.sqrt(between)
+
+
+def four_machines(job):
+    rho, seed, n = job
+    gauss, hits = random.Random(f"20261224/{job}").gauss, {"n": n}
     for _ in range(n):
-        shared, x = [rng.gauss(0, 1) for _ in range(4)], []
-        for t, s in zip(theta, sd):
-            own = [rng.gauss(0, 1) for _ in range(4)]
-            x.append([t + a * (s * own[m] if kind == "own" else rms * shared[m]) + b * s * rng.gauss(0, 1) for m in machines])
-        hits[0] += action.interval(x, 0.05)[0] > 0
-        z = [mean(x[v][r] for v in range(8) for r in range(4) if machines[r] == m) for m in sorted(set(machines))]
-        hits[1] += action.interval([z], 0.05)[0] > 0
-    return job[:4], hits, n
+        p = one_half(gauss, [0.01] * 7 + [-0.07], 0.02, rho)
+        if any(p):
+            q = one_half(gauss, [0.02] * 8, 0.01, rho)
+            for k, x in (("Banerjee", p[0] and q[0]), ("machine averages", p[1] and q[1]), ("both", all(p + q))):
+                hits[k] = hits.get(k, 0) + x
+    return rho, hits
 
 
 # --- 2 ---------------------------------------------------------------------------------------------------------------
@@ -129,10 +131,6 @@ def random_sets(job):
 
 
 # --- 3, 5 ------------------------------------------------------------------------------------------------------------
-def draw(rng, theta, sd):
-    return [[rng.gauss(t, s) for _ in range(4)] for t, s in zip(theta, sd)]
-
-
 ZERO, ODD = ([0.0] * 8, [0.1] * 8), ([0.05] * 7 + [-0.35], [0.05] * 7 + [0.25])
 STATEMENTS = [("both halves exactly 0", ZERO, ZERO), ("p99 half exactly 0, mean half real", ZERO, None), ("one odd noisy service in the p99 half, average 0", ODD, None),
               ("the same with the odd service above the others", ([-x for x in ODD[0]], ODD[1]), None),
@@ -140,22 +138,26 @@ STATEMENTS = [("both halves exactly 0", ZERO, ZERO), ("p99 half exactly 0, mean 
 
 
 def statements(job):
-    i, seed, n = job
+    i, rho, seed, n = job
     rng, c = random.Random(f"3/{job}"), {}
     _, p99, avg = STATEMENTS[i]
     for _ in range(n):
-        tally(c, {"p99": draw(rng, *p99), **({"mean": draw(rng, *avg)} if avg else {})})
-    return i, c
+        tally(c, {"p99": machines(rng, *p99, rho), **({"mean": machines(rng, *avg, rho)} if avg else {})})
+    return (i, rho), c
+
+
+def machines(rng, theta, sd, rho):
+    """Runs of 8 services on 4 machines. A machine moves all its runs alike; rho is that part's share of the average variance of a run"""
+    m, a = [rng.gauss(0, math.sqrt(rho * mean(s * s for s in sd))) for _ in range(5)], math.sqrt(1 - rho)
+    return [[t + m[WHERE[ra.MAIN, v, r]] + a * rng.gauss(0, s) for r in range(1, 5)] for v, t, s in zip(VICTIMS, theta, sd)]
 
 
 def power(job):
-    scale, noise, lost, seed, n = job
+    scale, noise, rho, seed, n = job
     rng, c = random.Random(f"5/{job}"), {}
     for _ in range(n):
-        d = {g: draw(rng, [EFFECT[g] * scale + rng.gauss(0, BETWEEN[g]) for _ in range(8)], [rng.choice(NOISE[noise][g]) for _ in range(8)]) for g in EFFECT}
-        for v, r in rng.sample([(v, r) for v in range(8) for r in range(4)], lost):
-            d["p99"][v][r] = d["mean"][v][r] = None
-        tally(c, d, ("single", "size"))
+        d = {g: machines(rng, [EFFECT[g] * scale + rng.gauss(0, BETWEEN[g]) for _ in range(8)], [rng.choice(NOISE[noise][g]) for _ in range(8)], rho) for g in EFFECT}
+        tally(c, d, () if rho else ("single", "size"))
     return job[:3], c
 
 
@@ -245,42 +247,32 @@ def main():
                     t[k] = t.get(k, 0) + x
             return got
         print(f"% of simulated studies, at least {n} per figure; standard error at 5%: {100 * math.sqrt(0.0475 / n):.2f} points\n")
-        TWO, FOUR = (0, 0, 1, 1), (0, 1, 2, 3)
-        jobs = [(k, 0.0, "own", TWO, s, 2 * part) for k in (1, 3, 5, 8, 20) for s in seeds]
-        jobs += [(5, rho, kind, m, s, 5 * part // 2) for rho in (0.0, 0.1, 0.25, 0.5, 0.9) for kind in ("own", "shared") for m in (TWO, FOUR) for s in seeds if (rho, kind, m) != (0.0, "own", TWO)]
-        got = {}
-        for key, h, m in pool.imap_unordered(bare, jobs):
-            t = got.setdefault(key, [0, 0, 0])
-            got[key] = [t[0] + h[0], t[1] + h[1], t[2] + m]
-        r = lambda key, i=0: 100 * got[key][i] / got[key][2]
-        print("1. THE REVIEWER'S FOUR-RUN SIMULATION, rebuilt: seven services at +c, one at -7c, average 0. Banerjee, 4 runs, one-sided 5%")
-        print("   independent runs, noise of the odd service in c (others 1): " + ", ".join(f"{k}: {r((k, 0.0, 'own', TWO)):.2f}" for k in (1, 3, 5, 8, 20)))
-        print(f"   noise 5, correlation 0.5 between runs on the same of two machines: {r((5, 0.5, 'own', TWO)):.2f}      (reviewer: 2.85 independent, 7.05 correlated)")
-        print("   Noise 5, by the correlation a machine gives to its runs, and the number of machines the 4 runs are spread over")
-        print(f"   {'':<44}{'its runs of ONE service are alike':>36}{'runs of ALL services are alike':>36}")
-        print(f"   {'correlation':<44}{'2 machines':>18}{'4 machines':>18}{'2 machines':>18}{'4 machines':>18}")
-        for i, name in enumerate(("Banerjee (decides H1)", "one value per machine (check)")):
-            for rho in (0.0, 0.1, 0.25, 0.5, 0.9):
-                print(f"   {name if not rho else '':<36}{rho:<8}" + "".join(f"{r((5, rho, kind, m), i):>18.2f}" for kind in ("own", "shared") for m in (TWO, FOUR)))
+        got = collect(four_machines, [(rho, k, 20000) for rho in (0, 0.1, 0.25, 0.5) for k in range(25)])
+        print("1. WHY TWO TESTS. The independent review's simulation, rebuilt: p99 effects seven times +0.01 and once -0.07 (average 0), noise 0.02; mean effect")
+        print("   0.02, noise 0.01; a machine moves all its runs alike. H1 falsely confirmed, % of 500000 studies; in brackets the review's figures")
+        print(f"   {'correlation between runs of a machine':<40}{'Banerjee alone':>20}{'machine averages':>20}{'both required':>20}")
+        theirs = {0: (1.36, 4.99, 0.99), 0.25: (8.69, 4.99, 3.81), 0.5: (14.68, 4.95, 4.66)}
+        for rho, c in sorted(got.items()):
+            print(f"   {rho:<40}" + "".join(f"{f'{pct(c, k):.2f}' + (f' ({theirs[rho][i]:.2f})' if rho in theirs else ' ' * 7):>20}" for i, k in enumerate(("Banerjee", "machine averages", "both"))))
 
         print("\n2. BANERJEE'S METHOD: highest error over random sets of effects (average 0) and variances; the worst of each 60 sets is run again with 20000 fresh draws")
         worst = {}
-        for lost, e in pool.imap_unordered(random_sets, [(k, s, 60, 250) for k in (0, 1, 4) for s in seeds]):
+        for lost, e in pool.imap_unordered(random_sets, [(k, s, 60, 250) for k in (0,) for s in seeds]):
             worst[lost] = max(worst.get(lost, 0), e)
-        print("   " + "; ".join(f"{k} services with 3 instead of 4 runs: {100 * x:.1f}" for k, x in sorted(worst.items())))
+        print(f"   {100 * worst[0]:.1f}")
 
-        got = collect(statements, [(i, s, 2 * part) for i in range(len(STATEMENTS)) for s in seeds])
-        print(f"\n3. WHAT THE STUDY WOULD SAY{'':<33}{'holds':>10}{'contradicted':>14}{'either':>9}{'inconclusive':>14}{'holds, machines too':>21}")
+        got = collect(statements, [(i, rho, s, part) for i in range(len(STATEMENTS)) for rho in (0, 0.25, 0.5) for s in seeds])
+        print("\n3. WHAT THE STUDY WOULD SAY, by the correlation a machine gives to all its runs: % holds / % contradicted")
+        print(f"   {'':<56}" + "".join(f"{f'correlation {x}':>20}" for x in (0, 0.25, 0.5)))
         for i, (name, *_) in enumerate(STATEMENTS):
-            c = got[i]
-            print(f"   {name:<56}{pct(c, 'holds'):>10.1f}{pct(c, 'contradicted'):>14.1f}{pct(c, 'holds') + pct(c, 'contradicted'):>9.1f}{pct(c, 'inconclusive'):>14.1f}{pct(c, 'holds+machine'):>21.1f}")
+            print(f"   {name:<56}" + "".join(f"{pct(got[i, x], 'holds'):>13.1f} / {pct(got[i, x], 'contradicted'):<4.1f}" for x in (0, 0.25, 0.5)))
 
         print("\n4. IF RUNS ARE NOT INDEPENDENT. The p99 half is exactly 0 and the mean half certain, so every \"holds\" is false")
-        print("   a) a state of the machine that moves all services at once and fades over some runs (8 min each). Real plan. In brackets: also holds with one value per machine")
+        print("   a) a state of the machine that moves all services at once and fades over some runs (8 min each). Real plan. In brackets: Banerjee alone")
         got = collect(lasting, [(share, m, s, part) for share in (0.0, 0.1, 0.25, 0.5) for m in (1, 3, 10, 1000) for s in seeds])
         print(f"   {'share of the variance of a run':<36}" + "".join(f"{x:>18}" for x in ("fades in 1 run", "3 runs", "10 runs", "never")))
         for share in (0.0, 0.1, 0.25, 0.5):
-            print(f"   {share:<36.0%}" + "".join(f"{pct(got[share, m], 'holds'):>11.1f} ({pct(got[share, m], 'holds+machine'):.1f})" for m in (1, 3, 10, 1000)))
+            print(f"   {share:<36.0%}" + "".join(f"{pct(got[share, m], 'holds'):>11.1f} ({pct(got[share, m], 'Banerjee'):.1f})" for m in (1, 3, 10, 1000)))
         print("   b) drift within every run, and carry-over of an action into the next reading. Both pods equally good; real order of actions; noise as in the gates")
         cases = [(0.0, "steady", 0.0), (0.0, "steady", 0.2), (0.0, "steady", 0.57), (0.0, "early", 0.57), (0.05, "steady", 0.0), (0.1, "steady", 0.0), (0.2, "steady", 0.0), (0.1, "early", 0.57)]
         got = collect(ordered, [(*x, sign, s, part) for x in cases for sign in (1, -1) for s in seeds])
@@ -295,15 +287,20 @@ def main():
             print(f"      {g:<5} correlation with time {trend:+.2f}; of a run with the one before {lag:+.2f} ({lo:+.2f} to {hi:+.2f})")
 
         scales = {"pilot's effect": 1, "three quarters": 0.75, "half": 0.5, "a quarter": 0.25}
-        got = collect(power, [(x, y, lost, s, part // 2) for x in scales.values() for y in NOISE for lost in (0, 3) if not lost or x == 1 or x == 0.5 for s in seeds])
-        print(f"\n5. THE CHANCE TO CONFIRM H1 ({part // 2 * 8} studies per line), and single services\n   {'':<66}{'holds':>8}{'also per machine':>18}{'contradicted':>14}{'shown in':>10}{'same direction':>16}{'75% met':>9}{'p99 > 10%':>11}{'mean > 10%':>12}")
-        for lost in (0, 3):
-            for y in NOISE:
-                for name, x in scales.items():
-                    if (x, y, lost) in got:
-                        c = got[x, y, lost]
-                        print(f"   {name + ', noise as in the ' + y + (', 3 runs lost' if lost else ''):<66}{pct(c, 'holds'):>8.0f}{pct(c, 'holds+machine'):>18.0f}{pct(c, 'contradicted'):>14.1f}{c['shown'] / c['n']:>10.1f}"
-                              f"{c['same'] / c['n']:>16.1f}{pct(c, '75%'):>9.0f}{pct(c, ('p99', 'larger')):>11.0f}{pct(c, ('mean', 'larger')):>12.0f}")
+        rhos = (0, 0.1, 0.25, 0.5)
+        got = collect(power, [(x, y, rho, s, part // 2) for x in scales.values() for y in NOISE for rho in rhos for s in seeds])
+        print(f"\n5. THE CHANCE TO CONFIRM H1 with both tests, by the correlation a machine gives to all its runs ({part // 2 * 8} studies per figure)")
+        print(f"   {'':<56}" + "".join(f"{x:>8}" for x in rhos) + f"{'Banerjee alone, 0':>20}{'most often contradicted':>26}")
+        for y in NOISE:
+            for name, x in scales.items():
+                print(f"   {name + ', noise as in the ' + y:<56}" + "".join(f"{pct(got[x, y, rho], 'holds'):>8.0f}" for rho in rhos)
+                      + f"{pct(got[x, y, 0], 'Banerjee'):>20.0f}{max(pct(got[x, y, rho], 'contradicted') for rho in rhos):>26.1f}")
+        print("\n   Single services and size, machines all alike")
+        print(f"   {'':<56}{'shown in':>10}{'same direction':>16}{'75% met':>9}{'p99 > 10%':>11}{'mean > 10%':>12}")
+        for y in NOISE:
+            for name, x in scales.items():
+                c = got[x, y, 0]
+                print(f"   {name + ', noise as in the ' + y:<56}{c['shown'] / c['n']:>10.1f}{c['same'] / c['n']:>16.1f}{pct(c, '75%'):>9.0f}{pct(c, ('p99', 'larger')):>11.0f}{pct(c, ('mean', 'larger')):>12.0f}")
 
 
 if __name__ == "__main__":

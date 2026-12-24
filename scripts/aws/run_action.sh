@@ -7,7 +7,8 @@
 # Use tmux or nohup, so that a dropped SSH connection does not stop it. On the workstation, all the time:
 #   scripts/aws/cluster.sh mirror    copies the results back every 5 minutes, so that a lost node costs one run at most
 # and at the end scripts/aws/cluster.sh fetch && scripts/aws/cluster.sh down.
-# If a node is lost: start a new one, scripts/aws/cluster.sh push (brings the finished runs along), then the same part again.
+# If a node is lost: start a new one, scripts/aws/cluster.sh push (brings the records along), then the same part again:
+# it starts from its first run, because all runs of a part must come from one machine. The runs of the lost node are kept, but do not count.
 set -euo pipefail
 PILOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT=${OUT:-$PILOT/results-aws-action}

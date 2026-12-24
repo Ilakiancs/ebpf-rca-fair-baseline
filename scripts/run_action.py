@@ -435,9 +435,10 @@ def matrix(args):
 
 
 def attempts(out, cell):
-    """(has a valid run, failed runs) of a cell. Runs stopped from outside or cut off do not count."""
+    """(has a valid run, failed runs) of a cell on this node. Runs stopped from outside or cut off do not count. A part must come from one
+    machine: on a new node it starts again, and the runs of the lost one are kept but not used."""
     labels = [read_label(f"{out}/{n}") for n in os.listdir(out) if n.endswith("_{}_{}_r{}".format(*cell))]
-    labels = [x for x in labels if x]
+    labels = [x for x in labels if x and x.get("node") == node_id()]
     return any(x["valid"] for x in labels), sum(not x["valid"] and not x.get("interrupted") for x in labels)
 
 
@@ -460,15 +461,18 @@ def rules(args, out):
 
 
 def check_node(args, out, journal):
-    """Every part of the study needs a node of its own. A part may move to a new node if the old one is lost, which is noted."""
+    """Every part of the study needs a node of its own. If that is lost, the part starts again on a new one, which is noted, and never goes back."""
     here = node_id()
     labels = [x for x in (read_label(f"{out}/{n}") for n in sorted(os.listdir(out)) if os.path.isdir(f"{out}/{n}")) if x and x.get("study") == "action"]
     parts = {x["deployment"] for x in labels if x["node"] == here} - {args.deployment}
     if parts and args.command == "run":
         sys.exit(f"this node already ran part {min(parts)}: start part {args.deployment} on a fresh one")
-    before = {x["node"] for x in labels if x["deployment"] == args.deployment} - {here}
+    mine = [x["node"] for x in labels if x["deployment"] == args.deployment]  # by time, which the names begin with
+    before = set(mine) - {here}
+    if here in mine and mine[-1] != here:
+        sys.exit(f"part {args.deployment} was started again on another node ({mine[-1]}): it goes on there")
     if before:
-        print(f"note: part {args.deployment} began on another node ({', '.join(sorted(before))}); this one continues it", flush=True)
+        print(f"note: part {args.deployment} began on another node ({', '.join(sorted(before))}); it starts again on this one, and those runs do not count", flush=True)
         journal("replaces", nodes=sorted(before))
 
 

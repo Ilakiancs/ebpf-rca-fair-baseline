@@ -1,71 +1,72 @@
 % of simulated studies, at least 8000 per figure; standard error at 5%: 0.24 points
 
-1. THE REVIEWER'S FOUR-RUN SIMULATION, rebuilt: seven services at +c, one at -7c, average 0. Banerjee, 4 runs, one-sided 5%
-   independent runs, noise of the odd service in c (others 1): 1: 1.32, 3: 2.25, 5: 2.93, 8: 3.85, 20: 4.52
-   noise 5, correlation 0.5 between runs on the same of two machines: 7.00      (reviewer: 2.85 independent, 7.05 correlated)
-   Noise 5, by the correlation a machine gives to its runs, and the number of machines the 4 runs are spread over
-                                                  its runs of ONE service are alike      runs of ALL services are alike
-   correlation                                         2 machines        4 machines        2 machines        4 machines
-   Banerjee (decides H1)               0.0                   2.93              2.79              2.87              2.86
-                                       0.1                   3.52              2.94              9.71              5.80
-                                       0.25                  5.08              2.92             16.58              9.65
-                                       0.5                   7.00              2.88             25.03             15.34
-                                       0.9                  12.42              3.06             33.91             21.54
-   one value per machine (check)       0.0                   4.99              5.01              5.04              5.22
-                                       0.1                   5.03              5.06              5.03              4.92
-                                       0.25                  5.24              4.96              4.78              5.07
-                                       0.5                   5.00              5.04              5.27              5.22
-                                       0.9                   5.24              4.97              4.88              5.07
+1. WHY TWO TESTS. The independent review's simulation, rebuilt: p99 effects seven times +0.01 and once -0.07 (average 0), noise 0.02; mean effect
+   0.02, noise 0.01; a machine moves all its runs alike. H1 falsely confirmed, % of 500000 studies; in brackets the review's figures
+   correlation between runs of a machine         Banerjee alone    machine averages       both required
+   0                                                1.34 (1.36)         4.97 (4.99)         0.97 (0.99)
+   0.1                                              4.23                5.02                2.48       
+   0.25                                             8.60 (8.69)         4.97 (4.99)         3.80 (3.81)
+   0.5                                            14.72 (14.68)         4.99 (4.95)         4.70 (4.66)
 
 2. BANERJEE'S METHOD: highest error over random sets of effects (average 0) and variances; the worst of each 60 sets is run again with 20000 fresh draws
-   0 services with 3 instead of 4 runs: 5.1; 1 services with 3 instead of 4 runs: 3.0; 4 services with 3 instead of 4 runs: 2.5
+   5.1
 
-3. WHAT THE STUDY WOULD SAY                                      holds  contradicted   either  inconclusive  holds, machines too
-   both halves exactly 0                                          0.0           0.4      0.4          99.6                  0.0
-   p99 half exactly 0, mean half real                             1.4           0.2      1.6          98.4                  1.1
-   one odd noisy service in the p99 half, average 0               3.0           0.7      3.8          96.2                  2.4
-   the same with the odd service above the others                 3.1           0.9      4.0          96.0                  2.4
-   both halves at +0.02 (H1 true, tiny)                           1.6           0.0      1.6          98.4                  1.0
-   p99 half reversed at -0.02                                     0.1           3.3      3.3          96.7                  0.1
+3. WHAT THE STUDY WOULD SAY, by the correlation a machine gives to all its runs: % holds / % contradicted
+                                                                  correlation 0    correlation 0.25     correlation 0.5
+   both halves exactly 0                                             0.0 / 0.3           0.1 / 3.2           0.3 / 4.8 
+   p99 half exactly 0, mean half real                                1.1 / 0.2           3.9 / 1.4           4.6 / 2.1 
+   one odd noisy service in the p99 half, average 0                  2.3 / 0.7           3.8 / 1.7           4.5 / 1.9 
+   the same with the odd service above the others                    2.3 / 0.6           4.5 / 1.4           4.7 / 2.1 
+   both halves at +0.02 (H1 true, tiny)                              0.8 / 0.0           1.4 / 0.5           1.2 / 1.5 
+   p99 half reversed at -0.02                                        0.0 / 2.5           0.9 / 5.3           1.8 / 5.3 
 
 4. IF RUNS ARE NOT INDEPENDENT. The p99 half is exactly 0 and the mean half certain, so every "holds" is false
-   a) a state of the machine that moves all services at once and fades over some runs (8 min each). Real plan. In brackets: also holds with one value per machine
+   a) a state of the machine that moves all services at once and fades over some runs (8 min each). Real plan. In brackets: Banerjee alone
    share of the variance of a run          fades in 1 run            3 runs           10 runs             never
-   0%                                          1.6 (1.1)        1.4 (1.1)        1.4 (1.0)        1.5 (1.0)
-   10%                                         1.5 (1.1)        1.7 (1.2)        3.2 (2.0)        3.9 (2.2)
-   25%                                         1.4 (0.9)        2.8 (1.8)        5.3 (2.9)        8.2 (3.5)
-   50%                                         1.9 (1.2)        4.6 (2.8)        9.7 (4.2)       15.0 (4.7)
+   0%                                          1.1 (1.6)        1.1 (1.4)        1.0 (1.4)        1.0 (1.5)
+   10%                                         1.1 (1.5)        1.2 (1.7)        2.0 (3.2)        2.2 (3.9)
+   25%                                         0.9 (1.4)        1.8 (2.8)        2.9 (5.3)        3.5 (8.2)
+   50%                                         1.2 (1.9)        2.8 (4.6)        4.2 (9.7)        4.7 (15.0)
    b) drift within every run, and carry-over of an action into the next reading. Both pods equally good; real order of actions; noise as in the gates
                                                                           shift of the average   holds  if the shift pointed the other way
-   neither                                                                             +0.0000     1.4                                 1.2
-   latency falls 18% steadily                                                          -0.0000     1.2                                 1.2
-   latency falls 43% steadily                                                          -0.0000     0.6                                 0.7
-   latency falls 43% early on                                                          -0.0002     0.4                                 0.5
-   5% of an action left in the next reading                                            +0.0014     1.6                                 1.0
-   10% of an action left in the next reading                                           +0.0027     1.6                                 0.9
-   20% of an action left in the next reading                                           +0.0054     1.5                                 0.3
+   neither                                                                             +0.0000     1.0                                 0.9
+   latency falls 18% steadily                                                          -0.0000     0.8                                 0.9
+   latency falls 43% steadily                                                          -0.0000     0.4                                 0.5
+   latency falls 43% early on                                                          -0.0002     0.3                                 0.3
+   5% of an action left in the next reading                                            +0.0014     1.2                                 0.7
+   10% of an action left in the next reading                                           +0.0027     1.2                                 0.8
+   20% of an action left in the next reading                                           +0.0054     1.2                                 0.2
    latency falls 43% early on, 10% of an action left in the next reading               +0.0025     0.2                                 0.2
    c) the pilot's 16 D runs, one machine, 4 h, less each victim's average (90% range if time does not matter, by shuffling):
       p99   correlation with time +0.01; of a run with the one before -0.10 (-0.49 to +0.31)
       mean  correlation with time +0.05; of a run with the one before -0.13 (-0.50 to +0.32)
 
-5. THE CHANCE TO CONFIRM H1 (4000 studies per line), and single services
-                                                                        holds  also per machine  contradicted  shown in  same direction  75% met  p99 > 10%  mean > 10%
-   pilot's effect, noise as in the gates                                  100               100           0.0       5.7             7.3       98        100          79
-   three quarters, noise as in the gates                                  100                99           0.0       4.3             6.5       83         97          38
-   half, noise as in the gates                                             92                90           0.1       2.8             5.2       43         75           8
-   a quarter, noise as in the gates                                        48                44           3.5       1.4             3.5        8         25           0
-   pilot's effect, noise as in the pilot                                  100               100           0.0       6.0             7.3       98        100          89
-   three quarters, noise as in the pilot                                  100               100           0.0       4.8             6.5       84         94          55
-   half, noise as in the pilot                                             93                91           0.2       3.2             5.2       43         62          13
-   a quarter, noise as in the pilot                                        50                47           5.2       1.8             3.6        9         18           1
-   pilot's effect, noise as in the pilot, between runs                    100                99           0.0       4.6             7.1       95         97          83
-   three quarters, noise as in the pilot, between runs                     96                94           0.0       3.4             6.3       76         78          41
-   half, noise as in the pilot, between runs                               75                70           0.1       2.2             5.0       38         41           9
-   a quarter, noise as in the pilot, between runs                          31                27           2.5       1.2             3.5        8         10           1
-   pilot's effect, noise as in the gates, 3 runs lost                     100               100           0.0       5.3             7.1       95        100          74
-   half, noise as in the gates, 3 runs lost                                87                76           0.1       2.4             5.0       37         71           7
-   pilot's effect, noise as in the pilot, 3 runs lost                     100               100           0.0       5.6             7.1       96         99          88
-   half, noise as in the pilot, 3 runs lost                                89                79           0.1       3.0             5.0       37         58          13
-   pilot's effect, noise as in the pilot, between runs, 3 runs lost       100                97           0.0       4.2             6.9       92         94          79
-   half, noise as in the pilot, between runs, 3 runs lost                  68                52           0.1       2.0             4.8       32         34           9
+5. THE CHANCE TO CONFIRM H1 with both tests, by the correlation a machine gives to all its runs (4000 studies per figure)
+                                                                  0     0.1    0.25     0.5   Banerjee alone, 0   most often contradicted
+   pilot's effect, noise as in the gates                        100     100     100      99                 100                       0.0
+   three quarters, noise as in the gates                         99      98      96      91                  99                       0.0
+   half, noise as in the gates                                   89      85      76      63                  91                       0.1
+   a quarter, noise as in the gates                              45      39      31      22                  49                       3.1
+   pilot's effect, noise as in the pilot                        100     100     100      99                 100                       0.0
+   three quarters, noise as in the pilot                         99      99      96      92                 100                       0.0
+   half, noise as in the pilot                                   91      85      79      65                  93                       0.2
+   a quarter, noise as in the pilot                              50      40      33      25                  53                       4.9
+   pilot's effect, noise as in the pilot, between runs          100      98      93      83                 100                       0.0
+   three quarters, noise as in the pilot, between runs           94      89      77      63                  97                       0.0
+   half, noise as in the pilot, between runs                     71      61      48      33                  76                       0.2
+   a quarter, noise as in the pilot, between runs                25      20      14      10                  29                       2.2
+
+   Single services and size, machines all alike
+                                                             shown in  same direction  75% met  p99 > 10%  mean > 10%
+   pilot's effect, noise as in the gates                          5.8             7.3       97        100          78
+   three quarters, noise as in the gates                          4.3             6.5       83         98          38
+   half, noise as in the gates                                    2.8             5.2       43         76           7
+   a quarter, noise as in the gates                               1.4             3.6        9         25           1
+   pilot's effect, noise as in the pilot                          6.0             7.3       97        100          89
+   three quarters, noise as in the pilot                          4.7             6.5       83         94          54
+   half, noise as in the pilot                                    3.2             5.2       42         62          13
+   a quarter, noise as in the pilot                               1.9             3.6        8         18           1
+   pilot's effect, noise as in the pilot, between runs            4.6             7.2       96         97          82
+   three quarters, noise as in the pilot, between runs            3.4             6.3       76         80          41
+   half, noise as in the pilot, between runs                      2.2             5.0       36         40           9
+   a quarter, noise as in the pilot, between runs                 1.2             3.5        7          9           1

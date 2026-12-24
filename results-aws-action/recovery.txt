@@ -1,8 +1,48 @@
 recovery_test.py, 2026-12-24: the real runner with shortened runs, while things break. Only validity, order and durations are printed, no latencies.
-After these two runs one folder name in the last case was corrected (it had read another folder than the replaced machine's); that case was run again
+
+=== THE FROZEN CODE, local VM (Lima). Since draft 3 a part starts again on a new machine ===
+ok   a run, and starting again when all is done
+       ['valid']; started again: nothing to do; journal ['start', 'run', 'end', 'stop', 'start', 'stop'] (53 s)
+ok   stopped by a signal in the middle of a run
+       after the stop ['interrupted'], node clean; then ['interrupted', 'valid'], node clean True; attempts [1, 1], so it did not count (74 s)
+ok   killed in the middle of a run, as in a crash or a power cut
+       after the stop ['cut off'], node not clean; then ['cut off', 'valid'], node clean True; attempts [1, 1], so it did not count (73 s)
+ok   label.json cut off in the middle
+       ['cut off', 'valid']; attempts [1, 1] (105 s)
+ok   a signal while a run is being closed
+       exit 1, the finished run is kept: ['valid'] (52 s)
+ok   kubectl fails for 8 s in the middle of a run
+       ['latency probe failed in freeze_burst', 'valid']: repeated in the same session (104 s)
+ok   kubectl fails for 6 s at the end of a run
+       ['valid']: waited, nothing lost (59 s)
+ok   kubectl hangs for 6 s at the end of a run
+       ['valid']: waited, nothing lost (60 s)
+ok   kubectl fails for good at the end of a run
+       ['the check for restarts failed: RuntimeError: kubectl get failed: connection refused\n'], then the runner stopped by itself; cluster back, started again: ['valid'] (129 s)
+ok   a collector does not start
+       3 failed runs kept and counted (error: RuntimeError: blame did not start: ...); stopped after 3 in a row; started again: cell given up (53 s)
+ok   a container restarts during a run
+       ['a container restarted', 'valid']: repeated in the same session (104 s)
+ok   the disk is full for a while
+       ['the data of blame have a hole; the data of threads have a hole', 'valid']: repeated in the same session (104 s)
+ok   the disk is full for good
+       ['cut off'], runner stopped; more space, started again: ['cut off', 'valid'] (104 s)
+ok   a second runner on the same node
+       the second one refused; the first one went on: ['valid'] (52 s)
+ok   the machine is lost and replaced
+       ['valid', 'cut off', 'valid', 'valid'] on ['machine-A', None, 'machine-B', 'machine-B']; noted in the journal; nothing of A lost; A refused afterwards (172 s)
+ok   a study run that is not as registered
+       missing in <folder>: AMENDMENT-1.md. Nothing runs unregistered | AMENDMENT-1.md is not in force: its status line does not say so. Use `rehearse` to test  | not the registered protocol: --hold 5 instead of 20. Use `rehearse` to test the code | not the registered protocol: only some victims. Use `rehearse` to test the code | this node already ran part 2: start part 1 on a fresh one (0 s)
+ok   the analysis on interrupted and cut-off runs
+       4 folders read without a crash, all refused as rehearsals (0 s)
+17 of 17 passed in 22 min; runner 35d0b5a9bb721e2e
+
+
+The two blocks below were made with draft 3 (commit 43de69c), whose runner let a new machine finish the part of a lost one. Everything else is the same.
+After them one folder name in the last case was corrected (it had read another folder than the replaced machine's); that case was run again
 on both machines and passed.
 
-=== c6i.2xlarge on AWS, terminated afterwards ===
+=== draft 3, c6i.2xlarge on AWS, terminated afterwards ===
 ok   a run, and starting again when all is done
        ['valid']; started again: nothing to do; journal ['start', 'run', 'end', 'stop', 'start', 'stop'] (54 s)
 ok   stopped by a signal in the middle of a run
@@ -39,7 +79,7 @@ ok   the analysis on interrupted and cut-off runs
        4 folders read without a crash, all refused as rehearsals (0 s)
 17 of 17 passed in 21 min; runner 42931eb1ae41a446
 
-=== local VM (Lima) ===
+=== draft 3, local VM (Lima) ===
 ok   a run, and starting again when all is done
        ['valid']; started again: nothing to do; journal ['start', 'run', 'end', 'stop', 'start', 'stop'] (53 s)
 ok   stopped by a signal in the middle of a run
