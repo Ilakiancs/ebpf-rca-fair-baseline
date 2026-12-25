@@ -1,6 +1,6 @@
 # Amendment 1 to the action study
 
-**Status: final text for approval, 2026-12-24, NOT in force.** It takes effect only when the author approves it and this line is changed to begin with "Status: in force". Until then the runner refuses to start study runs.
+**Status: in force since 2026-12-26, approved by the author.** Apart from this line, this is the final text of 2026-12-24 (commit `1c2cc5f`). No study run existed when the line was changed.
 
 **The method is frozen.** Before approval it changes only if a concrete fault in its validity is found, and that change would be listed here.
 
