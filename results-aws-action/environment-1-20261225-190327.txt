@@ -1,0 +1,14 @@
+date: 2026-12-25T19:03:27Z
+kernel: 7.0.0-1021-aws, 8 CPUs
+k3s: k3s version v1.37.3+k3s1 (77c47460)
+CPU CORE
+  0    0
+  1    1
+  2    2
+  3    3
+  4    0
+  5    1
+  6    2
+  7    3
+kernel.sched_schedstats = 0
+2800000

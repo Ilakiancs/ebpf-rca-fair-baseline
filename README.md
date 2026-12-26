@@ -44,6 +44,10 @@ culprit in 16 of 16 runs, as did eBPF, at about twice eBPF's CPU cost. The culpr
 was given. The pilot's latency figures are too high because its requests came in groups; see the correction in
 [`results-aws-culprit/RESULTS.md`](results-aws-culprit/RESULTS.md).
 
+A pre-registered follow-up (88 runs) tested whether the best pod to freeze differs between p99 and mean latency, as
+that pilot had suggested. It does not hold: on average, the same pod was the better one for both, in each of the eight
+services. The study is not part of the paper; see [`results-aws-action/RESULTS.md`](results-aws-action/RESULTS.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -76,6 +80,7 @@ was given. The pilot's latency figures are too high because its requests came in
 | Active-only polling (sockets with new data) against eBPF, eight victims, pre-registered (RQ2) | `results-aws-active/` | 80 |
 | Cost of 100 ms polling against eBPF across pods and traffic, pre-registered (RQ3) | `results-aws-costfast/` | 108 |
 | Pilot: naming the culprit with and without eBPF, pre-registered (RQ1) | `results-aws-culprit/` | 56 |
+| Follow-up, not in the paper: does the best pod to freeze change with the latency goal? Pre-registered | `results-aws-action/` | 88 |
 
 The AWS results are summarised in [`results-aws/RESULTS.md`](results-aws/RESULTS.md), with every
 deviation from the plan.

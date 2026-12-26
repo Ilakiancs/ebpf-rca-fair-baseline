@@ -1,0 +1,46 @@
+{"at": "2026-12-26T04:58:24Z", "event": "start", "command": "run", "node": "1cb3c2c5ee3e70f1", "boot": "fe0fe4fc6e81d88a", "rules": {"PREREG.md": "bb3e5e05345d10b7", "AMENDMENT-1.md": "526557a5535844e6", "loads.json": "30519ddc497ace1e"}, "cells": 22}
+{"at": "2026-12-26T05:08:25Z", "event": "run", "setting": "b35-s200-u32", "victim": "shippingservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:16:34Z", "event": "end", "setting": "b35-s200-u32", "victim": "shippingservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:16:44Z", "event": "run", "setting": "b15-s1000-u32", "victim": "recommendationservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:24:54Z", "event": "end", "setting": "b15-s1000-u32", "victim": "recommendationservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:25:04Z", "event": "run", "setting": "b35-s200-u20", "victim": "recommendationservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:33:14Z", "event": "end", "setting": "b35-s200-u20", "victim": "recommendationservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:33:24Z", "event": "run", "setting": "b15-s200-u32", "victim": "checkoutservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:41:33Z", "event": "end", "setting": "b15-s200-u32", "victim": "checkoutservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:41:43Z", "event": "run", "setting": "b35-s200-u32", "victim": "paymentservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:49:53Z", "event": "end", "setting": "b35-s200-u32", "victim": "paymentservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:50:03Z", "event": "run", "setting": "b15-s1000-u20", "victim": "paymentservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T05:58:13Z", "event": "end", "setting": "b15-s1000-u20", "victim": "paymentservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T05:58:23Z", "event": "run", "setting": "b35-s1000-u20", "victim": "currencyservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T06:06:32Z", "event": "end", "setting": "b35-s1000-u20", "victim": "currencyservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:06:42Z", "event": "run", "setting": "b15-s200-u32", "victim": "adservice", "repeat": 2, "attempt": 1}
+{"at": "2026-12-26T06:14:52Z", "event": "end", "setting": "b15-s200-u32", "victim": "adservice", "repeat": 2, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:15:02Z", "event": "run", "setting": "b15-s200-u20", "victim": "cartservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T06:23:12Z", "event": "end", "setting": "b15-s200-u20", "victim": "cartservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:23:22Z", "event": "run", "setting": "b15-s200-u32", "victim": "cartservice", "repeat": 2, "attempt": 1}
+{"at": "2026-12-26T06:31:31Z", "event": "end", "setting": "b15-s200-u32", "victim": "cartservice", "repeat": 2, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:31:41Z", "event": "run", "setting": "b15-s200-u32", "victim": "currencyservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T06:39:51Z", "event": "end", "setting": "b15-s200-u32", "victim": "currencyservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:40:01Z", "event": "run", "setting": "b35-s200-u20", "victim": "productcatalogservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T06:48:11Z", "event": "end", "setting": "b35-s200-u20", "victim": "productcatalogservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:48:21Z", "event": "run", "setting": "b15-s200-u32", "victim": "paymentservice", "repeat": 3, "attempt": 1}
+{"at": "2026-12-26T06:56:30Z", "event": "end", "setting": "b15-s200-u32", "victim": "paymentservice", "repeat": 3, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T06:56:40Z", "event": "run", "setting": "b15-s200-u32", "victim": "productcatalogservice", "repeat": 4, "attempt": 1}
+{"at": "2026-12-26T07:04:50Z", "event": "end", "setting": "b15-s200-u32", "victim": "productcatalogservice", "repeat": 4, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:05:00Z", "event": "run", "setting": "b15-s1000-u32", "victim": "productcatalogservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T07:13:10Z", "event": "end", "setting": "b15-s1000-u32", "victim": "productcatalogservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:13:20Z", "event": "run", "setting": "b15-s200-u20", "victim": "adservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T07:21:29Z", "event": "end", "setting": "b15-s200-u20", "victim": "adservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:21:39Z", "event": "run", "setting": "b35-s1000-u32", "victim": "adservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T07:29:49Z", "event": "end", "setting": "b35-s1000-u32", "victim": "adservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:29:59Z", "event": "run", "setting": "b15-s1000-u20", "victim": "shippingservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T07:38:09Z", "event": "end", "setting": "b15-s1000-u20", "victim": "shippingservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:38:19Z", "event": "run", "setting": "b15-s200-u32", "victim": "shippingservice", "repeat": 3, "attempt": 1}
+{"at": "2026-12-26T07:46:28Z", "event": "end", "setting": "b15-s200-u32", "victim": "shippingservice", "repeat": 3, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:46:38Z", "event": "run", "setting": "b15-s200-u32", "victim": "recommendationservice", "repeat": 4, "attempt": 1}
+{"at": "2026-12-26T07:54:48Z", "event": "end", "setting": "b15-s200-u32", "victim": "recommendationservice", "repeat": 4, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T07:54:58Z", "event": "run", "setting": "b35-s1000-u20", "victim": "checkoutservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T08:03:08Z", "event": "end", "setting": "b35-s1000-u20", "victim": "checkoutservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T08:03:18Z", "event": "run", "setting": "b35-s1000-u32", "victim": "cartservice", "repeat": 1, "attempt": 1}
+{"at": "2026-12-26T08:11:27Z", "event": "end", "setting": "b35-s1000-u32", "victim": "cartservice", "repeat": 1, "seconds": 490, "valid": true, "reasons": []}
+{"at": "2026-12-26T08:11:38Z", "event": "stop", "how": "complete"}

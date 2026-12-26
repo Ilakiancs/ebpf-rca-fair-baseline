@@ -1,0 +1,90 @@
+H1, the only hypothesis tested: the best pod flips with the goal, on average over the victims (log ratios, positive as predicted)
+  H1: CONTRADICTED
+    p99: freezing burst is better: as predicted
+      Banerjee          +1.498, 90% interval +1.416 to +1.581, p < 0.0001; 95% interval, for the reverse, up to +1.610: as predicted
+      machine averages  +1.498, 90% interval +1.327 to +1.670, p 0.0001; 95% interval, for the reverse, up to +1.730: as predicted
+      each machine      +1.313, +1.600, +1.628, +1.452
+      victims           +0.547 to +1.976, average without any one +1.430 to +1.634
+      not part of the decision:
+        size: larger than 5%, larger than 10%, larger than 15%
+        from the random order alone: p 0.0001
+        registered t-test: p < 0.0001. Small only means: not all effects are zero or negative
+        correlation with the time since the machine started: -0.18
+    mean: freezing short is better: the reverse
+      Banerjee          -0.501, 90% interval -0.540 to -0.462, p 0.5 or more; 95% interval, for the reverse, up to -0.448: the reverse
+      machine averages  -0.501, 90% interval -0.590 to -0.412, p 0.5 or more; 95% interval, for the reverse, up to -0.381: the reverse
+      each machine      -0.391, -0.545, -0.555, -0.513
+      victims           -0.634 to -0.240, average without any one -0.538 to -0.482
+      not part of the decision:
+        size: larger than 5%, larger than 10%, larger than 15%
+        from the random order alone: p 0.5 or more
+        registered t-test: p 0.5 or more. Small only means: not all effects are zero or negative
+        correlation with the time since the machine started: +0.03
+
+H2, exploratory: does matching the score to the goal help? Points of latency removed, no test
+  mean: share minus slices -10.6 on average, more than 0 in 0 of 8 victims: productcatalogservice -10.3, adservice -13.0, paymentservice -6.5, recommendationservice -6.1, checkoutservice -10.6, cartservice -17.3, shippingservice -13.3, currencyservice -7.6
+  p99: slices minus share +30.4 on average, more than 0 in 8 of 8 victims: productcatalogservice +22.2, adservice +35.7, paymentservice +30.9, recommendationservice +27.4, checkoutservice +22.8, cartservice +47.5, shippingservice +32.2, currencyservice +24.9
+
+H3, exploratory: without eBPF. An estimate, no conclusion that eBPF is or is not needed
+  p99: slices minus E2 -9.2 points on average, victims -29.7 to +13.6; different pods in 14 of 88 runs (adservice 1, cartservice 2, checkoutservice 4, productcatalogservice 3, recommendationservice 1, shippingservice 3), from -88.3 to +56.3 in a single run; always naming the worse pod would lose 55.7
+  mean: share minus E1 -8.9 points on average, victims -13.4 to -5.0; different pods in 42 of 88 runs (adservice 6, cartservice 5, checkoutservice 5, currencyservice 5, paymentservice 5, productcatalogservice 5, recommendationservice 6, shippingservice 5), from -55.4 to -4.4 in a single run; always naming the worse pod would lose 16.9
+
+Reversal within each victim, freeze, from its own runs (log ratio, p; description, not a test of H1)
+  adservice               p99 +1.765 (<0.001)   mean -0.569 (0.999)   both: no
+  cartservice             p99 +1.868 (<0.001)   mean -0.634 (1.000)   both: no
+  checkoutservice         p99 +1.932 (<0.001)   mean -0.620 (1.000)   both: no
+  currencyservice         p99 +0.547 (0.034)   mean -0.240 (1.000)   both: no
+  paymentservice          p99 +0.881 (<0.001)   mean -0.347 (0.981)   both: no
+  productcatalogservice   p99 +1.946 (<0.001)   mean -0.628 (1.000)   both: no
+  recommendationservice   p99 +1.071 (<0.001)   mean -0.339 (1.000)   both: no
+  shippingservice         p99 +1.976 (<0.001)   mean -0.631 (1.000)   both: no
+  both halves shown in 0 of 8 victims, in the predicted direction in 0; the predefined 75% consistency threshold (6 of 8) is not met
+
+Reversal within each victim, halve, from its own runs (log ratio, p; description, not a test of H1)
+  adservice               p99 +0.110 (0.009)   mean -0.211 (0.996)   both: no
+  cartservice             p99 +0.147 (<0.001)   mean -0.247 (1.000)   both: no
+  checkoutservice         p99 +0.160 (<0.001)   mean -0.249 (1.000)   both: no
+  currencyservice         p99 -0.021 (0.670)   mean -0.117 (0.977)   both: no
+  paymentservice          p99 +0.104 (0.016)   mean -0.183 (0.991)   both: no
+  productcatalogservice   p99 +0.167 (0.003)   mean -0.245 (0.999)   both: no
+  recommendationservice   p99 +0.077 (0.015)   mean -0.153 (0.999)   both: no
+  shippingservice         p99 +0.155 (0.002)   mean -0.237 (1.000)   both: no
+  both halves shown in 0 of 8 victims, in the predicted direction in 0
+  halving, over all victims, by the rule of H1: p99 +0.112, as predicted; mean -0.205, the reverse
+  so claims may speak of freezing a pod only
+
+Everything below is description, not a test (88 runs).
+
+better to freeze: burst (rest: short)            p99         p95        mean   same, halving
+  b15-s200-u32                                 31/32       32/32       32/32   29/32  32/32  32/32
+  b15-s200-u20                                   8/8         8/8         8/8   8/8  8/8  8/8
+  b15-s1000-u32                                  8/8         8/8         8/8   6/8  8/8  7/8
+  b15-s1000-u20                                  8/8         8/8         8/8   8/8  8/8  7/8
+  b35-s200-u32                                   8/8         8/8         7/8   8/8  8/8  8/8
+  b35-s200-u20                                   8/8         8/8         8/8   8/8  8/8  8/8
+  b35-s1000-u32                                  8/8         8/8         1/8   8/8  8/8  1/8
+  b35-s1000-u20                                  8/8         8/8         7/8   8/8  8/8  4/8
+
+score      named: burst  short  nobody  other   p99 removed  regret   best  mean removed  regret   best
+share                16     72       0      0         24.8%   45.2%     17         24.5%   12.9%     25
+slices               70     18       0      0         55.2%   15.0%     69         35.1%    2.3%     75
+E1                   58     30       0      0         45.7%   24.4%     57         33.4%    4.1%     67
+E2                   80      8       0      0         64.4%    5.8%     79         37.0%    0.5%     81
+N1                   16     72       0      0         24.8%   45.2%     17         24.5%   12.9%     25
+
+pairs, latency removed (average of p99 and mean): matched 39.9%, slices only 45.2%, share only 24.7%, eBPF matched 48.9%, usage only 24.7%
+check 'did acting on it help?', p99: accepts both pods in 55 of 88 runs, 50 if the gain must exceed the noise
+check 'did acting on it help?', mean: accepts both pods in 67 of 88 runs, 56 if the gain must exceed the noise
+
+victim stopped by its own CPU limit, ms per s (nothing is left out because of it: an action may cause it)
+                                  none  freeze_burst  freeze_short   halve_burst   halve_short
+adservice                          0.1           0.1           0.0           0.1           0.0
+cartservice                        0.0           0.0           0.0           0.0           0.0
+checkoutservice                    0.0           0.0           0.0           0.0           0.0
+currencyservice                    1.3           1.9           1.4           1.4           1.5
+paymentservice                     0.4           0.6           0.3           0.4           0.2
+productcatalogservice              0.0           0.0           0.0           0.0           0.0
+recommendationservice              0.0           0.0           0.0           0.0           0.0
+shippingservice                    0.0           0.0           0.0           0.0           0.0
+CPU lost by halving, cores: burst 0.095, short 0.139
+collectors, % of a core: blame probe 0.70, /proc sampler 1.05
